@@ -96,3 +96,7 @@ The repository contains the [Electron client](src/), [Python account service](ba
 ## License and contributions
 
 Maintained by [fufushang](https://github.com/fufushang) under the [MIT license](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party licenses. To contribute, read the [contribution guide](CONTRIBUTING.md) or [open an issue](https://github.com/fufushang/OfferWinner/issues).
+
+## Community links
+
+[LINUX DO](https://linux.do/)

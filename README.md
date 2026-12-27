@@ -96,3 +96,7 @@ Windows 下安装依赖后也可以双击 `Start.cmd`。运行 `npm run portable
 ## 许可与贡献
 
 由 [fufushang](https://github.com/fufushang) 维护，采用 [MIT 许可证](LICENSE)。第三方组件的许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。欢迎阅读[贡献指南](CONTRIBUTING.md)并[提交问题](https://github.com/fufushang/OfferWinner/issues)。
+
+## 社区友链
+
+[LINUX DO](https://linux.do/)
