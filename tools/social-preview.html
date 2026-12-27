@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<title>OfferWinner · Social preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1280px;height:640px;overflow:hidden;position:relative;color:#f4faf5;font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 88% 42%,#136b5a 0,#073f38 35%,transparent 65%),linear-gradient(125deg,#062623,#062e29)}
+.orbit{position:absolute;inset:0;width:100%;height:100%}
+main{position:absolute;inset:66px 74px;display:flex;flex-direction:column;align-items:start}
+header{display:flex;align-items:center;gap:16px;font-size:41px;letter-spacing:-1.7px;font-weight:650}
+header svg{width:71px}
+h1{margin:56px 0 24px;font:700 89px/1.01 "Segoe UI",sans-serif;letter-spacing:-4.2px}
+h1 span{color:#87f0c1}
+p{margin:0;color:#d0e7df;font-size:27px;letter-spacing:1.4px}
+p i{color:#4ac19b;font-style:normal;margin:0 8px}
+footer{display:flex;margin-top:auto;align-items:center;font-size:23px;gap:19px;color:#b7d7cc}
+footer strong{font-weight:600;color:#f4faf5}
+footer div{height:20px;width:1px;background:#649789}
+footer svg{width:20px;margin-right:-10px}
+.panel{position:absolute;left:686px;top:93px;width:517px;height:480px}
+.window{position:absolute;border-radius:23px;overflow:hidden;box-shadow:0 24px 55px #0018154f}
+.window img{width:100%;display:block}
+.interview{background:white;left:0;top:0;width:493px;height:192px;transform:rotate(-3deg);border:5px solid white}
+.interview img{width:103%;margin:-6px 0 0 -7px}
+.code{top:236px;left:41px;width:470px;height:214px;background:#10352f;border:1.5px solid #68c7a6;transform:rotate(3deg)}
+.code img{width:725px;position:absolute;left:-12px;top:-144px;clip-path:inset(193px 0 538px 29px)}
+.wave{position:absolute;left:-47px;top:191px;width:191px;height:55px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:40px;background:#93f6c9;box-shadow:0 8px 24px #05252040;transform:rotate(-3deg)}
+.wave i{background:#085e49;width:4px;border-radius:4px}
+</style></head>
+<body>
+<svg class="orbit" viewBox="0 0 1280 640" fill="none">
+ <defs>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#80f8c5" opacity=".23"/></pattern>
+ <linearGradient id="line"><stop stop-color="#65e9bf" stop-opacity=".05"/><stop offset=".58" stop-color="#77eec3" stop-opacity=".55"/><stop offset="1" stop-color="#72dab9" stop-opacity=".12"/></linearGradient>
+ </defs>
+ <rect x="722" width="558" height="640" fill="url(#dots)"/>
+ <g transform="rotate(-33 960 328)" stroke="url(#line)">
+ <ellipse cx="960" cy="328" rx="360" ry="247"/>
+ <ellipse cx="960" cy="328" rx="372" ry="256"/>
+ <ellipse cx="960" cy="328" rx="384" ry="265"/>
+ <ellipse cx="960" cy="328" rx="396" ry="274"/>
+ <ellipse cx="960" cy="328" rx="408" ry="283"/>
+ <ellipse cx="960" cy="328" rx="420" ry="292"/>
+ <ellipse cx="960" cy="328" rx="432" ry="301"/>
+ <ellipse cx="960" cy="328" rx="444" ry="310"/>
+ <ellipse cx="960" cy="328" rx="456" ry="319"/>
+ <ellipse cx="960" cy="328" rx="468" ry="328"/>
+ <ellipse cx="960" cy="328" rx="480" ry="337"/>
+ <ellipse cx="960" cy="328" rx="492" ry="346"/>
+ <ellipse cx="960" cy="328" rx="504" ry="355"/>
+ <ellipse cx="960" cy="328" rx="516" ry="364"/>
+ </g>
+</svg>
+<main>
+<header><svg viewBox="0 0 40 22"><path fill="#8cf4c5" d="M0 2h9l6 11L21 2h8L19 20h-9zM18 2h9l3 6 3-6h7l-9 18h-4z"/></svg>OfferWinner</header>
+<h1>AI Interview<br><span>Assistant</span></h1>
+<p>实时转写 <i>·</i> 简历追问 <i>·</i> 编程练习</p>
+<footer><strong>offerwinner.com</strong><div></div><svg viewBox="0 0 20 20" fill="currentColor"><path d="M0 0h9v9H0zm11 0h9v9h-9zM0 11h9v9H0zm11 0h9v9h-9z"/></svg>Windows<div></div>MIT</footer>
+</main>
+<div class="panel">
+ <div class="window interview"><img src="../media/readme/interview-en.png" alt="Interview practice"></div>
+ <div class="window code"><div style="position:absolute;right:20px;top:15px;font:600 14px Consolas;color:#8cf4c5">&lt;/&gt; Python</div><img src="../media/readme/coding-en.png" alt="Coding example"></div>
+ <div class="wave"><i style="height:5px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:10px"></i><i style="height:21px"></i><i style="height:33px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:22px"></i><i style="height:9px"></i><i style="height:17px"></i><i style="height:35px"></i><i style="height:26px"></i><i style="height:15px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:6px"></i><i style="height:10px"></i><i style="height:5px"></i></div>
+</div>
+</body></html>
