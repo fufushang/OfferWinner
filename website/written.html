@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 OfferWinner 练习编程题。截图或粘贴题目，查看解题思路和示例代码，运行 C++ 或 Python 样例，逐组对比实际输出与预期结果。">
+  <title>AI 编程笔试助手｜截图读题与代码样例校验 - OfferWinner</title>
+  <link rel="stylesheet" href="/site/product.css">
+  <link rel="stylesheet" href="/site/support.css">
+  <script defer src="/site/product.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/written">
+<link rel="alternate" hreflang="zh-CN" href="/written">
+<link rel="alternate" hreflang="en" href="/en/written">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "/written#page",
+      "url": "/written",
+      "inLanguage": "zh-CN",
+      "name": "AI 编程笔试助手｜截图读题与代码样例校验 - OfferWinner",
+      "description": "用 OfferWinner 练习编程题。截图或粘贴题目，查看解题思路和示例代码，运行 C++ 或 Python 样例，逐组对比实际输出与预期结果。",
+      "about": {
+        "@id": "/overview#software"
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+  <header class="header"><div class="wrap nav">
+    <a class="brand" href="/overview" aria-label="OfferWinner 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Offer<span>Winner</span></a>
+    <nav aria-label="主导航"><a href="/overview">首页</a><a href="/interview">面试</a><a href="/written" aria-current="page">笔试</a><a href="/privacy">隐私与兼容</a><a href="/pricing">定价</a><a href="/manual">帮助</a><!-- site-account --><a class="nav-language" lang="en" hreflang="en" href="/en/written">English</a></nav>
+    <a class="nav-cta" href="/overview#download">获取 Windows 版 <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main>
+    <section class="page-hero showcase showcase-written">
+      <div class="wrap showcase-grid">
+        <div>
+          <p class="demo-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M15 3 9 21"/></svg>编程笔试 · 截图读题</p>
+          <h1>看懂解法，<br><em>跑样例验证。</em></h1>
+          <p class="lead">把题目截图或文字交给 AI 笔试助手，查看解题思路和代码，再运行 C++ 或 Python 样例，核对输出。</p>
+          <div class="actions">
+            <a class="primary" href="/overview#download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>免费下载 Windows 版</a>
+            <a class="secondary" href="/manual/written">查看笔试操作 ↗</a>
+          </div>
+        </div>
+        <article class="demo-window" aria-label="客户端示例">
+          <div class="demo-bar">
+            <svg width="34" height="21" viewBox="0 0 40 22" aria-hidden="true">
+              <linearGradient id="ribbon"><stop stop-color="#00735c"/><stop offset=".5" stop-color="#21c596"/><stop offset="1" stop-color="#006951"/></linearGradient>
+              <path fill="url(#ribbon)" d="M0 2h9l6 11L21 2h8L19 20h-9zM18 2h9l3 6 3-6h7l-9 18h-4z"/>
+            </svg><b>OfferWinner</b>
+            <span class="demo-mode">笔试模式</span>
+            <span aria-hidden="true">−</span>
+            <span class="demo-end">■ 结束笔试</span>
+            <span aria-hidden="true">⚙</span>
+          </div>
+          <h2 id="coding-question"><span>C++</span>有效的括号</h2>
+          <p class="demo-summary">用栈记录左括号，遇到右括号时检查栈顶。</p>
+          <pre tabindex="0" aria-label="C++ 示例代码"><code id="solution"><b>bool</b> <strong>isValid</strong>(<b>string</b> s) {
+    stack&lt;<b>char</b>&gt; st;
+    <i>for</i> (<b>char</b> c : s) {
+        <i>if</i> (c == <strong>'('</strong> || c == <strong>'['</strong> || c == <strong>'{'</strong>) {
+            st.push(c);
+        } <i>else</i> {
+            <i>if</i> (st.empty()) <i>return</i> <b>false</b>;
+            <b>char</b> t = st.top();
+            <i>if</i> ((c == <strong>')'</strong> &amp;&amp; t != <strong>'('</strong>) ||
+                (c == <strong>']'</strong> &amp;&amp; t != <strong>'['</strong>) ||
+                (c == <strong>'}'</strong> &amp;&amp; t != <strong>'{'</strong>)) <i>return</i> <b>false</b>;
+            st.pop();
+        }
+    }
+    <i>return</i> st.empty();
+}</code></pre>
+          <div class="demo-check"><b>✓ 样例通过 5/5</b><span>时间 O(n) · 空间 O(n)</span></div>
+          <div class="demo-buttons">
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2zM8 13a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></svg>截图 <kbd>Ctrl</kbd> <kbd>H</kbd></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 22 2l-8 20-4-8zM10 14 22 2"/></svg>立即回答 <kbd>Ctrl</kbd> <kbd>Enter</kbd></span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><a href="/questions">技术面试题库 ↗</a><a href="/manual">帮助 ↗</a><a href="/support">提交工单</a></div><div class="wrap policy-links"><nav aria-label="条款与政策"><a href="/terms">服务条款</a><a href="/privacy-policy">隐私政策</a><a href="/refund-policy">退款政策</a></nav><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">加入 Discord 社群</a><a href="mailto:support-cn@example.invalid">support-cn@example.invalid</a></div></footer>
+  <aside class="wechat-corner" aria-label="微信客服">
+    <img src="/site/wechat-contact.png" width="154" height="154" alt="微信客服二维码">
+    <strong>微信客服</strong>
+    <small>微信扫码添加</small>
+  </aside>
+</body>
+</html>

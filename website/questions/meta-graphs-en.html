@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Interview Questions · Trees and graph traversal | OfferWinner</title>
+<meta name="description" content="10 Meta questions on trees and graph traversal with sources and sample answers. Can a search tree become a sorted doubly linked list in place?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meta Interview Questions · Trees and graph traversal">
+<meta property="og:description" content="10 Meta questions on trees and graph traversal with sources and sample answers. Can a search tree become a sorted doubly linked list in place?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/meta-graphs">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/meta-graphs#page",
+      "url": "/en/questions/meta-graphs",
+      "inLanguage": "en",
+      "name": "Meta Interview Questions · Trees and graph traversal | OfferWinner",
+      "description": "10 Meta questions on trees and graph traversal with sources and sample answers. Can a search tree become a sorted doubly linked list in place?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Meta Interview Questions · Trees and graph traversal",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/meta#page"
+      },
+      "articleSection": "Trees and graph traversal",
+      "citation": [
+        "https://leetcode.com/discuss/post/6575634/meta-got-offer-swe-e3-us-new-grad-by-ano-640h/",
+        "https://leetcode.com/discuss/post/6463713/meta-vo-e3-us-offer-by-anonymous_user-wcwk/",
+        "https://leetcode.com/discuss/post/6242211/meta-swe-intern-by-anonymous_user-dm4b/",
+        "https://leetcode.com/discuss/post/7001293/meta-phone-screen-passed-by-codingwithmi-o0sd/",
+        "https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview",
+        "https://leetcode.com/discuss/post/8464329/meta-technical-screen-by-anonymous_user-912f/",
+        "https://leetcode.com/discuss/post/7304539/meta-software-engineer-bengaluru-phone-s-jw3w/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Meta Interview Questions",
+            "item": "/en/questions/meta"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Meta Interview Questions · Trees and graph traversal",
+            "item": "/en/questions/meta-graphs"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/meta">Meta interviews</a></nav>
+<h1>Trees and graph traversal</h1>
+<p class="intro">10 questions · Meta · Set 3 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q21">
+<div class="ordinal"><a href="#q21" aria-label="Link to question 21">Meta · 21 #</a><span class="kind report">Candidate report</span></div>
+<h2>Can a search tree become a sorted doubly linked list in place?</h2>
+<details><summary>Sample answer</summary><p>Visit nodes in order, saving the original right subtree before rewiring. Link each node to its predecessor and retain the first node. Connect tail to head if the contract requires a circle.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6575634/meta-got-offer-swe-e3-us-new-grad-by-ano-640h/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q22">
+<div class="ordinal"><a href="#q22" aria-label="Link to question 22">Meta · 22 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you weight integers by nesting depth?</h2>
+<details><summary>Sample answer</summary><p>Pass the current depth through a recursive walk. Multiply a scalar by that depth and sum child results one level deeper. Start outer integers at depth one and let empty lists contribute zero.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6575634/meta-got-offer-swe-e3-us-new-grad-by-ano-640h/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q23">
+<div class="ordinal"><a href="#q23" aria-label="Link to question 23">Meta · 23 #</a><span class="kind report">Candidate report</span></div>
+<h2>How many edges form the longest path through a binary tree?</h2>
+<details><summary>Sample answer</summary><p>Return subtree height in nodes from a postorder traversal, using zero for null. At each node the two child heights sum to a path length in edges. Keep the largest across all nodes.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6463713/meta-vo-e3-us-offer-by-anonymous_user-wcwk/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q24">
+<div class="ordinal"><a href="#q24" aria-label="Link to question 24">Meta · 24 #</a><span class="kind report">Candidate report</span></div>
+<h2>Which nodes are visible from the right side of a tree?</h2>
+<details><summary>Sample answer</summary><p>Visit root, right child and left child in that order. Record the first node encountered at each depth. A deeper left subtree still contributes when the right side ends early.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6242211/meta-swe-intern-by-anonymous_user-dm4b/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q25">
+<div class="ordinal"><a href="#q25" aria-label="Link to question 25">Meta · 25 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you alternate traversal direction starting with a right-to-left level?</h2>
+<details><summary>Sample answer</summary><p>Process levels with a queue. Store the ith value at i or width minus one minus i depending on direction. Keep child insertion order fixed and toggle after each level.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7001293/meta-phone-screen-passed-by-codingwithmi-o0sd/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q26">
+<div class="ordinal"><a href="#q26" aria-label="Link to question 26">Meta · 26 #</a><span class="kind guide">Interview guide</span></div>
+<h2>Where do two paths in a binary search tree first meet when traced upward?</h2>
+<details><summary>Sample answer</summary><p>Walk down from the root while both target values are strictly on the same side. The first split, including equality at either target, gives their lowest common ancestor when both exist.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q27">
+<div class="ordinal"><a href="#q27" aria-label="Link to question 27">Meta · 27 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you find the nearest maze exit excluding the entrance?</h2>
+<details><summary>Sample answer</summary><p>Start BFS at the entrance and mark cells when queued. Return the distance of the first different boundary cell reached. An entrance on the boundary is still distance zero and excluded.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8464329/meta-technical-screen-by-anonymous_user-912f/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q28">
+<div class="ordinal"><a href="#q28" aria-label="Link to question 28">Meta · 28 #</a><span class="kind report">Candidate report</span></div>
+<h2>How large can an island become after changing one water cell?</h2>
+<details><summary>Sample answer</summary><p>Label connected land and store each component size. At every water cell add one to the sizes of distinct adjacent labels. Avoid counting one island twice and handle an entirely filled grid.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7304539/meta-software-engineer-bengaluru-phone-s-jw3w/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q29">
+<div class="ordinal"><a href="#q29" aria-label="Link to question 29">Meta · 29 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you sum BST values inside a closed range?</h2>
+<details><summary>Sample answer</summary><p>Include a node when its value falls inside the bounds. In a strict BST skip the left side at or below the lower bound and skip the right side at or above the upper bound.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q30">
+<div class="ordinal"><a href="#q30" aria-label="Link to question 30">Meta · 30 #</a><span class="kind guide">Interview guide</span></div>
+<h2>Can every graph vertex be assigned to one of two opposing groups?</h2>
+<details><summary>Sample answer</summary><p>Start a two-color traversal in every disconnected component. Give each unvisited neighbor the opposite color. An edge joining equal colors proves the assignment impossible, including a self-loop.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Meta</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/meta-strings">String and expression processing ↗</a><a class="guide-link" href="/en/questions/meta-algorithms">Algorithms and product systems ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/meta">← Meta questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

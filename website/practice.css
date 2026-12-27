@@ -1,0 +1,31 @@
+.practice {
+  display:grid;
+  grid-template-columns:minmax(0, 760px) 238px;
+  justify-content:center;
+  gap:clamp(32px, 6vw, 90px);
+  padding-block:clamp(32px, 5vw, 72px);
+  line-height:1.85;
+  overflow-wrap:anywhere;
+}
+.practice h1 {font-size:clamp(28px, 3.3vw, 44px); letter-spacing:-.035em; line-height:1.32; text-wrap:balance}
+.practice h2 {font-size:clamp(18px, 2vw, 21px); line-height:1.55; margin-bottom:8px}
+.practice p {color:var(--muted)}
+.practice .topic {color:var(--accent); font-weight:700; font-size:14px}
+.practice .example {background:#eee9ff; padding:24px; border-left:4px solid var(--accent); border-radius:0 16px 16px 0; margin:24px 0}
+.practice ol {padding:0; list-style:none; counter-reset:step}
+.practice li {position:relative; padding-left:48px; margin-block:32px}
+.practice li::before {counter-increment:step; content:counter(step,decimal-leading-zero); position:absolute; left:0; color:var(--accent); font-size:19px; font-weight:700}
+.practice .answer {border-top:1px solid var(--line); padding-top:24px}
+.practice aside {font-size:14px}
+.practice aside nav {display:grid; padding:18px; background:white; border:1px solid var(--line); border-radius:18px}
+.practice aside strong {padding:4px 12px 12px}
+.practice aside a {padding:8px 12px; border-radius:8px}
+.practice aside a:hover, .practice [aria-current] {background:#f0ebff; color:var(--accent); font-weight:700}
+.practice aside p {margin:16px 12px}
+@media(max-width:800px){
+  .practice {grid-template-columns:minmax(0, 1fr)}
+  .practice aside nav {grid-template-columns:1fr 1fr; padding:12px}
+  .practice aside strong {grid-column:1/-1}
+  .practice aside a {padding:8px}
+  .practice li {padding-left:36px}
+}

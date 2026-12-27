@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA Interview Questions · C++ data structures | OfferWinner</title>
+<meta name="description" content="6 NVIDIA questions on c++ data structures with sources and sample answers. How would you sort 100 integers drawn only from 0 through 9?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NVIDIA Interview Questions · C++ data structures">
+<meta property="og:description" content="6 NVIDIA questions on c++ data structures with sources and sample answers. How would you sort 100 integers drawn only from 0 through 9?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/nvidia-cpp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/nvidia-cpp#page",
+      "url": "/en/questions/nvidia-cpp",
+      "inLanguage": "en",
+      "name": "NVIDIA Interview Questions · C++ data structures | OfferWinner",
+      "description": "6 NVIDIA questions on c++ data structures with sources and sample answers. How would you sort 100 integers drawn only from 0 through 9?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "NVIDIA Interview Questions · C++ data structures",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/nvidia#page"
+      },
+      "articleSection": "C++ data structures",
+      "citation": [
+        "https://leetcode.com/discuss/post/7392214/on-campus-placements-iit-interview-exper-199m/",
+        "https://leetcode.com/discuss/post/6349997/nvidia-siemens-eda-avalara-rejected-by-a-fxk0/",
+        "https://leetcode.com/discuss/post/7542688/nvidia-interview-experience-for-senior-s-v2mi/",
+        "https://igotanoffer.com/en/advice/nvidia-software-engineer-interview"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "NVIDIA Interview Questions",
+            "item": "/en/questions/nvidia"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "NVIDIA Interview Questions · C++ data structures",
+            "item": "/en/questions/nvidia-cpp"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/nvidia">NVIDIA interviews</a></nav>
+<h1>C++ data structures</h1>
+<p class="intro">6 questions · NVIDIA · Set 4 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q19">
+<div class="ordinal"><a href="#q19" aria-label="Link to question 19">NVIDIA · 19 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you sort 100 integers drawn only from 0 through 9?</h2>
+<details><summary>Sample answer</summary><p>Use ten counters, count each occurrence, then emit each digit its recorded number of times. The work is linear in input length plus ten, independent of the original ordering.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7392214/on-campus-placements-iit-interview-exper-199m/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q20">
+<div class="ordinal"><a href="#q20" aria-label="Link to question 20">NVIDIA · 20 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you reverse complete groups of k linked nodes?</h2>
+<details><summary>Sample answer</summary><p>Find the kth node before rewiring. Save the following node, reverse links up to that boundary and reconnect the previous group. Leave an incomplete tail untouched if required.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6349997/nvidia-siemens-eda-avalara-rejected-by-a-fxk0/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q21">
+<div class="ordinal"><a href="#q21" aria-label="Link to question 21">NVIDIA · 21 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you implement a hash map without standard containers?</h2>
+<details><summary>Sample answer</summary><p>Use an array of bucket heads with linked entries. Compare keys on collisions and update existing entries. Grow and redistribute entries when the load factor crosses a chosen threshold.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7542688/nvidia-interview-experience-for-senior-s-v2mi/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q22">
+<div class="ordinal"><a href="#q22" aria-label="Link to question 22">NVIDIA · 22 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How can a stack return its minimum in constant time?</h2>
+<details><summary>Sample answer</summary><p>Store the running minimum beside each pushed value. Popping exposes the prior minimum automatically, even when two equal minima occur consecutively. Define behavior on an empty stack.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q23">
+<div class="ordinal"><a href="#q23" aria-label="Link to question 23">NVIDIA · 23 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you round a buffer width up to an alignment?</h2>
+<details><summary>Sample answer</summary><p>For positive alignment n, compute the remainder r. Add zero when r is zero and n minus r otherwise. Check that the addition fits the destination type.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q24">
+<div class="ordinal"><a href="#q24" aria-label="Link to question 24">NVIDIA · 24 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would ten threads safely share a map of pointers?</h2>
+<details><summary>Sample answer</summary><p>Protect map structure while obtaining an owning reference. Use per-object synchronization for independent updates and a consistent lock order for multi-object operations. A lookup lock alone cannot guarantee lifetime.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7392214/on-campus-placements-iit-interview-exper-199m/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from NVIDIA</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/nvidia-trees">Trees and traversal ↗</a><a class="guide-link" href="/en/questions/nvidia-matrices">Matrix work and scheduling ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/nvidia">← NVIDIA questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

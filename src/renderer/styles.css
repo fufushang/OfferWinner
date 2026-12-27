@@ -1,0 +1,125 @@
+/* OfferWinner workspace foundation. The shell, notebook and overlay layers
+   below this sheet own the screen-specific layouts. */
+:root {
+  --accent:#c15a37; --accent-hover:#ab4d2d; --accent-soft:#f7e7dd; --accent-soft-2:#fbeee6;
+  --green:#2fb673; --danger:#d9534f; --bg:#f4f0ea; --radius:16px;
+  --shadow:0 1px 2px #3c2d1e0a,0 6px 24px #3c2d1e0f;
+}
+* {box-sizing:border-box}
+html,body {
+  height:100%; overflow:hidden; margin:0; color:var(--text); background:var(--bg);
+  font:14px -apple-system,BlinkMacSystemFont,Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button {font-family:inherit}
+select,.setting :is(input,select,textarea),.btn,.question-box {
+  border:solid 1px var(--border-strong); border-radius:9px; color:var(--text); font-size:13px;
+}
+select {
+  appearance:none; cursor:pointer; min-width:150px; padding:8px 30px 8px 11px;
+  background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' fill='none' stroke='%23a39a8e' stroke-width='1.25' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") right 10px center no-repeat;
+}
+.btn {
+  background:var(--card); padding:9px 15px; display:inline-flex; align-items:center; column-gap:7px;
+  cursor:pointer; font-weight:550; transition:background .15s,border-color .15s,box-shadow .15s,opacity .15s,transform .05s;
+}
+.btn:hover{border-color:var(--muted)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white;box-shadow:0 3px 8px rgba(193,90,55,.22)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn:disabled{cursor:not-allowed;opacity:.45;box-shadow:none}
+.auto-toggle,.credential-removal,.msg,.transcript,.msg-main,.transcript-empty,.live-indicator,.setting,.modal-body,.modal-foot{display:flex}
+.auto-toggle,.live-indicator,.badge,.modal-foot,.credential-removal{align-items:center}
+.auto-toggle,.setting,.live-indicator,.credential-removal,.day-sep{font-size:12px}
+.auto-toggle,.msg-meta .who,.setting{color:var(--text-soft)}
+.auto-toggle{gap:5px;font-weight:550;cursor:pointer;user-select:none;white-space:nowrap}
+.auto-toggle input{accent-color:var(--accent);cursor:pointer}
+.transcript,.msg-main,.transcript-empty,.setting,.modal-body{flex-direction:column}
+.transcript{overflow-y:auto;padding:18px;gap:18px;flex:1}
+.day-sep,.transcript-empty{text-align:center;color:var(--muted)}
+.day-sep{margin:2px 0 4px}
+.msg{max-width:88%;align-items:flex-start;gap:10px}
+.msg.you{align-self:flex-end;flex-direction:row-reverse}
+.avatar,.transcript-empty .empty-mic{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#efe9e0}
+.avatar{width:30px;height:30px;flex:none;font-weight:700;font-size:10px;letter-spacing:.02em;color:#8a7f70}
+.avatar.you-av{background:var(--accent);color:white}
+.msg-main{gap:5px;min-width:0}
+.msg.you .msg-main{align-items:flex-end}
+.msg-meta{color:var(--muted);font-size:11.5px}
+.msg-meta .who{font-weight:600}
+.msg-meta .ts{color:var(--muted)}
+.bubble{padding:10px 13px;line-height:1.55;word-break:break-word;border:1px solid var(--border);border-radius:5px 14px 14px;color:var(--text);background:var(--iv-bubble)}
+.msg.you .bubble{border-radius:14px 5px 14px 14px;background:var(--you-bubble);border-color:#f0dccd}
+.msg.interim .bubble{opacity:.6;font-style:italic}
+.badge,.live-indicator{border-radius:999px;color:var(--accent);background:var(--accent-soft)}
+.badge{display:inline-flex;gap:5px;align-self:flex-start;font-weight:600;padding:3px 9px;font-size:11px}
+.transcript-empty{gap:14px;align-items:center;justify-content:center;flex:1;padding:30px}
+.transcript-empty .empty-mic{height:56px;width:56px;color:#b3a899}
+.transcript-empty p{max-width:260px;line-height:1.55;margin:0}
+.live-indicator{margin:0 auto 16px;padding:6px 14px;font-weight:550;gap:8px;justify-content:center}
+.live-indicator.hidden,.toast.hidden{display:none}
+.question-box{padding:12px 14px;resize:none;width:100%;height:86px;border-radius:11px;font-size:13.5px;line-height:1.55;font-family:inherit;background:var(--card-2)}
+.question-box::placeholder,.answer:empty::before{color:var(--muted)}
+.answer{padding:16px 18px;height:100%;overflow-y:auto;word-break:break-word;white-space:pre-wrap;font-size:14.5px;line-height:1.7}
+.answer:empty::before{content:attr(placeholder)}
+.answer.generating::after{animation:blink 1s steps(2) infinite;content:"▋";margin-left:1px;color:var(--accent)}
+@keyframes blink {50%{opacity:0}}
+.modal-foot{border-top:1px solid var(--border);padding:16px 20px;justify-content:flex-end}
+.modal-body{gap:15px;padding:18px 20px}
+.setting{gap:6px}
+.credential-removal {display:flex;align-items:center;gap:6px;font-size:12px}
+.setting>span{font-weight:550}
+.setting :is(input,select,textarea){background:var(--card-2);padding:10px 12px;font-family:inherit}
+.setting select{padding-right:30px}
+select:focus,.question-box:focus,.setting :is(input,select,textarea):focus{border-color:var(--accent);outline:none}
+.setting :is(input,select,textarea):focus,.question-box:focus{background:white}
+.setting-row{display:grid;gap:15px;grid-template-columns:repeat(2,1fr)}
+.toast{padding:11px 18px;position:fixed;left:50%;bottom:24px;max-width:80vw;transform:translateX(-50%);font-size:13px;color:white;background:var(--text);border-radius:11px;box-shadow:0 10px 30px rgba(0,0,0,.22);z-index:200}
+.toast.error{background:var(--danger)}
+::-webkit-scrollbar{height:9px;width:9px}
+::-webkit-scrollbar-thumb{border:2px solid transparent;background:#ded6ca padding-box;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#cabfae padding-box}
+/* Native desktop overlay */
+html:root {
+  --card: #202731f2;
+  --card-2: #171e28;
+  --border: #47505c;
+  --border-strong: #596676;
+  --text: #f3f5f7;
+  --text-soft: #d0d7df;
+  --muted: #adbac9;
+  --iv-bubble: #2a3441;
+  --you-bubble: #4c342d;
+  background: transparent;
+}
+html body {
+  display: flex;
+  flex-direction: column;
+  background: rgba(19, 24, 32, .89);
+  backdrop-filter: blur(16px);
+}
+.window-bar {
+  -webkit-app-region: drag;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 14px;
+  background: rgba(14, 18, 24, .74);
+  color: var(--text-soft);
+  font-size: 12px;
+  user-select: none;
+}
+.window-bar button {
+  -webkit-app-region: no-drag;
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 19px;
+  cursor: pointer;
+}
+.layout { flex: 1; min-height: 0; }
+.controls { flex-wrap: wrap; }
+.question-box:focus, .setting input:focus, .setting textarea:focus { background: var(--card-2); }
+dialog { width: min(800px, 90vw); max-height: 80vh; overflow: auto; background: var(--card); color: var(--text); border: 1px solid var(--border); }
+dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; }

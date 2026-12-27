@@ -1,0 +1,266 @@
+{
+  "name": "Apple",
+  "slug": "apple",
+  "intro": "Practice pointer ownership, array transformations and application design. Use a tiny worked example to show exactly what changes in memory and what a user would observe.",
+  "sources": [
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7276464/apple-interview-experience-by-nullp0inte-n7du/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6840839/apple-ist-swe-hyd-backend-by-debmalyapan-4xy9/",
+      "year": 2025
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/en/advice/apple-software-engineer-interview"
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7291518/apple-phone-screen-by-anonymous_user-pe59/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8385857/random-country-generator-with-population-2cyy/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7380999/apple-swe-hyd-screening-by-debmalyapan53-4ql5/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6579616/apple-ict3-full-stack-engineer-interview-si3q/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6979238/my-apple-ic3-frontend-interview-experien-k4jt/",
+      "year": 2025
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "arrays",
+      "title": "Arrays and strings",
+      "questions": [
+        {
+          "id": 1,
+          "question": "How do you rotate a square image clockwise in place?",
+          "answer": "Transpose across the main diagonal and reverse each row. Entry (r,c) ends at (c,n−1−r). Test a labeled corner and an odd-sized matrix with a fixed center.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "How would you measure the longest strict mountain in an array?",
+          "answer": "Find a peak with lower neighbors on both sides. Expand across its strict ascent and descent. Resume scanning at the next valley. Plateaus break a mountain and a one-sided slope never qualifies.",
+          "source": 1
+        },
+        {
+          "id": 3,
+          "question": "How much water can an elevation profile retain?",
+          "answer": "Move inward from both ends while tracking the highest wall seen on each side. Process the side with the lower bound, adding the difference between its running maximum and its height.",
+          "source": 2
+        },
+        {
+          "id": 4,
+          "question": "How do you locate the earliest nonrepeated character?",
+          "answer": "Count occurrences in one pass and scan the original order in a second pass. Return the first position with count one. Agree whether a character means a code point or a displayed symbol.",
+          "source": 3
+        },
+        {
+          "id": 5,
+          "question": "How do you find the shortest substring covering a target with repeats?",
+          "answer": "Track required multiplicities. Expand until every requirement is met, then shrink while recording the smallest valid span. A second required A means one A alone cannot satisfy the window.",
+          "source": 3
+        },
+        {
+          "id": 6,
+          "question": "Can a sequence of bounded jumps reach the final index?",
+          "answer": "Maintain the farthest reachable position. At each reachable index extend that frontier by the allowed jump. If the next index exceeds the frontier, later large jumps cannot help.",
+          "source": 3
+        }
+      ]
+    },
+    {
+      "slug": "trees",
+      "title": "Trees and selection",
+      "questions": [
+        {
+          "id": 7,
+          "question": "How would you merge k ascending linked lists?",
+          "answer": "Push each nonempty head into a min-heap. Append the smallest node and push its successor. Break equal keys with a list index. N total nodes take O(N log k) time for k greater than one.",
+          "source": 1
+        },
+        {
+          "id": 8,
+          "question": "Can a sorted singly linked list become a balanced search tree in linear time?",
+          "answer": "Count nodes, then build subtrees by size in inorder. Build the left half, consume the current list node as root and build the rest on the right. Advance a shared cursor once per node.",
+          "source": 4
+        },
+        {
+          "id": 9,
+          "question": "How can you sample a country in proportion to population?",
+          "answer": "Build cumulative integer weights. Draw an integer uniformly from zero through total minus one and select the first cumulative weight strictly greater than the draw. A zero-weight country owns no interval.",
+          "source": 5
+        },
+        {
+          "id": 10,
+          "question": "How do you count right-and-down paths with a sum divisible by k?",
+          "answer": "Store counts by remainder at each cell. Combine counts from above and left, shifting remainders by the current value. Initialize the origin once and read remainder zero at the destination.",
+          "source": 6
+        },
+        {
+          "id": 11,
+          "question": "Which dictionary words can you make from a bag of letters?",
+          "answer": "Traverse a dictionary trie with a frequency table. Consume a letter before descending and restore it on return. Emit terminal words even if letters remain, assuming shorter words are allowed.",
+          "source": 7
+        },
+        {
+          "id": 12,
+          "question": "How does a lazy BST iterator produce the next smallest value?",
+          "answer": "Push the root's left spine. Pop one node on each request and push the left spine of its right subtree. Each node enters and leaves the stack once, with space proportional to height.",
+          "source": 3
+        }
+      ]
+    },
+    {
+      "slug": "systems",
+      "title": "Systems programming",
+      "questions": [
+        {
+          "id": 13,
+          "question": "How do you zero entire matrix rows and columns without an extra matrix?",
+          "answer": "Record whether the first row and column originally contain zeros. Use them to mark affected interior rows and columns. Update the interior before applying the saved first-row and first-column flags.",
+          "source": 3
+        },
+        {
+          "id": 14,
+          "question": "How would you reverse all bits of a 32-bit value?",
+          "answer": "Use unsigned values. Repeat 32 times, shifting the result left and inserting the input's low bit, then shifting the input right. Processing every bit preserves leading zeros in the reversed representation.",
+          "source": 3
+        },
+        {
+          "id": 15,
+          "question": "How can a C circular buffer distinguish full from empty?",
+          "answer": "Store the read index, write index and count. Wrap indices modulo capacity. Reject a write at capacity unless overwrite is explicitly allowed. Check that capacity is nonzero before using modulo.",
+          "source": 3
+        },
+        {
+          "id": 16,
+          "question": "What happens between typing a Linux command and seeing its output?",
+          "answer": "The shell parses arguments and resolves redirects. For an external command it typically creates a child and loads the executable. The child inherits the configured streams and the shell collects its exit status.",
+          "source": 3
+        },
+        {
+          "id": 17,
+          "question": "Why are B-trees useful for database indexes?",
+          "answer": "One page contains many sorted separators and child pointers, keeping the tree shallow. Search follows one range per level. Splitting full nodes and promoting separators maintains balanced depth during inserts.",
+          "source": 3
+        },
+        {
+          "id": 18,
+          "question": "What protection does a Swift actor give mutable state?",
+          "answer": "Actor isolation serializes access to isolated state. A method may suspend at await and another task may change that state before resumption. Recheck assumptions across suspension points.",
+          "source": 3
+        }
+      ]
+    },
+    {
+      "slug": "apps",
+      "title": "Apps and service design",
+      "questions": [
+        {
+          "id": 19,
+          "question": "How would you render an accordion from flat records with parent IDs?",
+          "answer": "Index records by ID and group children by parent in a second pass. Render from roots with stable keys and a separate set of expanded IDs. Handle missing parents and cycles explicitly.",
+          "source": 8
+        },
+        {
+          "id": 20,
+          "question": "How can a React list display a million records responsively?",
+          "answer": "Render a moving window of visible rows with a small buffer. Use spacer heights for offscreen content and stable row IDs. Fetch pages on demand instead of loading a million records up front.",
+          "source": 7
+        },
+        {
+          "id": 21,
+          "question": "How would you organize a basic notes app?",
+          "answer": "Give each note a durable ID, version and modification time. Save edits locally before syncing. Keep deletion markers until other devices catch up and preserve both drafts when edits conflict.",
+          "source": 3
+        },
+        {
+          "id": 22,
+          "question": "How would you route someone across a campus?",
+          "answer": "Represent intersections as nodes and walkable segments as weighted edges. Use Dijkstra for nonnegative travel times. Exclude stairs when accessible routing is requested and report unreachable destinations clearly.",
+          "source": 3
+        },
+        {
+          "id": 23,
+          "question": "How would you design cloud file synchronization?",
+          "answer": "Keep file metadata and versions separate from immutable content chunks. Upload missing chunks, then atomically publish a manifest. Clients pull changes by cursor and retain conflicting versions for review.",
+          "source": 3
+        },
+        {
+          "id": 24,
+          "question": "How would you refresh a trending songs chart every hour?",
+          "answer": "Deduplicate playback events and aggregate qualifying listens by song and time bucket. Merge the selected buckets into a top-k ranking, define a tie rule and publish one consistent chart snapshot.",
+          "source": 3
+        }
+      ]
+    },
+    {
+      "slug": "teamwork",
+      "title": "Product judgment and teamwork",
+      "questions": [
+        {
+          "id": 25,
+          "question": "How would you separate UI and game logic for tic-tac-toe?",
+          "answer": "Keep board state, active player and game outcome in a pure transition function. The view sends a move and renders the returned state. Reject occupied cells and moves after a win.",
+          "source": 3
+        },
+        {
+          "id": 26,
+          "question": "How should a priority scheduler prevent starvation?",
+          "answer": "Order ready tasks by priority with arrival order breaking ties. Increase waiting tasks' effective priority or reserve capacity for lower classes. Test under a sustained stream of high-priority arrivals.",
+          "source": 3
+        },
+        {
+          "id": 27,
+          "question": "How do you protect code quality while improving performance?",
+          "answer": "I establish representative workloads and correctness fixtures before profiling. I optimize one measured bottleneck, compare tail latency and memory, and keep the smallest regression case in continuous testing.",
+          "source": 3
+        },
+        {
+          "id": 28,
+          "question": "How would you get productive on an unfamiliar Apple team?",
+          "answer": "I would trace one user action through the code with a teammate, reproduce a small issue and submit a focused fix. I would document the build and test steps that slowed me down.",
+          "source": 3
+        },
+        {
+          "id": 29,
+          "question": "What professional decision do you regret?",
+          "answer": "I once postponed accessibility checks until a screen was almost complete. Fixing navigation then required reworking the component. I now test keyboard order and labels with the first interactive prototype.",
+          "source": 3
+        },
+        {
+          "id": 30,
+          "question": "Which product design detail excites you about Apple?",
+          "answer": "I like how Handoff can move an unfinished activity between devices. The interesting engineering question is how to preserve intent when the other device has stale state or an incompatible app version.",
+          "source": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 面试题｜对象生命周期、STL 与并发 - OfferWinner</title>
+<meta name="description" content="C++ 面试题，共 10 道原创场景题。了解对象生命周期、STL 与并发。 以 C++17 为准，从移动语义、容器失效和线程同步的实际场景入手。参考答案附有对应的标准草案条款。">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<script defer src="/site/questions.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/cpp-interview">
+<link rel="alternate" hreflang="zh-CN" href="/cpp-interview">
+<link rel="alternate" hreflang="en" href="/en/cpp-interview">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "/cpp-interview#page",
+      "url": "/cpp-interview",
+      "inLanguage": "zh-CN",
+      "name": "C++ 面试题｜对象生命周期、STL 与并发 - OfferWinner",
+      "description": "C++ 面试题，共 10 道原创场景题。了解对象生命周期、STL 与并发。 以 C++17 为准，从移动语义、容器失效和线程同步的实际场景入手。参考答案附有对应的标准草案条款。",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="题库导航">
+  <a class="brand" href="/overview"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+  <a href="/questions">面试题库</a><a href="/interview">面试助手</a><a href="/written">笔试助手</a>
+</nav></header>
+<main class="bank">
+  <div class="kicker"><a href="/questions">← 全部题库</a>　/　10 题</div>
+  <h1>C++ 面试题</h1><p class="intro">以 C++17 为准，从移动语义、容器失效和线程同步的实际场景入手。参考答案附有对应的标准草案条款。</p>
+  <button type="button" id="shuffle" hidden>随机练一题 ↗</button>
+    <article id="move"><div class="ordinal">第 01 题</div><h2>调用 std::move 后，原来的字符串一定会变空吗？</h2>
+    <details><summary>参考答案</summary><p>不一定。std::move(s) 只是把表达式转换成右值引用对应的将亡值，本身不转移字符。执行 std::string dst = std::move(s); 后，源字符串仍然有效，但内容未指定。可以调用 s.empty() 或重新赋值，不能假定 s.empty() 一定为真。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/forward">[forward]</a> <a href="https://timsong-cpp.github.io/cppwp/n4659/lib.types.movedfrom">[lib.types.movedfrom]</a></p></details></article>
+<article id="owner"><div class="ordinal">第 02 题</div><h2>把 unique_ptr 移交给另一个变量，原始指针还能用吗？</h2>
+    <details><summary>参考答案</summary><p>设 p 由 std::make_unique&lt;int&gt;(42) 创建，先保存 auto raw = p.get();，再执行 auto q = std::move(p);。移动构造后 p 为空，q.get() 等于 raw。只要该整数仍存活，就能通过 raw 读取它。若 q.reset() 销毁了整数，再解引用 raw 就是未定义行为。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/unique.ptr.single.ctor">[unique.ptr.single.ctor]</a> <a href="https://timsong-cpp.github.io/cppwp/n4659/unique.ptr.single.modifiers">[unique.ptr.single.modifiers]</a></p></details></article>
+<article id="weak"><div class="ordinal">第 03 题</div><h2>异步回调先检查 weak_ptr.expired()，为什么仍可能拿不到对象？</h2>
+    <details><summary>参考答案</summary><p>检查和获取之间，另一个线程可能释放最后一个强引用。直接用 if (auto p = weak.lock()) 获取并检查结果。lock() 原子地尝试取得共享所有权，失败时返回空的 shared_ptr。成功后让 p 覆盖整个访问过程。对象内部共享数据的读写仍需单独同步。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.weak.obs">[util.smartptr.weak.obs]</a></p></details></article>
+<article id="capacity"><div class="ordinal">第 04 题</div><h2>空 vector 调用 reserve(100) 后，能直接写 v[0] 吗？</h2>
+    <details><summary>参考答案</summary><p>不能。对空的 std::vector&lt;int&gt;，reserve(100) 成功后容量至少为 100，size() 仍为 0。此时 v[0] 越界，在 C++17 中行为未定义。要按下标填写 100 个元素，可以先 resize(100)。如果结果数量未知，可以保留 reserve，再逐个 push_back。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/vector.capacity">[vector.capacity]</a> <a href="https://timsong-cpp.github.io/cppwp/n4659/sequence.reqmts">[sequence.reqmts]</a></p></details></article>
+<article id="insert"><div class="ordinal">第 05 题</div><h2>vector 还有剩余容量，在中间插入元素会让哪些迭代器失效？</h2>
+    <details><summary>参考答案</summary><p>以 std::vector&lt;int&gt; 为例，在下标 2 前成功插入一个元素，且没有重新分配存储时，下标 0 和 1 的迭代器、指针和引用仍有效。插入点及其后的旧迭代器、指针和引用都失效，旧 end() 也失效。若发生重新分配，原有元素的所有迭代器、指针和引用都失效。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/vector.modifiers">[vector.modifiers]</a></p></details></article>
+<article id="erase"><div class="ordinal">第 06 题</div><h2>遍历 vector 删除相邻的负数，怎样避免漏删或使用失效迭代器？</h2>
+    <details><summary>参考答案</summary><p>循环条件每次检查 it != v.end()。遇到负数执行 it = v.erase(it);，否则才执行 ++it。erase 返回删除位置之后的下一个元素在新序列中的迭代器，若没有下一个元素则返回新的 end()。用 {-2, -1, 3, -4} 验证，最后应只剩 3。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/vector.modifiers">[vector.modifiers]</a> <a href="https://timsong-cpp.github.io/cppwp/n4659/sequence.reqmts">[sequence.reqmts]</a></p></details></article>
+<article id="lookup"><div class="ordinal">第 07 题</div><h2>用 std::map 查询缺失的用户编号，为什么记录数增加了？</h2>
+    <details><summary>参考答案</summary><p>对 std::map&lt;int, int&gt; scores，执行 int n = scores[7]; 时，若键 7 不存在，operator[] 会插入该键，并将对应的 int 值初始化为 0。只想查询可以用 find 并与 end() 比较。若缺失应视为错误，可用 at，它会抛出 std::out_of_range。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/map.access">[map.access]</a></p></details></article>
+<article id="view"><div class="ordinal">第 08 题</div><h2>函数返回指向局部 std::string 的 string_view，调用方能安全读取吗？</h2>
+    <details><summary>参考答案</summary><p>不能。std::string_view 只引用一段字符，不拥有字符存储。局部字符串在函数返回时被销毁，视图随之悬空，读取其中的字符属于未定义行为。函数自己生成文本时应按值返回 std::string。要返回视图，可引用调用方传入且在使用期间保持有效的字符区间。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/string.view.template">[string.view.template]</a> <a href="https://timsong-cpp.github.io/cppwp/n4659/basic.life">[basic.life]</a></p></details></article>
+<article id="guard"><div class="ordinal">第 09 题</div><h2>用了 lock_guard，为什么后面的计数器更新仍可能发生数据竞争？</h2>
+    <details><summary>参考答案</summary><p>检查是否写成了 std::lock_guard&lt;std::mutex&gt;{m};。这个临时对象在该语句结束时就会析构并解锁。改用 std::lock_guard&lt;std::mutex&gt; guard{m};，让具名局部对象的作用域覆盖更新操作。所有并发访问都应遵守同一同步约定，提前 return 或异常展开时 guard 也会析构。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/thread.lock.guard">[thread.lock.guard]</a> <a href="https://timsong-cpp.github.io/cppwp/n4659/class.temporary">[class.temporary]</a></p></details></article>
+<article id="wait"><div class="ordinal">第 10 题</div><h2>条件变量收到通知后，消费者为什么还要检查队列是否为空？</h2>
+    <details><summary>参考答案</summary><p>等待可能被虚假唤醒，也可能有其他消费者先取走了任务。用 std::unique_lock&lt;std::mutex&gt; 持锁，调用 cv.wait(lock, [&amp;]{ return !jobs.empty(); });。它会在持锁时检查条件，条件不满足就释放锁并等待，醒来后重新加锁再检查。生产者应在同一互斥量保护下入队并通知等待者。</p><p class="clauses">C++17 草案 N4659　<a href="https://timsong-cpp.github.io/cppwp/n4659/thread.condition.condvar">[thread.condition.condvar]</a></p></details></article>
+    <h2>继续练习</h2><div class="topics"><a class="topic" href="/java-interview"><span aria-hidden="true">J</span>
+    <strong>Java 面试题</strong><small>并发与后端开发 · 10 题 ↗</small></a>
+<a class="topic" href="/python-interview"><span aria-hidden="true">Py</span>
+    <strong>Python 面试题</strong><small>语言机制与异步编程 · 10 题 ↗</small></a>
+<a class="topic" href="/ai-interview"><span aria-hidden="true">AI</span>
+    <strong>AI 应用开发工程师面试题</strong><small>RAG 与大模型工程 · 10 题 ↗</small></a></div>
+  <footer><a href="/questions">全部面试题</a><a href="/overview#download">下载 Windows 面试助手 ↓</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><nav aria-label="条款与政策"><a href="/terms">服务条款</a><a href="/privacy-policy">隐私政策</a><a href="/refund-policy">退款政策</a></nav><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">加入 Discord 社群</a><a href="mailto:support-cn@example.invalid">support-cn@example.invalid</a></div></footer>
+</body>
+</html>

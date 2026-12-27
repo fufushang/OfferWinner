@@ -1,0 +1,427 @@
+{
+  "name": "Amazon",
+  "slug": "amazon",
+  "intro": "Work through graph searches and service boundaries before turning to customer decisions. For a billing or inventory design, identify the durable record that lets you recover after a failed request.",
+  "sources": [
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8520348/amazon-sde-1-newgrad-sde-interview-exper-picx/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7584467/amazon-genai-fluency-coding-round-for-sd-t833/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8471051/amazon-sde-1-interview-experience-offer-6msy0/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8387416/amazon-sde-1-april-2026-ftc-to-fte-conve-c3ul/",
+      "year": 2026
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/blogs/tech/amazon-software-development-engineer-interview"
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8293563/amazon-sde-1-full-interview-loop-experie-n3xm/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8523471/amazon-sde-intern-oa-experience-by-kevin-4hnn/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8510382/amazon-sde-intern-interview-experience-s-jqok/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8098488/amazon-interview-sde-1-intern-dsa-round-srof2/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7675697/amazon-intern-two-rounds-coding-by-oavo-aeps/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7656219/amazon-intern-vo-sde-round2-by-oavo-gyg4/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7335489/my-amazon-sde-intern-interview-experienc-f8rp/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8535500/amazon-swe-new-grad-2026-usa-interview-e-oqe0/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8500377/amazon-sde-new-grad-interview-experience-plj4/",
+      "year": 2026
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/blogs/tech/amazon-account-manager-interview"
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "trees-graphs",
+      "title": "Trees and graph search",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Which root-to-leaf paths add up to a target?",
+          "answer": "Use depth-first search with a mutable path and a remaining sum. Copy the path only at a matching leaf and pop on return. Negative values rule out pruning just because the remainder went below zero.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "How do you find nodes exactly k edges from a chosen tree node?",
+          "answer": "Record each parent, then run breadth-first search from the target using parent and child links. Track visited nodes and return the frontier after k expansions. At zero return the target.",
+          "source": 2
+        },
+        {
+          "id": 3,
+          "question": "How long does a spreading change take to reach every reachable grid cell?",
+          "answer": "Start one queue with all affected cells at time zero. Mark newly reached neighbors immediately. Track the last arrival time and return failure if any required cells remain untouched.",
+          "source": 3
+        },
+        {
+          "id": 4,
+          "question": "How can you infer an exchange rate through intermediate currencies?",
+          "answer": "Build a directed graph with reciprocal edges for positive rates. Multiply weights along a path and mark visited currencies. This assumes consistent rates. Return unknown for disconnected components.",
+          "source": 3
+        },
+        {
+          "id": 5,
+          "question": "Two knights alternate moves on an infinite board. How soon can they meet?",
+          "answer": "Find their knight-move distance by bidirectional BFS between the starting squares. Each turn can close at most one edge of that distance. Following a shortest path from both ends attains it.",
+          "source": 3
+        },
+        {
+          "id": 6,
+          "question": "How can you find many words in one character grid?",
+          "answer": "Build a trie and search from each cell. Stop when the current prefix has no matching edge. Mark a cell unavailable within the current path and restore it on backtracking.",
+          "source": 4
+        },
+        {
+          "id": 7,
+          "question": "How do preorder and inorder sequences reconstruct a tree with distinct values?",
+          "answer": "The next preorder value is the subtree root. Find its index in a prebuilt inorder map, then construct the left and right intervals in sequence. Empty intervals return null.",
+          "source": 5
+        },
+        {
+          "id": 8,
+          "question": "How can you recognize a tree from undirected edges?",
+          "answer": "For n positive vertices require n minus one edges. Traverse from any vertex and count reached vertices. Reaching all n together with that edge count implies a tree.",
+          "source": 5
+        },
+        {
+          "id": 9,
+          "question": "How would you reconstruct an itinerary starting at JFK using every ticket?",
+          "answer": "Use a directed multigraph so duplicate tickets remain separate. Consume outgoing edges during depth-first traversal and append airports on backtracking. Reverse the result. Use ordered edges if lexical order matters.",
+          "source": 5
+        },
+        {
+          "id": 10,
+          "question": "Can a student complete every course given prerequisite pairs?",
+          "answer": "Count outstanding prerequisites. Queue available courses and remove their outgoing dependencies as each finishes. If fewer than all courses finish, a cycle blocks completion.",
+          "source": 5
+        }
+      ]
+    },
+    {
+      "slug": "coding",
+      "title": "Coding and optimization",
+      "questions": [
+        {
+          "id": 11,
+          "question": "Which structure supports uniform random selection, insertion and removal in expected constant time?",
+          "answer": "Pair an array with a value-to-index map. Delete by moving the last value into the gap and updating its index before popping. Sample a uniform array position when nonempty.",
+          "source": 6
+        },
+        {
+          "id": 12,
+          "question": "How would you spell an integer in English?",
+          "answer": "Translate three-digit chunks with tables for teens and tens. Skip empty chunks and append scale names in descending order. Handle zero separately and agree on punctuation and use of “and.”",
+          "source": 6
+        },
+        {
+          "id": 13,
+          "question": "How do you search a rotated array of distinct sorted values?",
+          "answer": "At each midpoint at least one half remains sorted. Test whether the target lies inside that half's value range and discard the other half accordingly. Duplicates can require additional handling.",
+          "source": 3
+        },
+        {
+          "id": 14,
+          "question": "After repeatedly replacing 0 with 00 and 1 with 10, which bit is at index i?",
+          "answer": "Each original bit begins a block of length two to the power k followed by zeros. For zero-based i, return zero unless divisible by the block size. Otherwise read the corresponding original bit.",
+          "source": 3
+        },
+        {
+          "id": 15,
+          "question": "Adding x to any contiguous range of server capacities costs x. What is the minimum cost to make the array nondecreasing?",
+          "answer": "Sum every positive drop between neighbors. Each drop must be covered by increments beginning after that boundary. Adding the drop to the entire suffix meets the bound without changing later differences.",
+          "source": 7
+        },
+        {
+          "id": 16,
+          "question": "How do you remove k decimal digits to minimize the remaining number?",
+          "answer": "Maintain an increasing stack. While removals remain, pop larger digits before adding a smaller digit. Remove any unused quota from the tail, strip leading zeros and return zero if empty.",
+          "source": 8
+        },
+        {
+          "id": 17,
+          "question": "How do you find the next strictly cheaper ticket for each position?",
+          "answer": "Scan left to right keeping unresolved indices on a monotone stack. When the new price is lower, resolve all strictly larger prices on top. Equal prices must wait.",
+          "source": 8
+        },
+        {
+          "id": 18,
+          "question": "How do you maximize nonadjacent rewards arranged in a circle?",
+          "answer": "The first and last houses cannot both be selected. Solve the linear recurrence twice, excluding one endpoint each time, and take the larger result. Treat a single house separately.",
+          "source": 9
+        },
+        {
+          "id": 19,
+          "question": "How do you group strings connected by one-swap transformations?",
+          "answer": "Compare equal-length strings and union pairs that match already or have exactly two cross-matching differences. Count final components. Transitive connections can group strings more than one swap apart.",
+          "source": 9
+        },
+        {
+          "id": 20,
+          "question": "How far apart can you place a fixed number of items in sorted stalls?",
+          "answer": "For a proposed distance, greedily choose the earliest feasible stall after each placement. This leaves maximal room for later items. Binary search for the largest feasible distance.",
+          "source": 9
+        }
+      ]
+    },
+    {
+      "slug": "collections",
+      "title": "Collections and query processing",
+      "questions": [
+        {
+          "id": 21,
+          "question": "How can a stream expose its top k values by frequency after each arrival?",
+          "answer": "Keep counts and an ordered set keyed by frequency and value. Remove the old pair before incrementing and reinsert the new one. Enumerate from the highest counts with a deterministic tie rule.",
+          "source": 6
+        },
+        {
+          "id": 22,
+          "question": "How many machines are needed for jobs with fixed start and finish times?",
+          "answer": "Sort start and end events together. Release machines before assigning jobs at the same instant when endpoints are half-open. The peak simultaneous count is both necessary and sufficient.",
+          "source": 8
+        },
+        {
+          "id": 23,
+          "question": "Which dictionary words are made from at least two shorter words?",
+          "answer": "Process words by length. Use prefix dynamic programming over already available words and accept a complete segmentation with at least two pieces. Avoid matching a word to itself.",
+          "source": 10
+        },
+        {
+          "id": 24,
+          "question": "Which tags occur most in posts from friends within two hops?",
+          "answer": "Collect distinct eligible accounts with a depth-limited traversal excluding the requester. Deduplicate posts, define whether repeated tags within one post count and keep the highest k tag counts.",
+          "source": 11
+        },
+        {
+          "id": 25,
+          "question": "How can you count negative numbers in a matrix sorted descending by rows and columns?",
+          "answer": "Start at the bottom left. A negative entry makes the remainder of that row negative, so count it and move up. Otherwise move right. Each step removes one row or column.",
+          "source": 12
+        },
+        {
+          "id": 26,
+          "question": "How do you find the two distinct indices adding to a target?",
+          "answer": "Look up the complement in a map of earlier indices before storing the current number. This handles equal values at different positions and prevents using the same position twice.",
+          "source": 5
+        },
+        {
+          "id": 27,
+          "question": "How do you find the longest palindromic substring?",
+          "answer": "Expand around each character and each gap while opposite characters match. Save the longest bounds. The two center types cover odd and even lengths in quadratic worst-case time.",
+          "source": 5
+        },
+        {
+          "id": 28,
+          "question": "How would you suggest three products after every typed prefix?",
+          "answer": "Sort product names lexically. For each prefix find its lower bound and inspect up to three consecutive matching entries. Stop once the first candidate no longer shares the prefix.",
+          "source": 5
+        },
+        {
+          "id": 29,
+          "question": "Which nonexcluded word dominates a paragraph?",
+          "answer": "Normalize case and split on the agreed punctuation. Convert excluded words to a set and count remaining tokens. Track the largest count and ask how ties should be resolved.",
+          "source": 5
+        },
+        {
+          "id": 30,
+          "question": "How would you insert a number into a sorted circular list from an arbitrary node?",
+          "answer": "Find an ordinary bracketing pair or the maximum-to-minimum wrap where an extreme fits. After one complete loop with no match, insert anywhere among equal values. Handle an empty list separately.",
+          "source": 5
+        }
+      ]
+    },
+    {
+      "slug": "architecture",
+      "title": "Commerce and architecture",
+      "questions": [
+        {
+          "id": 31,
+          "question": "How would you calculate one customer's cloud bill from usage and rates?",
+          "answer": "Normalize units and group usage by service, region and effective price period. Apply tier boundaries before rounding totals. Preserve line items and rate versions so a disputed invoice can be reproduced.",
+          "source": 1
+        },
+        {
+          "id": 32,
+          "question": "How would you structure a C++ rate limiter for different policies?",
+          "answer": "Separate the clock, key lookup and policy decision. A token bucket owns its capacity and last refresh. Synchronize per key and inject a fake clock for deterministic boundary tests.",
+          "source": 13
+        },
+        {
+          "id": 33,
+          "question": "How would you calculate train fares with a weekend cap?",
+          "answer": "Model the ordered stops and use prefix sums for segment fares. Keep weekend spending per passenger and charge the smaller of the trip fare and remaining cap. Deduplicate repeated trip events.",
+          "source": 14
+        },
+        {
+          "id": 34,
+          "question": "How would a bookstore answer word-count queries for specific books?",
+          "answer": "Normalize tokens while ingesting a book edition and store counts under edition ID and word. Define how names containing spaces are handled. Rebuild the index only for changed editions.",
+          "source": 5
+        },
+        {
+          "id": 35,
+          "question": "How would you model a warehouse from receiving to shipment?",
+          "answer": "Track inventory by item and bin, separate reserved from available quantity and record every movement. Allocate stock atomically, verify picks by scan and reconcile discrepancies with physical counts.",
+          "source": 5
+        },
+        {
+          "id": 36,
+          "question": "What would you change first to support ten times the storefront traffic?",
+          "answer": "Replay a representative mix and find the first saturated dependency. Cache static catalog data, isolate checkout capacity and queue optional work. Repeat load tests while monitoring tail latency and failed orders.",
+          "source": 5
+        },
+        {
+          "id": 37,
+          "question": "What entities belong in a retail order database?",
+          "answer": "Separate customer, product, order and order line. Snapshot unit price and delivery address at purchase time. Link payments and shipments independently so partial fulfillment never changes the original order.",
+          "source": 5
+        },
+        {
+          "id": 38,
+          "question": "How would you serve a live leaderboard for a multiplayer game?",
+          "answer": "Apply versioned score events to a sorted ranking per competition. Use a stable secondary key for ties. Serve top players and nearby ranks separately and reconcile against durable match results.",
+          "source": 5
+        },
+        {
+          "id": 39,
+          "question": "How would you design a distributed cache that survives losing a node?",
+          "answer": "Assign keys to shards with limited remapping, replicate hot data and bound concurrent refills. A node loss should degrade to controlled misses. Test backend load during recovery.",
+          "source": 5
+        },
+        {
+          "id": 40,
+          "question": "How would you assign deliveries to pickup lockers?",
+          "answer": "Match package dimensions with available compartments near the destination. Reserve a slot with an expiry, confirm placement and release it after verified pickup. Handle expired reservations and duplicate scans.",
+          "source": 5
+        }
+      ]
+    },
+    {
+      "slug": "ownership",
+      "title": "Customer focus and ownership",
+      "questions": [
+        {
+          "id": 41,
+          "question": "How did you work with a frustrated customer?",
+          "answer": "A customer kept receiving inconsistent export totals. I asked them to show one discrepancy, reproduced it with their reporting window and fixed the timezone conversion. We checked the corrected report together.",
+          "source": 5
+        },
+        {
+          "id": 42,
+          "question": "What did you simplify for customers?",
+          "answer": "New users had to choose a data format before seeing a preview. I added automatic detection with a visible override. Support could then explain the import using one example instead of four setup screens.",
+          "source": 5
+        },
+        {
+          "id": 43,
+          "question": "When did you decline a customer's request?",
+          "answer": "A client requested unrestricted access to shared reports. I clarified which decisions they needed to make and proposed a scoped summary. They could review totals without seeing other customers' records.",
+          "source": 5
+        },
+        {
+          "id": 44,
+          "question": "What decision did you make without waiting for a manager?",
+          "answer": "During a faulty release I used our agreed rollback criteria, paused deployment and notified the owner. I documented the evidence and reopened rollout only after the failing check passed.",
+          "source": 5
+        },
+        {
+          "id": 45,
+          "question": "When did an urgent goal cost you long-term value?",
+          "answer": "I approved a temporary manual reconciliation to meet a deadline. It created recurring work. I recorded the cost, assigned an automation owner and scheduled removal before accepting another exception.",
+          "source": 5
+        },
+        {
+          "id": 46,
+          "question": "What made a risky choice worth taking?",
+          "answer": "I tested a new onboarding flow with a small cohort. We agreed on completion and support thresholds and kept an immediate reversal available. The pilot exposed an issue before a wider launch.",
+          "source": 15
+        },
+        {
+          "id": 47,
+          "question": "How did you reduce a recurring cost creatively?",
+          "answer": "Our team regenerated identical previews for every export. I keyed reusable results by source version and template. I compared compute time and storage costs to confirm the savings survived cache maintenance.",
+          "source": 15
+        },
+        {
+          "id": 48,
+          "question": "How did you respond to an unfavorable performance comment?",
+          "answer": "My manager found my status reports hard to act on. I started each update with the decision needed, the owner and the deadline. I asked which follow-up questions were still unanswered.",
+          "source": 15
+        },
+        {
+          "id": 49,
+          "question": "How did you help a struggling peer without taking over?",
+          "answer": "A teammate was blocked on a difficult integration. We isolated the smallest failing request together. They implemented the fix and wrote the test while I reviewed the interface assumptions.",
+          "source": 15
+        },
+        {
+          "id": 50,
+          "question": "When did data change your proposed solution?",
+          "answer": "I expected customers to abandon checkout at shipping fees. Step-level completion showed most exits came earlier on address validation. We fixed the form first and compared completion by region.",
+          "source": 15
+        }
+      ]
+    }
+  ]
+}

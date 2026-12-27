@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA Interview Questions · Operating systems and memory | OfferWinner</title>
+<meta name="description" content="6 NVIDIA questions on operating systems and memory with sources and sample answers. What changes when execution enters kernel mode?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NVIDIA Interview Questions · Operating systems and memory">
+<meta property="og:description" content="6 NVIDIA questions on operating systems and memory with sources and sample answers. What changes when execution enters kernel mode?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/nvidia-memory">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/nvidia-memory#page",
+      "url": "/en/questions/nvidia-memory",
+      "inLanguage": "en",
+      "name": "NVIDIA Interview Questions · Operating systems and memory | OfferWinner",
+      "description": "6 NVIDIA questions on operating systems and memory with sources and sample answers. What changes when execution enters kernel mode?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "NVIDIA Interview Questions · Operating systems and memory",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/nvidia#page"
+      },
+      "articleSection": "Operating systems and memory",
+      "citation": [
+        "https://igotanoffer.com/en/advice/nvidia-software-engineer-interview",
+        "https://leetcode.com/discuss/post/7392214/on-campus-placements-iit-interview-exper-199m/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "NVIDIA Interview Questions",
+            "item": "/en/questions/nvidia"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "NVIDIA Interview Questions · Operating systems and memory",
+            "item": "/en/questions/nvidia-memory"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/nvidia">NVIDIA interviews</a></nav>
+<h1>Operating systems and memory</h1>
+<p class="intro">6 questions · NVIDIA · Set 2 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q7">
+<div class="ordinal"><a href="#q7" aria-label="Link to question 7">NVIDIA · 07 #</a><span class="kind guide">Interview guide</span></div>
+<h2>What changes when execution enters kernel mode?</h2>
+<details><summary>Sample answer</summary><p>The processor permits privileged operations under kernel control. A system call enters a designated handler, which validates arguments and performs the operation before returning to user mode.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q8">
+<div class="ordinal"><a href="#q8" aria-label="Link to question 8">NVIDIA · 08 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How can a process see contiguous virtual addresses over scattered RAM?</h2>
+<details><summary>Sample answer</summary><p>Page tables map virtual pages to physical frames independently. Two neighboring pages can occupy unrelated frames. A translation cache reduces the cost of repeatedly consulting those mappings.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q9">
+<div class="ordinal"><a href="#q9" aria-label="Link to question 9">NVIDIA · 09 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How can two Linux processes share a buffer?</h2>
+<details><summary>Sample answer</summary><p>Map the same shared memory object into each process. Their virtual addresses can differ, so store offsets inside the buffer. Coordinate writers and readers with process-shared synchronization.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q10">
+<div class="ordinal"><a href="#q10" aria-label="Link to question 10">NVIDIA · 10 #</a><span class="kind report">Candidate report</span></div>
+<h2>Why might a large array fit on the heap but fail on a thread stack?</h2>
+<details><summary>Sample answer</summary><p>Threads commonly have bounded stacks. A large local array can exceed that limit even with free RAM. Allocate large working buffers dynamically and check allocation failures.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7392214/on-campus-placements-iit-interview-exper-199m/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q11">
+<div class="ordinal"><a href="#q11" aria-label="Link to question 11">NVIDIA · 11 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How does the memory hierarchy affect matrix traversal?</h2>
+<details><summary>Sample answer</summary><p>A row-major scan uses neighboring elements already fetched into cache. A column walk with a large stride wastes cache lines. Blocking can improve locality for both inputs.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q12">
+<div class="ordinal"><a href="#q12" aria-label="Link to question 12">NVIDIA · 12 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you allocate equal-sized memory blocks quickly?</h2>
+<details><summary>Sample answer</summary><p>Split an aligned arena into slots and chain the unused slots. Allocation pops the head and release pushes a slot back. Track ownership separately to catch a duplicate release.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from NVIDIA</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/nvidia-cuda">GPU execution and profiling ↗</a><a class="guide-link" href="/en/questions/nvidia-trees">Trees and traversal ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/nvidia">← NVIDIA questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

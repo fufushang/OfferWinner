@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Interview Questions · Trees and graph search | OfferWinner</title>
+<meta name="description" content="10 Amazon questions on trees and graph search with sources and sample answers. Which root-to-leaf paths add up to a target?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Amazon Interview Questions · Trees and graph search">
+<meta property="og:description" content="10 Amazon questions on trees and graph search with sources and sample answers. Which root-to-leaf paths add up to a target?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/amazon-trees-graphs">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/amazon-trees-graphs#page",
+      "url": "/en/questions/amazon-trees-graphs",
+      "inLanguage": "en",
+      "name": "Amazon Interview Questions · Trees and graph search | OfferWinner",
+      "description": "10 Amazon questions on trees and graph search with sources and sample answers. Which root-to-leaf paths add up to a target?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Amazon Interview Questions · Trees and graph search",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/amazon#page"
+      },
+      "articleSection": "Trees and graph search",
+      "citation": [
+        "https://leetcode.com/discuss/post/8520348/amazon-sde-1-newgrad-sde-interview-exper-picx/",
+        "https://leetcode.com/discuss/post/7584467/amazon-genai-fluency-coding-round-for-sd-t833/",
+        "https://leetcode.com/discuss/post/8471051/amazon-sde-1-interview-experience-offer-6msy0/",
+        "https://leetcode.com/discuss/post/8387416/amazon-sde-1-april-2026-ftc-to-fte-conve-c3ul/",
+        "https://igotanoffer.com/blogs/tech/amazon-software-development-engineer-interview"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Amazon Interview Questions",
+            "item": "/en/questions/amazon"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Amazon Interview Questions · Trees and graph search",
+            "item": "/en/questions/amazon-trees-graphs"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/amazon">Amazon interviews</a></nav>
+<h1>Trees and graph search</h1>
+<p class="intro">10 questions · Amazon · Set 1 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q1">
+<div class="ordinal"><a href="#q1" aria-label="Link to question 1">Amazon · 01 #</a><span class="kind report">Candidate report</span></div>
+<h2>Which root-to-leaf paths add up to a target?</h2>
+<details><summary>Sample answer</summary><p>Use depth-first search with a mutable path and a remaining sum. Copy the path only at a matching leaf and pop on return. Negative values rule out pruning just because the remainder went below zero.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8520348/amazon-sde-1-newgrad-sde-interview-exper-picx/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q2">
+<div class="ordinal"><a href="#q2" aria-label="Link to question 2">Amazon · 02 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you find nodes exactly k edges from a chosen tree node?</h2>
+<details><summary>Sample answer</summary><p>Record each parent, then run breadth-first search from the target using parent and child links. Track visited nodes and return the frontier after k expansions. At zero return the target.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7584467/amazon-genai-fluency-coding-round-for-sd-t833/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q3">
+<div class="ordinal"><a href="#q3" aria-label="Link to question 3">Amazon · 03 #</a><span class="kind report">Candidate report</span></div>
+<h2>How long does a spreading change take to reach every reachable grid cell?</h2>
+<details><summary>Sample answer</summary><p>Start one queue with all affected cells at time zero. Mark newly reached neighbors immediately. Track the last arrival time and return failure if any required cells remain untouched.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8471051/amazon-sde-1-interview-experience-offer-6msy0/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q4">
+<div class="ordinal"><a href="#q4" aria-label="Link to question 4">Amazon · 04 #</a><span class="kind report">Candidate report</span></div>
+<h2>How can you infer an exchange rate through intermediate currencies?</h2>
+<details><summary>Sample answer</summary><p>Build a directed graph with reciprocal edges for positive rates. Multiply weights along a path and mark visited currencies. This assumes consistent rates. Return unknown for disconnected components.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8471051/amazon-sde-1-interview-experience-offer-6msy0/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q5">
+<div class="ordinal"><a href="#q5" aria-label="Link to question 5">Amazon · 05 #</a><span class="kind report">Candidate report</span></div>
+<h2>Two knights alternate moves on an infinite board. How soon can they meet?</h2>
+<details><summary>Sample answer</summary><p>Find their knight-move distance by bidirectional BFS between the starting squares. Each turn can close at most one edge of that distance. Following a shortest path from both ends attains it.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8471051/amazon-sde-1-interview-experience-offer-6msy0/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q6">
+<div class="ordinal"><a href="#q6" aria-label="Link to question 6">Amazon · 06 #</a><span class="kind report">Candidate report</span></div>
+<h2>How can you find many words in one character grid?</h2>
+<details><summary>Sample answer</summary><p>Build a trie and search from each cell. Stop when the current prefix has no matching edge. Mark a cell unavailable within the current path and restore it on backtracking.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8387416/amazon-sde-1-april-2026-ftc-to-fte-conve-c3ul/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q7">
+<div class="ordinal"><a href="#q7" aria-label="Link to question 7">Amazon · 07 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do preorder and inorder sequences reconstruct a tree with distinct values?</h2>
+<details><summary>Sample answer</summary><p>The next preorder value is the subtree root. Find its index in a prebuilt inorder map, then construct the left and right intervals in sequence. Empty intervals return null.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/amazon-software-development-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q8">
+<div class="ordinal"><a href="#q8" aria-label="Link to question 8">Amazon · 08 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How can you recognize a tree from undirected edges?</h2>
+<details><summary>Sample answer</summary><p>For n positive vertices require n minus one edges. Traverse from any vertex and count reached vertices. Reaching all n together with that edge count implies a tree.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/amazon-software-development-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q9">
+<div class="ordinal"><a href="#q9" aria-label="Link to question 9">Amazon · 09 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you reconstruct an itinerary starting at JFK using every ticket?</h2>
+<details><summary>Sample answer</summary><p>Use a directed multigraph so duplicate tickets remain separate. Consume outgoing edges during depth-first traversal and append airports on backtracking. Reverse the result. Use ordered edges if lexical order matters.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/amazon-software-development-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q10">
+<div class="ordinal"><a href="#q10" aria-label="Link to question 10">Amazon · 10 #</a><span class="kind guide">Interview guide</span></div>
+<h2>Can a student complete every course given prerequisite pairs?</h2>
+<details><summary>Sample answer</summary><p>Count outstanding prerequisites. Queue available courses and remove their outgoing dependencies as each finishes. If fewer than all courses finish, a cycle blocks completion.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/amazon-software-development-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Amazon</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/amazon-ownership">Customer focus and ownership ↗</a><a class="guide-link" href="/en/questions/amazon-coding">Coding and optimization ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/amazon">← Amazon questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

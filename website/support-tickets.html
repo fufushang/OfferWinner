@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>支持工单 · OfferWinner</title>
+  <link rel="stylesheet" href="/site/product.css">
+  <script defer src="/site/support-tickets.js"></script>
+</head>
+<body>
+  <header class="header"><div class="wrap nav">
+    <a class="brand" href="/overview" data-en-href="/en" aria-label="OfferWinner"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Offer<span>Winner</span></a>
+    <nav aria-label="主导航" id="support-nav">
+      <a href="/overview" data-en-href="/en" data-en="Home">首页</a>
+      <a href="/interview" data-en-href="/en/interview" data-en="Interviews">面试</a>
+      <a href="/written" data-en-href="/en/written" data-en="Coding">笔试</a>
+      <a href="/privacy" data-en-href="/en/privacy" data-en="Privacy">隐私与兼容</a>
+      <a href="/pricing" data-en-href="/en/pricing" data-en="Pricing">定价</a>
+      <a href="/manual" data-en-href="/en/manual" data-en="Help">帮助</a>
+      <!-- site-account -->
+      <a class="nav-language" lang="en" hreflang="en" href="/en/support" id="support-language">English</a>
+    </nav>
+    <a class="nav-cta" href="/overview#download" data-en-href="/en#download"><span data-en="Get for Windows">获取 Windows 版</span> <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap account-page ticket-page">
+    <h1 data-en="Support tickets">支持工单</h1>
+    <div class="account-grid">
+      <section class="account-card" aria-labelledby="new-ticket-title">
+        <h2 id="new-ticket-title" data-en="New ticket">提交问题</h2>
+        <form id="new-ticket" method="post" action="/web-api/support-ticket">
+          <label><span data-en="Describe the issue">问题描述</span><textarea name="message" maxlength="1000" rows="5" required></textarea></label>
+          <p class="account-note" data-en="Keep passwords, verification codes, and full card numbers out of tickets.">请勿填写密码、验证码或完整卡号。</p>
+          <div><button type="submit" class="primary" disabled data-en="Submit ticket">提交工单</button></div>
+        </form>
+        <p id="ticket-status" class="account-status" role="status"></p>
+      </section>
+      <section class="account-card" aria-labelledby="my-tickets-title">
+        <h2 id="my-tickets-title" data-en="My tickets">我的工单</h2>
+        <p id="tickets-status" class="account-note" role="status" data-en="Loading tickets…">正在加载工单…</p>
+        <div id="my-tickets"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

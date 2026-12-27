@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>我的账号 · OfferWinner</title>
+  <link rel="stylesheet" href="/site/product.css">
+  <script defer src="/site/access-time.js"></script>
+  <script defer src="/site/my-account.js"></script>
+</head>
+<body>
+  <header class="header"><div class="wrap nav">
+    <a class="brand" href="/overview" id="account-home" data-english-href="/en" aria-label="OfferWinner 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Offer<span>Winner</span></a>
+    <nav aria-label="主导航" id="account-nav">
+      <a href="/overview" data-english-href="/en" data-label="Home">首页</a>
+      <a href="/interview" data-english-href="/en/interview" data-label="Interviews">面试</a>
+      <a href="/written" data-english-href="/en/written" data-label="Coding">笔试</a>
+      <a href="/privacy" data-english-href="/en/privacy" data-label="Privacy">隐私与兼容</a>
+      <a href="/pricing" data-english-href="/en/pricing" data-label="Pricing">定价</a>
+      <a href="/manual" data-english-href="/en/manual" data-label="Help">帮助</a>
+      <!-- site-account -->
+      <a class="nav-language" lang="en" hreflang="en" href="/en/my-account" id="account-language">English</a>
+    </nav>
+    <a class="nav-cta" href="/overview#download" data-english-href="/en#download"><span class="nav-cta-label" data-label="Get for Windows">获取 Windows 版</span> <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap account-page">
+    <h1 data-label="My account">我的账号</h1>
+    <div class="account-grid">
+      <section class="account-card" aria-labelledby="account-details-title">
+        <h2 id="account-details-title" data-label="Account details">账号信息</h2>
+        <p id="account-status" class="account-status" role="status" data-label="Loading account details…">正在加载账号信息…</p>
+        <dl id="account-details" hidden>
+          <div><dt data-label="Account">账号</dt><dd id="account-name"></dd></div>
+          <div><dt data-label="Email">邮箱</dt><dd id="account-email"></dd></div>
+          <div><dt data-label="Purchase market">购买地区</dt><dd><a id="market-pricing"></a></dd></div>
+          <div id="account-access-row" hidden><dt data-label="Hosted service access">剩余时长或到期时间</dt><dd id="account-access"></dd></div>
+        </dl>
+        <a id="admin-link" class="text-link" href="/admin" hidden data-label="Administration">管理后台</a>
+      </section>
+      <section class="account-card" aria-labelledby="account-password-title">
+        <h2 id="account-password-title" data-label="Change password">更改密码</h2>
+        <form id="account-password" method="post" action="/web-api/change-password">
+          <label><span data-label="Current password">当前密码</span><input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+          <label><span data-label="New password">新密码</span><input name="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
+          <div class="account-form-actions">
+            <button class="primary" type="submit" disabled data-label="Save password">保存密码</button>
+            <a class="text-link" href="/login?next=/my-account#request-reset" id="account-reset" data-label="Forgot your password?">忘记密码？</a>
+          </div>
+          <p id="account-password-status" class="account-status" role="status"></p>
+        </form>
+      </section>
+      <section class="account-card account-billing" aria-labelledby="account-billing-title">
+        <h2 id="account-billing-title" data-label="Billing">账单</h2>
+        <p id="billing-note" class="account-note" data-label="Demo billing. No payment is collected.">这里显示模拟账单，不会产生扣款。</p>
+        <p id="billing-status" class="account-status" role="status" data-label="Loading billing…">正在加载账单…</p>
+        <div id="account-billing" hidden>
+          <dl>
+            <div><dt data-label="Current plan">当前方案</dt><dd id="billing-plan"></dd></div>
+            <div id="billing-expiry-row" hidden><dt data-label="Expires">到期时间</dt><dd id="billing-expiry"></dd></div>
+          </dl>
+          <h3 data-label="Recent orders">近期订单</h3>
+          <p id="billing-empty" class="account-note" data-label="No confirmed orders yet.">暂无已确认的订单。</p>
+          <div id="billing-table" class="account-table" hidden>
+            <table>
+              <thead><tr><th scope="col" data-label="Plan">方案</th><th scope="col" data-label="Confirmed at">确认时间</th><th scope="col" data-label="Charge">扣款</th></tr></thead>
+              <tbody id="billing-history"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+    <a class="text-link" href="/affiliate" data-english-href="/en/affiliate" data-label="Affiliate">邀请赚钱</a>
+    <a class="text-link" href="/support" data-english-href="/en/support" data-label="Support tickets">支持工单</a>
+  </main>
+</body>
+</html>

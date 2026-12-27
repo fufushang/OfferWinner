@@ -1,0 +1,398 @@
+{
+  "name": "Meta",
+  "slug": "meta",
+  "intro": "Practice concise solutions to interval, string and tree problems. Then explain what happens to messages, comments and edits when a client disconnects or a post gets unusually popular.",
+  "sources": [
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6575634/meta-got-offer-swe-e3-us-new-grad-by-ano-640h/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6242211/meta-swe-intern-by-anonymous_user-dm4b/",
+      "year": 2025
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview"
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8464329/meta-technical-screen-by-anonymous_user-912f/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7357112/my-full-meta-interview-experience-sept-o-6bik/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6463713/meta-vo-e3-us-offer-by-anonymous_user-wcwk/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7072760/meta-phone-screening-by-anonymous_user-4pxr/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7298185/meta-phone-screening-experience-october-ajh8w/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7001293/meta-phone-screen-passed-by-codingwithmi-o0sd/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7304539/meta-software-engineer-bengaluru-phone-s-jw3w/",
+      "year": 2025
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "intervals",
+      "title": "Arrays and intervals",
+      "questions": [
+        {
+          "id": 1,
+          "question": "How would you merge two already sorted lists of overlapping intervals?",
+          "answer": "Advance the smaller next start across both lists. Extend the last emitted end on overlap, otherwise append a new interval. This avoids sorting the combined input and takes linear time.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "How do you intersect two sorted lists of disjoint closed intervals?",
+          "answer": "Compare the later start with the earlier end. Emit that interval if the start does not exceed the end. Advance whichever interval ends first. Equal endpoints can produce a single-point intersection.",
+          "source": 2
+        },
+        {
+          "id": 3,
+          "question": "Which positive integer is the kth one missing from a strictly increasing array?",
+          "answer": "At index i the number missing through that value is a[i] minus i minus one. Find the first index with count at least k, or n if absent. Return index plus k.",
+          "source": 2
+        },
+        {
+          "id": 4,
+          "question": "How do you compute the intersection of two unsorted arrays?",
+          "answer": "Clarify whether duplicates matter. For distinct results, store the smaller input in a set and remove each match as it is emitted. For multiset intersection, decrement remaining counts instead.",
+          "source": 3
+        },
+        {
+          "id": 5,
+          "question": "How do you compact a sorted array to one copy per value?",
+          "answer": "Keep a write cursor. Copy a number only if it differs from the last written value or the output is empty. The cursor ends at the logical length.",
+          "source": 4
+        },
+        {
+          "id": 6,
+          "question": "Which buildings have an unobstructed ocean view to the right?",
+          "answer": "Scan from right to left with the tallest height seen. Keep only strictly taller buildings if equal heights block the view. Reverse the recorded indices to restore street order.",
+          "source": 5
+        },
+        {
+          "id": 7,
+          "question": "Can you merge sorted arrays without concatenating and sorting?",
+          "answer": "Store each nonempty array's first element and coordinates in a heap. Repeatedly emit the minimum and advance that array. Keep one candidate per array regardless of total input size.",
+          "source": 6
+        },
+        {
+          "id": 8,
+          "question": "How can each output hold the product of every other element without division?",
+          "answer": "Write running prefix products into the output. Sweep backward multiplying by the running suffix product before incorporating the current element. Zeros require no special branch.",
+          "source": 3
+        },
+        {
+          "id": 9,
+          "question": "How do you produce the next lexicographic permutation in place?",
+          "answer": "Find the rightmost ascent. Swap its lower element with the smallest greater suffix element, found from the right. Reverse the suffix. A fully descending array wraps to ascending order.",
+          "source": 3
+        },
+        {
+          "id": 10,
+          "question": "How do you return distinct triples summing to zero?",
+          "answer": "Sort the numbers. Fix each distinct first value, then move inward from both ends according to the sum. After a match skip repeated endpoint values. Three zeros yield one triple.",
+          "source": 3
+        }
+      ]
+    },
+    {
+      "slug": "strings",
+      "title": "String and expression processing",
+      "questions": [
+        {
+          "id": 11,
+          "question": "How do you evaluate nonnegative integers joined by addition and multiplication?",
+          "answer": "Accumulate the current product separately from completed terms. At a plus sign add the product to the total and start another term. Flush the final product after reading all digits.",
+          "source": 1
+        },
+        {
+          "id": 12,
+          "question": "How can one string specify the sort order of another?",
+          "answer": "Count target characters. Emit each specified character as often as its count, then append unspecified characters in original order. Clarify whether those leftovers need a particular ordering.",
+          "source": 2
+        },
+        {
+          "id": 13,
+          "question": "How can you identify which opening bracket matches each closer?",
+          "answer": "Store opening positions and types on a stack. A valid closing symbol consumes the top and records the pair of indices. If the stack is empty or types disagree, report the first mismatch.",
+          "source": 3
+        },
+        {
+          "id": 14,
+          "question": "How would you validate an abbreviation mixing letters and skipped lengths?",
+          "answer": "Walk both strings. A letter must match the current word position. Parse a full digit run, reject a leading zero and skip exactly that many characters. Both inputs must finish together.",
+          "source": 7
+        },
+        {
+          "id": 15,
+          "question": "How do you classify a full-form IPv4 or IPv6 string?",
+          "answer": "For IPv4 require four decimal groups in range 0–255 without redundant leading zeros. For uncompressed IPv6 require eight groups of one to four hexadecimal digits. Reject mixed separators and empty groups.",
+          "source": 8
+        },
+        {
+          "id": 16,
+          "question": "What is the longest uniform substring achievable with at most k replacements?",
+          "answer": "Maintain a sliding window and character frequencies. Its true replacement cost is width minus the largest count. Shrink until feasible and record the longest window. Recomputing the maximum is cheap for a fixed alphabet.",
+          "source": 3
+        },
+        {
+          "id": 17,
+          "question": "Can one deletion make a string palindromic?",
+          "answer": "Move inward while endpoints match. At the first mismatch, test the remaining substring after skipping either endpoint. Any single successful deletion must resolve that first disagreement.",
+          "source": 3
+        },
+        {
+          "id": 18,
+          "question": "How would you group anagrams without comparing every pair?",
+          "answer": "Use a sorted character sequence as the grouping key. For a fixed small alphabet a frequency tuple avoids sorting. Specify normalization of case and spaces before generating keys.",
+          "source": 3
+        },
+        {
+          "id": 19,
+          "question": "How do you validate several kinds of nested brackets?",
+          "answer": "Push the expected closer for each opener. Each closing symbol must match the stack top. Reject an empty pop or any leftover expectation. Equal counts cannot detect crossed pairs.",
+          "source": 3
+        },
+        {
+          "id": 20,
+          "question": "How would you report duplicate names across nested folders?",
+          "answer": "Traverse folders iteratively. Count filenames independently of their full paths and emit a name when its count reaches two. Clarify whether two different paths with identical basenames qualify.",
+          "source": 8
+        }
+      ]
+    },
+    {
+      "slug": "graphs",
+      "title": "Trees and graph traversal",
+      "questions": [
+        {
+          "id": 21,
+          "question": "Can a search tree become a sorted doubly linked list in place?",
+          "answer": "Visit nodes in order, saving the original right subtree before rewiring. Link each node to its predecessor and retain the first node. Connect tail to head if the contract requires a circle.",
+          "source": 1
+        },
+        {
+          "id": 22,
+          "question": "How would you weight integers by nesting depth?",
+          "answer": "Pass the current depth through a recursive walk. Multiply a scalar by that depth and sum child results one level deeper. Start outer integers at depth one and let empty lists contribute zero.",
+          "source": 1
+        },
+        {
+          "id": 23,
+          "question": "How many edges form the longest path through a binary tree?",
+          "answer": "Return subtree height in nodes from a postorder traversal, using zero for null. At each node the two child heights sum to a path length in edges. Keep the largest across all nodes.",
+          "source": 6
+        },
+        {
+          "id": 24,
+          "question": "Which nodes are visible from the right side of a tree?",
+          "answer": "Visit root, right child and left child in that order. Record the first node encountered at each depth. A deeper left subtree still contributes when the right side ends early.",
+          "source": 2
+        },
+        {
+          "id": 25,
+          "question": "How do you alternate traversal direction starting with a right-to-left level?",
+          "answer": "Process levels with a queue. Store the ith value at i or width minus one minus i depending on direction. Keep child insertion order fixed and toggle after each level.",
+          "source": 9
+        },
+        {
+          "id": 26,
+          "question": "Where do two paths in a binary search tree first meet when traced upward?",
+          "answer": "Walk down from the root while both target values are strictly on the same side. The first split, including equality at either target, gives their lowest common ancestor when both exist.",
+          "source": 3
+        },
+        {
+          "id": 27,
+          "question": "How would you find the nearest maze exit excluding the entrance?",
+          "answer": "Start BFS at the entrance and mark cells when queued. Return the distance of the first different boundary cell reached. An entrance on the boundary is still distance zero and excluded.",
+          "source": 4
+        },
+        {
+          "id": 28,
+          "question": "How large can an island become after changing one water cell?",
+          "answer": "Label connected land and store each component size. At every water cell add one to the sizes of distinct adjacent labels. Avoid counting one island twice and handle an entirely filled grid.",
+          "source": 10
+        },
+        {
+          "id": 29,
+          "question": "How do you sum BST values inside a closed range?",
+          "answer": "Include a node when its value falls inside the bounds. In a strict BST skip the left side at or below the lower bound and skip the right side at or above the upper bound.",
+          "source": 3
+        },
+        {
+          "id": 30,
+          "question": "Can every graph vertex be assigned to one of two opposing groups?",
+          "answer": "Start a two-color traversal in every disconnected component. Give each unvisited neighbor the opposite color. An edge joining equal colors proves the assignment impossible, including a self-loop.",
+          "source": 3
+        }
+      ]
+    },
+    {
+      "slug": "algorithms",
+      "title": "Algorithms and product systems",
+      "questions": [
+        {
+          "id": 31,
+          "question": "How would you traverse a matrix in alternating diagonals?",
+          "answer": "Cells on one diagonal share the same row-plus-column sum. For each sum compute valid row bounds, alternate their traversal direction and derive each column from the sum.",
+          "source": 6
+        },
+        {
+          "id": 32,
+          "question": "How do you enumerate fixed-size combinations from an input list?",
+          "answer": "Build a partial selection and recurse only on later indices. Emit it when its size reaches k. Prune when too few positions remain and clarify whether repeated values represent distinct choices.",
+          "source": 6
+        },
+        {
+          "id": 33,
+          "question": "How would you compute a power efficiently for negative integer exponents?",
+          "answer": "Use exponentiation by squaring. For a negative exponent invert the base and widen the exponent before negating its minimum value. Multiply the accumulator on set bits and halve the exponent each iteration.",
+          "source": 7
+        },
+        {
+          "id": 34,
+          "question": "How would you retain the k closest points to the origin from a stream?",
+          "answer": "Compare squared distances using a wide numeric type. Keep a max-heap of k candidates and replace its farthest point when a closer one arrives. Specify tie handling.",
+          "source": 3
+        },
+        {
+          "id": 35,
+          "question": "Can two stacks provide FIFO behavior?",
+          "answer": "Push incoming items onto one stack. When the outgoing stack is empty, pour all incoming items into it. Each item crosses once, giving amortized constant-time operations.",
+          "source": 3
+        },
+        {
+          "id": 36,
+          "question": "How do you copy a list containing arbitrary random pointers?",
+          "answer": "Create one new node per original and store the correspondence. In a second pass resolve next and random links through that map. Preserve nulls, shared targets and links back to earlier nodes.",
+          "source": 3
+        },
+        {
+          "id": 37,
+          "question": "How do you interleave the first and last nodes of a linked list?",
+          "answer": "Find the midpoint, detach and reverse the latter half, then weave the halves together. Save both next pointers before each splice and leave an odd middle node at the end.",
+          "source": 3
+        },
+        {
+          "id": 38,
+          "question": "What is the maximum sum of a path anywhere in a binary tree?",
+          "answer": "Return the node value plus the best positive child contribution. Compare a global candidate using both positive branches. Initialize below every possible value so an all-negative tree chooses one node.",
+          "source": 3
+        },
+        {
+          "id": 39,
+          "question": "How do you enumerate arrangements of n nonattacking queens?",
+          "answer": "Place one queen per row. Track occupied columns and both diagonal indices. Undo all three marks when returning from a branch. A complete board is one solution.",
+          "source": 3
+        },
+        {
+          "id": 40,
+          "question": "How would you finish and improve a partially implemented game during a coding round?",
+          "answer": "Run the existing tests and trace one legal turn. Implement missing rules before tuning strategy. Compare candidate moves on fixed scenarios and retain counterexamples where a local choice loses later.",
+          "source": 5
+        }
+      ]
+    },
+    {
+      "slug": "social-products",
+      "title": "Social products and teamwork",
+      "questions": [
+        {
+          "id": 41,
+          "question": "How would you design a Stories feature with expiring posts?",
+          "answer": "Store media separately from story metadata. Build viewer-specific queues and enforce expiry and visibility at read time. Background cleanup can reclaim media later without extending the viewing window.",
+          "source": 3
+        },
+        {
+          "id": 42,
+          "question": "How would you support messaging across several devices per user?",
+          "answer": "Persist each accepted message with a stable ID and conversation sequence. Track delivery per device, replay gaps after reconnect and distinguish delivery from a read receipt.",
+          "source": 3
+        },
+        {
+          "id": 43,
+          "question": "How can comments update live on an unusually popular post?",
+          "answer": "Persist comments in order per post and fan out through regional subscribers. Batch bursts for slower clients. Give each viewer a cursor so missed comments can be recovered on reconnect.",
+          "source": 3
+        },
+        {
+          "id": 44,
+          "question": "How would you keep a shared document consistent during concurrent edits?",
+          "answer": "Choose an explicit merge model such as operational transformation. Tag edits with a base version, transform concurrent operations and checkpoint snapshots. Test simultaneous inserts and an offline editor rejoining.",
+          "source": 3
+        },
+        {
+          "id": 45,
+          "question": "How would you design search suggestions while a user types?",
+          "answer": "Retrieve a small prefix-based candidate set, rank by popularity and context, and suppress stale responses on the client. Apply visibility checks before displaying any candidate.",
+          "source": 3
+        },
+        {
+          "id": 46,
+          "question": "How would you distinguish a trending topic from a permanently popular one?",
+          "answer": "Compare recent activity with a historical baseline and require enough independent contributors. Maintain short time buckets per locale and evaluate whether a burst persists across neighboring windows.",
+          "source": 3
+        },
+        {
+          "id": 47,
+          "question": "How would you handle millions of card transactions per hour?",
+          "answer": "Partition by account where ordering matters, record attempts durably and deduplicate retries by operation ID. Reconcile the ledger with provider settlements. Size capacity for peak traffic and delayed responses.",
+          "source": 3
+        },
+        {
+          "id": 48,
+          "question": "Why would you want to work at Meta?",
+          "answer": "I enjoy building features where a small latency improvement changes how people interact. My work on live collaboration taught me to care about missed updates. I would like to tackle that problem at much larger scale.",
+          "source": 3
+        },
+        {
+          "id": 49,
+          "question": "What constructive feedback changed one of your habits?",
+          "answer": "A reviewer found my large patches difficult to verify. I split the next migration into an interface change, a data backfill and a cutover. Reviewers could evaluate and revert each independently.",
+          "source": 3
+        },
+        {
+          "id": 50,
+          "question": "When did you have to take the lead unexpectedly?",
+          "answer": "Our release owner became unavailable during a migration. I gathered the owners of the remaining checks, documented a stop condition and coordinated the cutover. We handed the next shift a clear recovery checklist.",
+          "source": 3
+        }
+      ]
+    }
+  ]
+}

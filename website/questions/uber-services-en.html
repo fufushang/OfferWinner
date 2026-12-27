@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uber Interview Questions · Service and object design | OfferWinner</title>
+<meta name="description" content="6 Uber questions on service and object design with sources and sample answers. How would you rank restaurants near a rider with a tight latency budget?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Uber Interview Questions · Service and object design">
+<meta property="og:description" content="6 Uber questions on service and object design with sources and sample answers. How would you rank restaurants near a rider with a tight latency budget?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/uber-services">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/uber-services#page",
+      "url": "/en/questions/uber-services",
+      "inLanguage": "en",
+      "name": "Uber Interview Questions · Service and object design | OfferWinner",
+      "description": "6 Uber questions on service and object design with sources and sample answers. How would you rank restaurants near a rider with a tight latency budget?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Uber Interview Questions · Service and object design",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/uber#page"
+      },
+      "articleSection": "Service and object design",
+      "citation": [
+        "https://leetcode.com/discuss/post/7217970/uber-sde2-interview-experience-us-offer-hfj64/",
+        "https://leetcode.com/discuss/post/7270594/usa-uber-swe-ii-backend-interview-by-mat-wibz/",
+        "https://leetcode.com/discuss/post/7706639/uber-l4-sde-2-interview-experience-offer-r0k1/",
+        "https://leetcode.com/discuss/post/7182332/uber-sde-2-interview-experience-l4-banga-fd1d/",
+        "https://leetcode.com/discuss/post/6770968/uber-l4-bangalore-offer-by-10399vk-c73t/",
+        "https://leetcode.com/discuss/post/8351633/uber-interview-experience-october-2025-r-y75m/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Uber Interview Questions",
+            "item": "/en/questions/uber"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Uber Interview Questions · Service and object design",
+            "item": "/en/questions/uber-services"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/uber">Uber interviews</a></nav>
+<h1>Service and object design</h1>
+<p class="intro">6 questions · Uber · Set 4 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q19">
+<div class="ordinal"><a href="#q19" aria-label="Link to question 19">Uber · 19 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you rank restaurants near a rider with a tight latency budget?</h2>
+<details><summary>Sample answer</summary><p>Fetch nearby candidates from a spatial index, remove unavailable restaurants, then rank using delivery estimates and preferences. Cache region-level candidates and compute user-specific features only for the shortlist.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7217970/uber-sde2-interview-experience-us-offer-hfj64/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q20">
+<div class="ordinal"><a href="#q20" aria-label="Link to question 20">Uber · 20 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you prevent two simultaneous reservations for one room?</h2>
+<details><summary>Sample answer</summary><p>Find the insertion point in a room's sorted schedule and check neighboring intervals. Repeat the check inside a per-room transaction or enforce overlap exclusion in storage. Return alternatives on conflict.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7270594/usa-uber-swe-ii-backend-interview-by-mat-wibz/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q21">
+<div class="ordinal"><a href="#q21" aria-label="Link to question 21">Uber · 21 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would a concurrent circuit breaker limit requests after a threshold?</h2>
+<details><summary>Sample answer</summary><p>Update a windowed counter atomically. Open the breaker at the defined threshold, reject work during cooldown and admit bounded probes in half-open state. Ignore late outcomes from older generations.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7706639/uber-l4-sde-2-interview-experience-offer-r0k1/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q22">
+<div class="ordinal"><a href="#q22" aria-label="Link to question 22">Uber · 22 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you find which train occupied a platform at a specific time?</h2>
+<details><summary>Sample answer</summary><p>Store nonoverlapping intervals per platform and a reverse index per train. Find the latest start at or before the query and check its exclusive end. Update both indexes in one operation.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7182332/uber-sde-2-interview-experience-l4-banga-fd1d/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q23">
+<div class="ordinal"><a href="#q23" aria-label="Link to question 23">Uber · 23 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you model a parking lot with different vehicle sizes?</h2>
+<details><summary>Sample answer</summary><p>Separate spaces, vehicles, tickets and allocation rules. Reserve a compatible space atomically, issue one ticket and make ticket closure idempotent so duplicate exits cannot release a newly occupied spot.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6770968/uber-l4-bangalore-offer-by-10399vk-c73t/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q24">
+<div class="ordinal"><a href="#q24" aria-label="Link to question 24">Uber · 24 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would a publish-subscribe queue preserve processing order?</h2>
+<details><summary>Sample answer</summary><p>Agree on an ordering key, serialize appends per partition and track each subscriber's offset separately. A failed delivery blocks later work for that key until retry or an explicit skip decision.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8351633/uber-interview-experience-october-2025-r-y75m/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Uber</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/uber-events">State and event processing ↗</a><a class="guide-link" href="/en/questions/uber-marketplace">Marketplace product decisions ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/uber">← Uber questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

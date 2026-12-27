@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Interview Questions · Trees, matrices and heaps | OfferWinner</title>
+<meta name="description" content="10 Microsoft questions on trees, matrices and heaps with sources and sample answers. How do you test whether a tree has equally many A and B nodes without a helper function?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Microsoft Interview Questions · Trees, matrices and heaps">
+<meta property="og:description" content="10 Microsoft questions on trees, matrices and heaps with sources and sample answers. How do you test whether a tree has equally many A and B nodes without a helper function?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/microsoft-trees">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/microsoft-trees#page",
+      "url": "/en/questions/microsoft-trees",
+      "inLanguage": "en",
+      "name": "Microsoft Interview Questions · Trees, matrices and heaps | OfferWinner",
+      "description": "10 Microsoft questions on trees, matrices and heaps with sources and sample answers. How do you test whether a tree has equally many A and B nodes without a helper function?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Microsoft Interview Questions · Trees, matrices and heaps",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/microsoft#page"
+      },
+      "articleSection": "Trees, matrices and heaps",
+      "citation": [
+        "https://www.reddit.com/r/csMajors/comments/1wq4inb/microsoft_swe_intern_interview_what_to_expect/",
+        "https://leetcode.com/discuss/post/8526095/my-microsoft-on-campus-internship-interv-epi9/",
+        "https://leetcode.com/discuss/post/7495317/microsoft-interview-experience-swe-gener-0cqi/",
+        "https://leetcode.com/discuss/post/7516846/microsoft-sde-2-usa-by-akshithasudini-6sjr/",
+        "https://leetcode.com/discuss/post/6563980/microsoft-l60-interview-experience-benga-kw4i/",
+        "https://igotanoffer.com/blogs/tech/microsoft-engineering-manager-interview",
+        "https://leetcode.com/discuss/post/6331043/microsoft-swe-internship-interview-exper-sv0y/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Microsoft Interview Questions",
+            "item": "/en/questions/microsoft"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Microsoft Interview Questions · Trees, matrices and heaps",
+            "item": "/en/questions/microsoft-trees"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/microsoft">Microsoft interviews</a></nav>
+<h1>Trees, matrices and heaps</h1>
+<p class="intro">10 questions · Microsoft · Set 2 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q11">
+<div class="ordinal"><a href="#q11" aria-label="Link to question 11">Microsoft · 11 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you test whether a tree has equally many A and B nodes without a helper function?</h2>
+<details><summary>Sample answer</summary><p>Use an explicit stack. Add one for A and subtract one for B while pushing children. A final balance of zero means equal counts. Clarify how other labels should be treated.</p></details>
+<div class="attribution">Source · <a class="source" href="https://www.reddit.com/r/csMajors/comments/1wq4inb/microsoft_swe_intern_interview_what_to_expect/" target="_blank" rel="noopener noreferrer">Reddit · r/csMajors ↗</a></div></article>
+<article id="q12">
+<div class="ordinal"><a href="#q12" aria-label="Link to question 12">Microsoft · 12 #</a><span class="kind report">Candidate report</span></div>
+<h2>Can a word be traced through adjacent cells without reusing a position?</h2>
+<details><summary>Sample answer</summary><p>Start at each matching first letter. Mark the cell while exploring four neighbors for the next character, then restore it before returning. A character-count check can rule out impossible inputs early.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8526095/my-microsoft-on-campus-internship-interv-epi9/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q13">
+<div class="ordinal"><a href="#q13" aria-label="Link to question 13">Microsoft · 13 #</a><span class="kind report">Candidate report</span></div>
+<h2>Do pairwise race results determine a unique finishing order?</h2>
+<details><summary>Sample answer</summary><p>Create directed precedence edges and run a topological sort. A cycle means contradictory results. Multiple available runners at one step imply ambiguity. A unique ordering identifies both endpoints.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8526095/my-microsoft-on-campus-internship-interv-epi9/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q14">
+<div class="ordinal"><a href="#q14" aria-label="Link to question 14">Microsoft · 14 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you recursively copy nodes with arbitrary links and cycles?</h2>
+<details><summary>Sample answer</summary><p>Create and memoize the clone before following any outgoing links. Reuse a recorded clone whenever a cycle revisits it. This preserves object identity even when two links reach the same target.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7495317/microsoft-interview-experience-swe-gener-0cqi/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q15">
+<div class="ordinal"><a href="#q15" aria-label="Link to question 15">Microsoft · 15 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you remove a node with two children from a search tree?</h2>
+<details><summary>Sample answer</summary><p>Find its inorder successor in the right subtree. Move the successor's key and associated value into place, then remove the successor from its previous position. Preserve its possible right child.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7516846/microsoft-sde-2-usa-by-akshithasudini-6sjr/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q16">
+<div class="ordinal"><a href="#q16" aria-label="Link to question 16">Microsoft · 16 #</a><span class="kind report">Candidate report</span></div>
+<h2>How does a clockwise image rotation extend to an m-by-n rectangle?</h2>
+<details><summary>Sample answer</summary><p>Allocate an n-by-m result. Map input row r and column c to output row c and column m−1−r. A square-only diagonal swap cannot directly handle the changed shape.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6563980/microsoft-l60-interview-experience-benga-kw4i/" target="_blank" rel="noopener noreferrer">LeetCode Discuss ↗</a></div></article>
+<article id="q17">
+<div class="ordinal"><a href="#q17" aria-label="Link to question 17">Microsoft · 17 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you encode a tree with a variable number of children?</h2>
+<details><summary>Sample answer</summary><p>Write each value with its child count in preorder. Read one node and recursively consume exactly its declared number of children. Reject incomplete streams and excess trailing nodes.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/microsoft-engineering-manager-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q18">
+<div class="ordinal"><a href="#q18" aria-label="Link to question 18">Microsoft · 18 #</a><span class="kind report">Candidate report</span></div>
+<h2>How does in-place heap sort produce ascending output?</h2>
+<details><summary>Sample answer</summary><p>Build a max heap, swap its root with the last active element and shrink the heap. Restore the root invariant after each swap. The sorted suffix grows in O(n log n) total time.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6331043/microsoft-swe-internship-interview-exper-sv0y/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q19">
+<div class="ordinal"><a href="#q19" aria-label="Link to question 19">Microsoft · 19 #</a><span class="kind report">Candidate report</span></div>
+<h2>How long can a subsequence be if consecutive letters differ by at most k alphabet positions?</h2>
+<details><summary>Sample answer</summary><p>Maintain the best length ending at each letter. For a new character take one plus the maximum over allowed predecessor letters. Update only its own slot and retain the global best.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6331043/microsoft-swe-internship-interview-exper-sv0y/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q20">
+<div class="ordinal"><a href="#q20" aria-label="Link to question 20">Microsoft · 20 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How can you locate the inorder successor of a BST node?</h2>
+<details><summary>Sample answer</summary><p>If it has a right subtree, take that subtree’s leftmost node. Otherwise walk from the root, remembering the last ancestor where the search went left. The maximum node has no successor.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/microsoft-engineering-manager-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Microsoft</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/microsoft-sequences">Sequences and search ↗</a><a class="guide-link" href="/en/questions/microsoft-services">Services and application design ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/microsoft">← Microsoft questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

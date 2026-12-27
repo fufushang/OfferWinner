@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByteDance Interview Questions | OfferWinner</title>
+<meta name="description" content="Practice 30 ByteDance interview questions with source links and English sample answers. MySQL and large datasets, Caching and server I/O, Coding rounds.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ByteDance Interview Questions">
+<meta property="og:description" content="Practice 30 ByteDance interview questions with source links and English sample answers. MySQL and large datasets, Caching and server I/O, Coding rounds.">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/bytedance">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "/en/questions/bytedance#page",
+      "url": "/en/questions/bytedance",
+      "inLanguage": "en",
+      "name": "ByteDance Interview Questions | OfferWinner",
+      "description": "Practice 30 ByteDance interview questions with source links and English sample answers. MySQL and large datasets, Caching and server I/O, Coding rounds.",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "ByteDance Interview Questions",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions#page"
+      },
+      "hasPart": [
+        {
+          "@id": "/en/questions/bytedance-mysql#page",
+          "name": "ByteDance Interview Questions · MySQL and large datasets"
+        },
+        {
+          "@id": "/en/questions/bytedance-redis#page",
+          "name": "ByteDance Interview Questions · Caching and server I/O"
+        },
+        {
+          "@id": "/en/questions/bytedance-coding#page",
+          "name": "ByteDance Interview Questions · Coding rounds"
+        },
+        {
+          "@id": "/en/questions/bytedance-web#page",
+          "name": "ByteDance Interview Questions · Web applications and services"
+        },
+        {
+          "@id": "/en/questions/bytedance-design#page",
+          "name": "ByteDance Interview Questions · System design and project depth"
+        }
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "ByteDance Interview Questions",
+            "item": "/en/questions/bytedance"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a></nav>
+<h1>ByteDance Interview Questions</h1>
+<p class="intro">Study backend and full-stack interviews from Chinese and English candidate accounts. Follow a request from application code through caches and databases, then practice coding without a framework.</p>
+<p class="practice-note">30 questions · 5 topics · 6 public sources</p>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<div class="guide-search" hidden><label for="guide-search">Find a question</label><input id="guide-search" type="search" placeholder="Try Redis or teamwork"><select id="source-type" aria-label="Source type"><option value="">All sources</option><option value="report">Candidate reports</option><option value="guide">Interview guides</option></select><output id="guide-count" for="guide-search source-type" aria-live="polite"></output></div>
+<section class="company-index"><div class="chapter-list"><section class="chapter"><h2><a class="chapter-heading" href="/en/questions/bytedance-mysql">MySQL and large datasets<span>Practice →</span></a></h2>
+<div class="question-list"><a data-kind="report" href="/en/questions/bytedance-mysql#q1"><span>01</span>How does a MySQL replica apply a source transaction?</a>
+<a data-kind="report" href="/en/questions/bytedance-mysql#q2"><span>02</span>Does an index on three columns create three trees?</a>
+<a data-kind="report" href="/en/questions/bytedance-mysql#q3"><span>03</span>Why can auto-increment IDs have gaps after rollback?</a>
+<a data-kind="report" href="/en/questions/bytedance-mysql#q4"><span>04</span>How would you investigate a query ignoring a composite index?</a>
+<a data-kind="report" href="/en/questions/bytedance-mysql#q5"><span>05</span>How would you demonstrate transaction isolation with two sessions?</a>
+<a data-kind="report" href="/en/questions/bytedance-mysql#q6"><span>06</span>What would justify splitting a hundred-million-row table?</a></div></section>
+<section class="chapter"><h2><a class="chapter-heading" href="/en/questions/bytedance-redis">Caching and server I/O<span>Practice →</span></a></h2>
+<div class="question-list"><a data-kind="report" href="/en/questions/bytedance-redis#q7"><span>07</span>What makes common Redis operations fast?</a>
+<a data-kind="report" href="/en/questions/bytedance-redis#q8"><span>08</span>How does a large Redis key differ from a hot one?</a>
+<a data-kind="report" href="/en/questions/bytedance-redis#q9"><span>09</span>What protects Redis data across failures?</a>
+<a data-kind="report" href="/en/questions/bytedance-redis#q10"><span>10</span>When would you choose Jedis or Lettuce?</a>
+<a data-kind="report" href="/en/questions/bytedance-redis#q11"><span>11</span>What does zero-copy file transfer save?</a>
+<a data-kind="report" href="/en/questions/bytedance-redis#q12"><span>12</span>How can one thread wait for many sockets?</a></div></section>
+<section class="chapter"><h2><a class="chapter-heading" href="/en/questions/bytedance-coding">Coding rounds<span>Practice →</span></a></h2>
+<div class="question-list"><a data-kind="report" href="/en/questions/bytedance-coding#q13"><span>13</span>How do you group odd-position list nodes before even-position nodes?</a>
+<a data-kind="report" href="/en/questions/bytedance-coding#q14"><span>14</span>Can you find the longest balanced parentheses segment without a stack?</a>
+<a data-kind="report" href="/en/questions/bytedance-coding#q15"><span>15</span>How would you implement a max heap from scratch?</a>
+<a data-kind="report" href="/en/questions/bytedance-coding#q16"><span>16</span>How does stock profit change when repeated trades are allowed?</a>
+<a data-kind="report" href="/en/questions/bytedance-coding#q17"><span>17</span>Where do two acyclic linked lists first share a node?</a>
+<a data-kind="report" href="/en/questions/bytedance-coding#q18"><span>18</span>How long is the longest substring with distinct characters?</a></div></section>
+<section class="chapter"><h2><a class="chapter-heading" href="/en/questions/bytedance-web">Web applications and services<span>Practice →</span></a></h2>
+<div class="question-list"><a data-kind="report" href="/en/questions/bytedance-web#q19"><span>19</span>How would you justify choosing React for a project?</a>
+<a data-kind="report" href="/en/questions/bytedance-web#q20"><span>20</span>How does a Redux update reach the screen?</a>
+<a data-kind="report" href="/en/questions/bytedance-web#q21"><span>21</span>What distinguishes MySQL from a document database for an order service?</a>
+<a data-kind="report" href="/en/questions/bytedance-web#q22"><span>22</span>When would you shard a MongoDB collection?</a>
+<a data-kind="report" href="/en/questions/bytedance-web#q23"><span>23</span>How would middleware report response latency?</a>
+<a data-kind="report" href="/en/questions/bytedance-web#q24"><span>24</span>How do TCP and UDP affect an application protocol?</a></div></section>
+<section class="chapter"><h2><a class="chapter-heading" href="/en/questions/bytedance-design">System design and project depth<span>Practice →</span></a></h2>
+<div class="question-list"><a data-kind="report" href="/en/questions/bytedance-design#q25"><span>25</span>How would you retire a service without breaking consumers?</a>
+<a data-kind="report" href="/en/questions/bytedance-design#q26"><span>26</span>How would you serve an Instagram-style feed?</a>
+<a data-kind="report" href="/en/questions/bytedance-design#q27"><span>27</span>How did an order move through the backend in your project?</a>
+<a data-kind="report" href="/en/questions/bytedance-design#q28"><span>28</span>What might happen between submitting a Doubao prompt and seeing text?</a>
+<a data-kind="report" href="/en/questions/bytedance-design#q29"><span>29</span>How would you keep a long agent conversation within its context limit?</a>
+<a data-kind="report" href="/en/questions/bytedance-design#q30"><span>30</span>How would you implement a task-oriented AI agent?</a></div></section></div></section>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions">← All companies</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

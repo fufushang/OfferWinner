@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Dashboard · OfferWinner</title><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="partners.css"><link rel="stylesheet" href="notebook.css">
+<script defer src="katex.min.js"></script>
+</head>
+<body class="library">
+<aside>
+<header class="web-dashboard-only"><b class="logo">OW</b>OfferWinner</header>
+<nav aria-label="Dashboard"></nav>
+<button id="journalSettings" hidden>Local recording settings</button>
+<button id="dashboardChecks" class="web-dashboard-only">Help &amp; device checks</button>
+<details class="account-disclosure desktop-dashboard-only">
+  <summary class="dashboard-account">
+    <span id="dashboardAccountInitial" aria-hidden="true"></span>
+    <span><strong id="dashboardEmail"></strong><small>Account menu</small></span>
+  </summary>
+  <div id="accountActions">
+    <a href="#profile"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Account settings</a>
+    <button id="dashboardLogout" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>Log Out</button>
+    <hr>
+    <button id="dashboardQuit" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v10M7 5a9 9 0 1 0 10 0"/></svg>Quit</button>
+  </div>
+</details>
+</aside>
+<main><section id="home">
+<header class="page-heading">
+  <h1 id="dashboardHeading">Practice notebook</h1><span id="name" class="web-dashboard-only"></span>
+  <button id="homeUpgrade" class="action desktop-dashboard-only" type="button"><svg class="home-action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 4.5 4L12 3l4.5 7L21 6l-2 11H5L3 6ZM6 21h12"/></svg>Upgrade to Pro</button>
+</header>
+<section id="workspaceEntries" aria-label="Practice workspaces" hidden>
+  <div class="workspace-entries">
+    <div class="interview-entry">
+      <h2>Interview</h2>
+      <p>Follow a live transcript or type your questions.</p>
+      <div class="workspace-actions">
+        <select id="interviewAudioMode" aria-label="Interview audio">
+          <option value="interview-audio">With audio</option>
+          <option value="interview-phone">Phone interview (speakerphone)</option>
+          <option value="interview-silent">Without audio</option>
+        </select>
+        <button type="button" data-workspace="interview"><svg class="home-action-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-3 0h6"/></svg>Start interview</button>
+      </div>
+    </div>
+    <div class="written-entry">
+      <h2>Written practice</h2>
+      <p>Paste a problem to review the approach, code, and examples.</p>
+      <a id="writtenShortcutWarning" href="#shortcuts" hidden></a>
+      <div class="workspace-actions">
+        <div class="written-shortcut-flow" id="writtenShortcutFlow" hidden>
+          <span class="written-shortcut-step" data-written-shortcut="capture"></span><span>Screenshot</span>
+          <span class="written-shortcut-step" data-written-shortcut="solve"></span><span>Solve</span>
+        </div>
+        <button type="button" data-workspace="written"><svg class="home-action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M16.5 4.5l3 3M9 15l1-4 8-8a2.12 2.12 0 0 1 3 3l-8 8-4 1Z"/></svg>Start test</button>
+      </div>
+    </div>
+  </div>
+  <p id="workspaceStatus" role="status" hidden></p>
+</section>
+<section class="home-shortcuts desktop-dashboard-only" aria-labelledby="homeShortcutsTitle">
+  <header><h2 id="homeShortcutsTitle">Shortcuts</h2><a href="#shortcuts">See all shortcuts</a></header>
+  <div class="home-shortcuts-table">
+    <table aria-labelledby="homeShortcutsTitle">
+      <thead><tr><th scope="col">Action</th><th scope="col">Shortcut</th><th scope="col">Description</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Show or hide workspace</th><td><span data-home-shortcut="visibility"></span></td><td>Toggle the interview toolbar.</td></tr>
+        <tr><th scope="row">Take screenshot</th><td><span data-home-shortcut="capture"></span></td><td>Queue a screenshot from the selected display.</td></tr>
+        <tr><th scope="row">Solve</th><td><span data-home-shortcut="solve"></span></td><td>Submit the queued screenshots or current question.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p id="homeShortcutsStatus" role="status" hidden></p>
+</section>
+<div class="web-dashboard-only">
+<article class="feature"><div><p class="topic">Array practice</p><h2>Find the strongest<br>sensor interval.</h2><p>Track a changing signal. Return its best interval and explain how you break a tie.</p><button id="featuredPractice">Open this exercise →</button></div>
+<figure><figcaption>Signal change per reading</figcaption><div class="readings"><span>+3</span><span>−5</span><b>+4</b><b>−1</b><b>+3</b><span>−7</span><span>+6</span></div><small>Best interval · readings 2–4 (zero-based)</small></figure></article>
+<div class="home-links"><a href="#interviews"><strong>Practice library</strong><small>Browse by topic and difficulty →</small></a><a data-download="windows-setup.exe" target="_blank"><strong>Windows x64</strong><small>Download desktop app ↓</small></a><a href="#versions"><strong>Other downloads</strong><small>Version archive and Mac test builds →</small></a></div>
+</div></section><section id="detail" hidden></section></main>
+<dialog id="preview"><form method="dialog"><button aria-label="Close">×</button></form><div></div></dialog>
+<button id="support" class="web-dashboard-only" aria-label="Contact support">?</button>
+<script src="ui-language.js"></script><script src="practice-examples.js"></script><script src="answer-check.js"></script><script src="answer-format.js"></script><script src="practice-journal.js"></script><script src="dashboard-web.js"></script><script src="partner-qr.js"></script><script src="partners.js"></script><script src="dashboard-pages.js"></script><script src="dashboard-resources.js"></script><script src="audio-inputs.js"></script><script src="help.js"></script><script src="dashboard-audio.js"></script><script src="../shared/phone-voice.js"></script><script src="dashboard-phone.js"></script><script src="dashboard.js"></script>
+</body></html>

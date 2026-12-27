@@ -1,0 +1,51 @@
+body { background: #fbfaff; }
+.bank-bar { background:white; border-bottom:1px solid var(--line); }
+.bank-bar nav,.bank { width:min(940px, 90%); margin:auto; }
+.bank-bar nav,.bank footer,.filter { display:flex; gap:24px; align-items:center; }
+.bank-bar nav { min-height:72px; font-size:15px; }
+.bank-bar .brand { margin-right:auto; gap:8px; }
+.bank { padding:56px 0 30px; overflow-wrap:anywhere; }
+.bank a:hover,.bank-bar a:hover { color:var(--accent); text-decoration:underline; }
+.kicker,.ordinal,.bank footer { font-size:14px; color:var(--accent); font-weight:650; }
+.bank h1 { font-size:clamp(32px,5vw,52px); letter-spacing:-.035em; margin:16px 0; }
+.intro { line-height:1.85; color:var(--muted); font-size:17px; }
+.topics { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:16px; margin:28px 0 38px; }
+.topic,.bank article { padding:26px; background:white; border:1px solid var(--line); border-radius:18px; }
+.topic { display:grid; gap:8px; }
+.topic:hover { border-color:var(--accent); }
+.topic span { display:grid; place-items:center; width:44px; height:44px; margin-bottom:14px; font:bold 19px monospace; border-radius:13px; color:#a3431f; background:#ffede2; }
+.topic[href$="/python-interview"] span { color:#155985; background:#dff1ff; }
+.topic[href$="/ai-interview"] span { color:var(--accent); background:#ede7ff; }
+.topic[href$="/cpp-interview"] span { color:#12604e; background:#d9f6ec; }
+.bank .clauses { font-size:14px; }
+.clauses a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+@media(min-width:601px) {
+  .topics:has(> :nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.topic strong,.bank h2 { font-size:20px; line-height:1.55; }
+.topic small,.filter output { color:var(--muted); font-size:14px; }
+.filter { flex-wrap:wrap; gap:12px; font-weight:600; }
+.filter input { flex:1; min-width:0; font:inherit; font-weight:400; padding:12px; border:1px solid #c3b8d7; border-radius:10px; }
+.group,.bank footer { margin-top:40px; }
+.group h2 { padding-bottom:10px; }
+.entry { display:flex; gap:18px; line-height:1.65; padding:15px 0; border-bottom:1px solid var(--line); }
+.entry span { flex: none; color:var(--accent); font-family:monospace; font-size:16px; }
+.bank article { margin:22px 0; scroll-margin-top:20px; }
+.bank article:target { border-color:var(--accent); }
+.ordinal { margin-bottom:8px; }
+.bank details { border:none; }
+.bank summary { color:var(--accent); padding:16px 0 0; font-size:15px; }
+.bank details p { line-height:1.9; font-size:16px; margin:16px 0 0; }
+#shuffle { border:0; padding:12px 20px; border-radius:12px; background:var(--accent); color:white; margin-top:20px; }
+.bank footer { justify-content:space-between; border-top:1px solid var(--line); padding-top:24px; }
+@media(max-width:600px){
+  .bank { padding-top:32px; }
+  .bank-bar nav { flex-wrap:wrap; padding:14px 0; gap:12px 22px; }
+  .bank-bar .brand { width:100%; }
+  .bank article,.topic { padding:18px; }
+  .topic { grid-template-columns:44px 1fr; gap:3px 12px; }
+  .topic span { grid-row:span 2; margin:0; }
+  .topic strong,.bank h2 { font-size:18px; }
+  .filter label { width:100%; }
+  .filter output { max-width:95px; }
+}

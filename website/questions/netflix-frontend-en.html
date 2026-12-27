@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix Interview Questions · Frontend and coding screens | OfferWinner</title>
+<meta name="description" content="6 Netflix questions on frontend and coding screens with sources and sample answers. How would you resolve a nested field path containing wildcards?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Netflix Interview Questions · Frontend and coding screens">
+<meta property="og:description" content="6 Netflix questions on frontend and coding screens with sources and sample answers. How would you resolve a nested field path containing wildcards?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/netflix-frontend">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/netflix-frontend#page",
+      "url": "/en/questions/netflix-frontend",
+      "inLanguage": "en",
+      "name": "Netflix Interview Questions · Frontend and coding screens | OfferWinner",
+      "description": "6 Netflix questions on frontend and coding screens with sources and sample answers. How would you resolve a nested field path containing wildcards?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Netflix Interview Questions · Frontend and coding screens",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/netflix#page"
+      },
+      "articleSection": "Frontend and coding screens",
+      "citation": [
+        "https://leetcode.com/discuss/post/6821729/netflix-l4-phone-screen-by-hellcat123-ltfw/",
+        "https://leetcode.com/discuss/post/7654072/interview-question-asked-for-netflix-scr-pnr5/",
+        "https://leetcode.com/discuss/post/7421643/netflix-online-screening-round-1-poland-bfsh1/",
+        "https://igotanoffer.com/en/advice/netflix-software-engineer-interview"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Netflix Interview Questions",
+            "item": "/en/questions/netflix"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Netflix Interview Questions · Frontend and coding screens",
+            "item": "/en/questions/netflix-frontend"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/netflix">Netflix interviews</a></nav>
+<h1>Frontend and coding screens</h1>
+<p class="intro">6 questions · Netflix · Set 1 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q1">
+<div class="ordinal"><a href="#q1" aria-label="Link to question 1">Netflix · 01 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you resolve a nested field path containing wildcards?</h2>
+<details><summary>Sample answer</summary><p>Start with the root as a candidate set. A named segment selects a field from each object. A wildcard expands all children. Keep explicit null values distinct from missing keys.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6821729/netflix-l4-phone-screen-by-hellcat123-ltfw/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q2">
+<div class="ordinal"><a href="#q2" aria-label="Link to question 2">Netflix · 02 #</a><span class="kind report">Candidate report</span></div>
+<h2>Parallel workers take different times per notification. When will the batch finish?</h2>
+<details><summary>Sample answer</summary><p>At time t, sum floor(t divided by each worker's duration). This count never decreases. Binary search for the earliest time reaching the target, using the fastest worker alone as an upper bound.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7654072/interview-question-asked-for-netflix-scr-pnr5/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q3">
+<div class="ordinal"><a href="#q3" aria-label="Link to question 3">Netflix · 03 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you flatten a nested object into an array?</h2>
+<details><summary>Sample answer</summary><p>Clarify whether the caller needs paths or just values. Visit children depth first, appending leaves in the agreed order. Treat null as a leaf and define how empty containers behave.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7421643/netflix-online-screening-round-1-poland-bfsh1/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q4">
+<div class="ordinal"><a href="#q4" aria-label="Link to question 4">Netflix · 04 #</a><span class="kind report">Candidate report</span></div>
+<h2>How could a JavaScript assertion accept a greater-than matcher?</h2>
+<details><summary>Sample answer</summary><p>Have the threshold function return a predicate closing over its argument. The expectation object captures the actual value. Its comparison method calls the predicate and reports both values on failure.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7421643/netflix-online-screening-round-1-poland-bfsh1/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q5">
+<div class="ordinal"><a href="#q5" aria-label="Link to question 5">Netflix · 05 #</a><span class="kind report">Candidate report</span></div>
+<h2>How should a video page behave if only the likes request fails?</h2>
+<details><summary>Sample answer</summary><p>Start both requests concurrently and inspect both outcomes. Treat a video failure as a page error. When likes fail, render the videos with an unavailable count so users do not mistake it for zero.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7421643/netflix-online-screening-round-1-poland-bfsh1/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q6">
+<div class="ordinal"><a href="#q6" aria-label="Link to question 6">Netflix · 06 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you prevent an old expiration timer deleting a refreshed entry?</h2>
+<details><summary>Sample answer</summary><p>Store a deadline and generation alongside each key. A timer deletes only the generation it scheduled. Check the deadline again on read so delayed cleanup cannot serve expired data.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/netflix-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Netflix</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/netflix-culture">Culture and decisions ↗</a><a class="guide-link" href="/en/questions/netflix-streaming">Streaming platform design ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/netflix">← Netflix questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Interview Questions · Services and application design | OfferWinner</title>
+<meta name="description" content="10 Microsoft questions on services and application design with sources and sample answers. How would you implement a calendar that rejects conflicting bookings?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Microsoft Interview Questions · Services and application design">
+<meta property="og:description" content="10 Microsoft questions on services and application design with sources and sample answers. How would you implement a calendar that rejects conflicting bookings?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/microsoft-services">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/microsoft-services#page",
+      "url": "/en/questions/microsoft-services",
+      "inLanguage": "en",
+      "name": "Microsoft Interview Questions · Services and application design | OfferWinner",
+      "description": "10 Microsoft questions on services and application design with sources and sample answers. How would you implement a calendar that rejects conflicting bookings?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Microsoft Interview Questions · Services and application design",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/microsoft#page"
+      },
+      "articleSection": "Services and application design",
+      "citation": [
+        "https://leetcode.com/discuss/post/7516846/microsoft-sde-2-usa-by-akshithasudini-6sjr/",
+        "https://leetcode.com/discuss/post/7361123/microsoft-interview-experience-sde-1-l60-ev95/",
+        "https://leetcode.com/discuss/post/7606563/microsoft-l60-interview-experience-by-an-s89w/",
+        "https://leetcode.com/discuss/post/7563238/microsoft-sde2-interview-experience-offe-cpo7/",
+        "https://leetcode.com/discuss/post/7460178/microsoft-sde-intern-interview-experienc-42vu/",
+        "https://igotanoffer.com/blogs/tech/microsoft-engineering-manager-interview"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Microsoft Interview Questions",
+            "item": "/en/questions/microsoft"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Microsoft Interview Questions · Services and application design",
+            "item": "/en/questions/microsoft-services"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/microsoft">Microsoft interviews</a></nav>
+<h1>Services and application design</h1>
+<p class="intro">10 questions · Microsoft · Set 3 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q21">
+<div class="ordinal"><a href="#q21" aria-label="Link to question 21">Microsoft · 21 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you implement a calendar that rejects conflicting bookings?</h2>
+<details><summary>Sample answer</summary><p>Store disjoint intervals ordered by start. Check the predecessor's end and successor's start before insertion. Use half-open intervals so a new meeting can begin exactly when another ends.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7516846/microsoft-sde-2-usa-by-akshithasudini-6sjr/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q22">
+<div class="ordinal"><a href="#q22" aria-label="Link to question 22">Microsoft · 22 #</a><span class="kind report">Candidate report</span></div>
+<h2>What is the peak number of simultaneously active sessions?</h2>
+<details><summary>Sample answer</summary><p>Accumulate plus one at starts and minus one at ends in a sorted map. Combine deltas at identical timestamps for half-open sessions. Track the highest running total.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7516846/microsoft-sde-2-usa-by-akshithasudini-6sjr/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q23">
+<div class="ordinal"><a href="#q23" aria-label="Link to question 23">Microsoft · 23 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you let a cache switch eviction policies without rewriting storage?</h2>
+<details><summary>Sample answer</summary><p>Keep key storage behind a small cache interface. Delegate insert, access, removal and victim selection to a policy object. For LRU, maintain ordering with linked nodes indexed by key.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7361123/microsoft-interview-experience-sde-1-l60-ev95/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q24">
+<div class="ordinal"><a href="#q24" aria-label="Link to question 24">Microsoft · 24 #</a><span class="kind report">Candidate report</span></div>
+<h2>What interface should other services use to send targeted notifications?</h2>
+<details><summary>Sample answer</summary><p>Accept a recipient set, template, parameters and deduplication key. Resolve delivery preferences centrally. Queue per-channel tasks and expose acceptance separately from final delivery status.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7606563/microsoft-l60-interview-experience-by-an-s89w/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q25">
+<div class="ordinal"><a href="#q25" aria-label="Link to question 25">Microsoft · 25 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you coordinate producers and consumers in a bounded queue?</h2>
+<details><summary>Sample answer</summary><p>A mutex protects queue changes. Use separate conditions for space and available work, rechecking predicates after wakeup. Release the mutex before processing items and wake all waiters on shutdown.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7563238/microsoft-sde2-interview-experience-offe-cpo7/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q26">
+<div class="ordinal"><a href="#q26" aria-label="Link to question 26">Microsoft · 26 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you support membership lookup in both directions without a hash map?</h2>
+<details><summary>Sample answer</summary><p>Maintain two ordered sets of pairs, keyed first by user and first by group respectively. A range scan returns one membership list. Insert and remove both entries atomically.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7460178/microsoft-sde-intern-interview-experienc-42vu/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q27">
+<div class="ordinal"><a href="#q27" aria-label="Link to question 27">Microsoft · 27 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you design a distributed in-memory database?</h2>
+<details><summary>Sample answer</summary><p>Partition by key, assign replicas and define the write acknowledgement rule. Combine snapshots with a replayable change log if durability matters. Test failover during writes and shard reassignment.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/microsoft-engineering-manager-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q28">
+<div class="ordinal"><a href="#q28" aria-label="Link to question 28">Microsoft · 28 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you connect a project management tool to Copilot?</h2>
+<details><summary>Sample answer</summary><p>Expose scoped operations for reading assigned tasks and proposing edits. Preserve project permissions during retrieval. Show the proposed changes and validate current task versions before applying them.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/microsoft-engineering-manager-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q29">
+<div class="ordinal"><a href="#q29" aria-label="Link to question 29">Microsoft · 29 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you design an online multiplayer game?</h2>
+<details><summary>Sample answer</summary><p>Use matchmaking to assign a regional session. An authoritative room server processes ordered player inputs and sends state updates. Clients predict local movement and reconcile against confirmed snapshots.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/microsoft-engineering-manager-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q30">
+<div class="ordinal"><a href="#q30" aria-label="Link to question 30">Microsoft · 30 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you keep a Visual Studio–style editor responsive?</h2>
+<details><summary>Sample answer</summary><p>Separate editing from indexing, diagnostics and builds. Tag results with document versions and discard obsolete responses. Incremental parsing and cancellation keep background work from delaying typing.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/microsoft-engineering-manager-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Microsoft</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/microsoft-trees">Trees, matrices and heaps ↗</a><a class="guide-link" href="/en/questions/microsoft-growth">Growth and teamwork ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/microsoft">← Microsoft questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

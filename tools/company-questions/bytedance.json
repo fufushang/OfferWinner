@@ -1,0 +1,253 @@
+{
+  "name": "ByteDance",
+  "slug": "bytedance",
+  "intro": "Study backend and full-stack interviews from Chinese and English candidate accounts. Follow a request from application code through caches and databases, then practice coding without a framework.",
+  "sources": [
+    {
+      "publisher": "Nowcoder · Chinese",
+      "type": "report",
+      "url": "https://www.nowcoder.com/feed/main/detail/057523b2ca9d42738360e21b7108fc75?sourceSSR=subject"
+    },
+    {
+      "publisher": "Nowcoder · Chinese",
+      "type": "report",
+      "url": "https://www.nowcoder.com/discuss/731211079094673408?sourceSSR=dynamic",
+      "year": 2025
+    },
+    {
+      "publisher": "Nowcoder · Chinese",
+      "type": "report",
+      "url": "https://www.nowcoder.com/feed/main/detail/a3f785d1f1994bb78a5a9815dfce9609?toCommentId=21791296",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/1091269/bytedance-new-grad-singapore-jan-2021-offer/"
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/5178868/Bytedance-interview-questions-Dubai-Round-1/",
+      "year": 2024
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/1356612/bytedance-interview-experience-singapore/",
+      "year": 2021
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "mysql",
+      "title": "MySQL and large datasets",
+      "questions": [
+        {
+          "id": 1,
+          "question": "How does a MySQL replica apply a source transaction?",
+          "answer": "The source records changes in a binary log. A replica retrieves events into relay logs and applies them. Monitor apply lag because a successful source commit can precede replica visibility.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "Does an index on three columns create three trees?",
+          "answer": "One composite B-tree orders tuples lexicographically. For (a,b,c), equal a values are grouped, then ordered by b and c. A lookup on c alone cannot generally isolate one narrow interval.",
+          "source": 1
+        },
+        {
+          "id": 3,
+          "question": "Why can auto-increment IDs have gaps after rollback?",
+          "answer": "An insert may reserve an ID before the transaction commits. Rolling back the row need not release its number. Use a separate business process if a sequence must be gapless.",
+          "source": 2
+        },
+        {
+          "id": 4,
+          "question": "How would you investigate a query ignoring a composite index?",
+          "answer": "Inspect the execution plan and selectivity. Check leading columns, implicit conversions and functions applied to indexed fields. Rewrite a date extraction as a bounded range and compare rows examined.",
+          "source": 2
+        },
+        {
+          "id": 5,
+          "question": "How would you demonstrate transaction isolation with two sessions?",
+          "answer": "Read one row in session A, commit a change in B, then read again in A. Compare ordinary reads under read committed and repeatable read, keeping locking reads separate.",
+          "source": 2
+        },
+        {
+          "id": 6,
+          "question": "What would justify splitting a hundred-million-row table?",
+          "answer": "Measure working set, write pressure and query patterns first. Improve indexes and archive cold rows. If capacity remains limiting, choose a shard key that keeps frequent reads local and plan rebalancing.",
+          "source": 2
+        }
+      ]
+    },
+    {
+      "slug": "redis",
+      "title": "Caching and server I/O",
+      "questions": [
+        {
+          "id": 7,
+          "question": "What makes common Redis operations fast?",
+          "answer": "Hot data sits in memory and common lookups use efficient data structures. Network round trips and long-running commands can still dominate. Compare command execution time with client-observed latency.",
+          "source": 1
+        },
+        {
+          "id": 8,
+          "question": "How does a large Redis key differ from a hot one?",
+          "answer": "A large value consumes memory and bandwidth even at modest request rates. A tiny hot key can saturate one shard. Measure value sizes separately from access frequency before splitting or replicating.",
+          "source": 2
+        },
+        {
+          "id": 9,
+          "question": "What protects Redis data across failures?",
+          "answer": "Choose persistence according to acceptable data loss, use replicas for availability and test restoration. Asynchronous failover may lose acknowledged writes. Keep an authoritative store for data that cannot be reconstructed.",
+          "source": 2
+        },
+        {
+          "id": 10,
+          "question": "When would you choose Jedis or Lettuce?",
+          "answer": "For a blocking Java service, a bounded pool of Jedis connections is straightforward. Lettuce also offers asynchronous and reactive APIs. I would check connection sharing and isolate blocking operations.",
+          "source": 3
+        },
+        {
+          "id": 11,
+          "question": "What does zero-copy file transfer save?",
+          "answer": "A conventional read and write can move file data through a user-space buffer. A supported sendfile path can avoid that round trip. Actual copies depend on the kernel, device and transformations.",
+          "source": 1
+        },
+        {
+          "id": 12,
+          "question": "How can one thread wait for many sockets?",
+          "answer": "Register nonblocking sockets with a readiness mechanism such as epoll. Process ready descriptors and return to waiting. Keep expensive work off the event loop so one connection cannot delay all others.",
+          "source": 1
+        }
+      ]
+    },
+    {
+      "slug": "coding",
+      "title": "Coding rounds",
+      "questions": [
+        {
+          "id": 13,
+          "question": "How do you group odd-position list nodes before even-position nodes?",
+          "answer": "Keep separate odd and even tails and remember the first even node. Relink alternate nodes while preserving relative order, then append the even chain. Positions start at one.",
+          "source": 1
+        },
+        {
+          "id": 14,
+          "question": "Can you find the longest balanced parentheses segment without a stack?",
+          "answer": "Scan forward counting opens and closes. Update the best span when counts match and reset on excess closes. Scan backward with the opposite reset rule to handle excess opens.",
+          "source": 1
+        },
+        {
+          "id": 15,
+          "question": "How would you implement a max heap from scratch?",
+          "answer": "Store the complete tree in an array. Bubble a new tail upward while it exceeds its parent. Replace a removed root with the tail and swap downward with the larger child.",
+          "source": 2
+        },
+        {
+          "id": 16,
+          "question": "How does stock profit change when repeated trades are allowed?",
+          "answer": "For one transaction track the cheapest prior price and best later gain. With unlimited nonoverlapping trades and no fees, sum positive adjacent differences. A falling sequence earns zero.",
+          "source": 3
+        },
+        {
+          "id": 17,
+          "question": "Where do two acyclic linked lists first share a node?",
+          "answer": "Advance two pointers, switching each to the other head at the end. They traverse equal total lengths and meet by identity at the intersection or both reach null.",
+          "source": 4
+        },
+        {
+          "id": 18,
+          "question": "How long is the longest substring with distinct characters?",
+          "answer": "Track the last index of each character. Move the left edge past a repeat only when it lies inside the window. For abba the final a must not move the edge backward.",
+          "source": 5
+        }
+      ]
+    },
+    {
+      "slug": "web",
+      "title": "Web applications and services",
+      "questions": [
+        {
+          "id": 19,
+          "question": "How would you justify choosing React for a project?",
+          "answer": "I would describe the repeated interactive components and shared state that motivated the choice. For a mostly static page I would compare the bundle and maintenance costs with simpler rendering.",
+          "source": 6
+        },
+        {
+          "id": 20,
+          "question": "How does a Redux update reach the screen?",
+          "answer": "A view dispatches an action. Reducers compute the next state, the store notifies subscribers and selectors determine which views need new values. Keep side effects outside pure reducers.",
+          "source": 6
+        },
+        {
+          "id": 21,
+          "question": "What distinguishes MySQL from a document database for an order service?",
+          "answer": "Relational constraints help enforce relationships among payments, items and orders. A document model can make one aggregate cheap to fetch. Compare cross-record operations, access patterns and consistency requirements.",
+          "source": 6
+        },
+        {
+          "id": 22,
+          "question": "When would you shard a MongoDB collection?",
+          "answer": "Consider sharding when one node cannot sustain the working set or throughput. Pick a high-cardinality key that spreads writes and supports targeted queries. Check for monotonically growing hot partitions.",
+          "source": 6
+        },
+        {
+          "id": 23,
+          "question": "How would middleware report response latency?",
+          "answer": "Capture a monotonic start time before passing control onward. Set a timing header before headers are sent. Separately observe completion and early disconnects to measure the entire response lifetime.",
+          "source": 6
+        },
+        {
+          "id": 24,
+          "question": "How do TCP and UDP affect an application protocol?",
+          "answer": "TCP provides an ordered byte stream, so applications define message boundaries. UDP preserves datagrams but may lose or reorder them. For live state updates, a newer position may supersede a missing one.",
+          "source": 3
+        }
+      ]
+    },
+    {
+      "slug": "design",
+      "title": "System design and project depth",
+      "questions": [
+        {
+          "id": 25,
+          "question": "How would you retire a service without breaking consumers?",
+          "answer": "Inventory callers, introduce a compatible replacement and move traffic gradually. Compare outputs, monitor remaining requests and retain a rollback path. Remove the old service only after a quiet observation period.",
+          "source": 5
+        },
+        {
+          "id": 26,
+          "question": "How would you serve an Instagram-style feed?",
+          "answer": "Persist posts once and maintain per-user candidate lists. Precompute for ordinary accounts and merge popular authors at read time. Use a stable cursor and recheck visibility before returning each item.",
+          "source": 5
+        },
+        {
+          "id": 27,
+          "question": "How did an order move through the backend in your project?",
+          "answer": "I would trace a single request from validation through stock reservation, payment and confirmation. For each boundary I would name the owning service, durable record and recovery path after a timeout.",
+          "source": 3
+        },
+        {
+          "id": 28,
+          "question": "What might happen between submitting a Doubao prompt and seeing text?",
+          "answer": "I would describe a plausible architecture. A gateway accepts the conversation, a service builds model context, inference generates tokens and the client renders streamed chunks. Measure queue time separately from generation.",
+          "source": 1
+        },
+        {
+          "id": 29,
+          "question": "How would you keep a long agent conversation within its context limit?",
+          "answer": "Reserve space for the current task and response. Keep recent turns, summarize older decisions and retrieve only relevant documents. Test whether previously agreed constraints survive compression.",
+          "source": 1
+        },
+        {
+          "id": 30,
+          "question": "How would you implement a task-oriented AI agent?",
+          "answer": "Define the goal and allowed actions, select a tool using structured arguments, validate the result and update task state. Bound retries and ask for confirmation before consequential actions.",
+          "source": 1
+        }
+      ]
+    }
+  ]
+}

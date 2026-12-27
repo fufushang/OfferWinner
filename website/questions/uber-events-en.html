@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uber Interview Questions · State and event processing | OfferWinner</title>
+<meta name="description" content="6 Uber questions on state and event processing with sources and sample answers. Which visitor arrived earliest among those seen exactly once so far?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Uber Interview Questions · State and event processing">
+<meta property="og:description" content="6 Uber questions on state and event processing with sources and sample answers. Which visitor arrived earliest among those seen exactly once so far?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/uber-events">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/uber-events#page",
+      "url": "/en/questions/uber-events",
+      "inLanguage": "en",
+      "name": "Uber Interview Questions · State and event processing | OfferWinner",
+      "description": "6 Uber questions on state and event processing with sources and sample answers. Which visitor arrived earliest among those seen exactly once so far?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Uber Interview Questions · State and event processing",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/uber#page"
+      },
+      "articleSection": "State and event processing",
+      "citation": [
+        "https://leetcode.com/discuss/post/8520134/uber-new-grad-sde-phone-screen-usa-first-k57o/",
+        "https://leetcode.com/discuss/post/7647484/uber-sde-i-interview-experience-feb-2026-snr8/",
+        "https://leetcode.com/discuss/post/6300303/uber-usa-onsite-technical-problems-by-an-idac/",
+        "https://leetcode.com/discuss/post/7684685/uber-sde-1-interview-exp-by-anonymous_us-zcbu/",
+        "https://leetcode.com/discuss/post/6770968/uber-l4-bangalore-offer-by-10399vk-c73t/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Uber Interview Questions",
+            "item": "/en/questions/uber"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Uber Interview Questions · State and event processing",
+            "item": "/en/questions/uber-events"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/uber">Uber interviews</a></nav>
+<h1>State and event processing</h1>
+<p class="intro">6 questions · Uber · Set 3 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q13">
+<div class="ordinal"><a href="#q13" aria-label="Link to question 13">Uber · 13 #</a><span class="kind report">Candidate report</span></div>
+<h2>Which visitor arrived earliest among those seen exactly once so far?</h2>
+<details><summary>Sample answer</summary><p>Count visits and enqueue each ID on its first appearance. Before answering, remove repeated IDs from the front. Each ID enters and leaves at most once, giving amortized constant work.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8520134/uber-new-grad-sde-phone-screen-usa-first-k57o/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q14">
+<div class="ordinal"><a href="#q14" aria-label="Link to question 14">Uber · 14 #</a><span class="kind report">Candidate report</span></div>
+<h2>How many left-to-right scans restart dependent services?</h2>
+<details><summary>Sample answer</summary><p>Topologically process dependencies. A prerequisite at a lower index can finish in the same scan. A higher index forces another scan. Take the maximum required scan over parents and reject cycles.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7647484/uber-sde-i-interview-experience-feb-2026-snr8/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q15">
+<div class="ordinal"><a href="#q15" aria-label="Link to question 15">Uber · 15 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you implement directory creation, navigation and current path in memory?</h2>
+<details><summary>Sample answer</summary><p>Give each directory a parent pointer and a child map. Resolve segments from root or the current node, handling dot and parent. Only commit a directory change after the whole path succeeds.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7647484/uber-sde-i-interview-experience-feb-2026-snr8/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q16">
+<div class="ordinal"><a href="#q16" aria-label="Link to question 16">Uber · 16 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you serve millions of ratio queries over known equations?</h2>
+<details><summary>Sample answer</summary><p>Use weighted union-find storing the ratio of each node to its parent. Path compression multiplies ratios along the path. Divide two root-relative weights for connected variables and reject unknowns.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6300303/uber-usa-onsite-technical-problems-by-an-idac/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q17">
+<div class="ordinal"><a href="#q17" aria-label="Link to question 17">Uber · 17 #</a><span class="kind report">Candidate report</span></div>
+<h2>How few moves must change so adjacent players around a circle differ?</h2>
+<details><summary>Sample answer</summary><p>Try each of three initial moves. For each next position retain the lowest cost per move from different previous moves. Exclude final moves equal to the first, then minimize across runs.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7684685/uber-sde-1-interview-exp-by-anonymous_us-zcbu/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q18">
+<div class="ordinal"><a href="#q18" aria-label="Link to question 18">Uber · 18 #</a><span class="kind report">Candidate report</span></div>
+<h2>Each tap covers a known radius around its position. How few taps can water the entire garden interval?</h2>
+<details><summary>Sample answer</summary><p>Turn each tap into its clipped interval and sort by left endpoint. Among intervals beginning before or at the covered frontier, select the farthest reach. If nothing extends coverage, report failure.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6770968/uber-l4-bangalore-offer-by-10399vk-c73t/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Uber</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/uber-optimization">Search and optimization ↗</a><a class="guide-link" href="/en/questions/uber-services">Service and object design ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/uber">← Uber questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

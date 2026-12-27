@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.625
+Run all six samples against the same Python program.
+
+00:00:02.625 --> 00:00:06.875
+Input: −5 −2 −2. Expected: −2 1 1. Actual: 0 0 0.
+
+00:00:06.875 --> 00:00:09.875
+With best initialized to zero, no negative sum can replace it.
+
+00:00:09.875 --> 00:00:12.625
+Initialize best with the first reading: nums[0].
+
+00:00:12.625 --> 00:00:17.000
+Run the same samples again. All six pass.

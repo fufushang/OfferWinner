@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI编程笔试助手：从截图读题到 C++、Python 样例校验｜OfferWinner</title>
+  <meta name="description" content="用 OfferWinner 练习编程题时，先确认题目和输入格式，再运行样例。下面用一道连续区间题，演示怎样发现容易漏掉的边界条件。">
+  <link rel="stylesheet" href="/site/product.css">
+  <link rel="stylesheet" href="/site/practice.css">
+<!-- seo:start -->
+<link rel="canonical" href="/coding-assistant">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "/coding-assistant#page",
+      "url": "/coding-assistant",
+      "inLanguage": "zh-CN",
+      "name": "AI编程笔试助手：从截图读题到 C++、Python 样例校验｜OfferWinner",
+      "description": "用 OfferWinner 练习编程题时，先确认题目和输入格式，再运行样例。下面用一道连续区间题，演示怎样发现容易漏掉的边界条件。",
+      "about": {
+        "@id": "/overview#software"
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="header"><div class="wrap nav">
+  <a class="brand" href="/overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Offer<span>Winner</span></a>
+  <nav aria-label="主导航"><a href="/interview">面试</a><a href="/written">笔试</a><a href="/pricing">定价</a><a href="/manual">帮助</a></nav>
+  <a class="nav-cta" href="/overview#download">下载 Windows 版</a>
+</div></header>
+<main class="wrap practice">
+  <article>
+    <p class="topic">面试练习指南　/　编程笔试</p>
+    <h1>AI编程笔试助手：从截图读题到 C++、Python 样例校验</h1>
+    <p>用 OfferWinner 练习编程题时，先确认题目和输入格式，再运行样例。下面用一道连续区间题，演示怎样发现容易漏掉的边界条件。</p>
+    <section class="example"><h2>给定一个非空整数数组，求非空连续子数组的最大和。</h2><p>输入 [-3, -1, -2]，正确答案是 -1。如果程序输出 0，检查是否允许了空区间，或把初始答案设成了 0。</p></section>
+    <a class="primary" href="/manual/written">查看笔试操作说明 ↗</a>
+    <ol><li><h2>校对截图里的约束</h2><p>在笔试模式中按 Ctrl + H 截图或直接粘贴题目。检查负号、数组长度和“非空”两个字。确认题目要求返回最大和，还是还要返回区间下标。</p></li>
+<li><h2>先说思路再看代码</h2><p>考虑以当前位置结尾的最佳区间。每读到一个数，比较从这个数重新开始与接在前一个区间之后的结果。用第一个元素初始化，遍历时同步更新全局最大值。</p></li>
+<li><h2>换三组输入测试</h2><p>用 C++ 或 Python 校验样例。单元素 [5] 应得到 5，混合数组 [2, -1, 3] 应得到 4，再试上面的全负数组。按题目规定的格式输入数据。</p></li></ol>
+    <section class="answer"><h2>样例通过就说明代码正确吗？</h2><p>还要检查数量级和整数范围。这个思路只遍历一次，额外保留两个数。用 C++ 时，特别检查连续求和是否可能超出整数类型的范围。</p></section>
+  </article>
+  <aside><nav aria-label="练习指南"><strong>练习指南</strong>
+<a href="/ai-interview-assistant">AI面试助手入门</a>
+<a href="/mock-interview">模拟面试</a>
+<a href="/interview-tools">工具选择</a>
+<a href="/interview-transcription">实时转写</a>
+<a href="/resume-interview">简历追问</a>
+<a href="/english-interview">英语面试</a>
+<a href="/coding-assistant" aria-current="page">编程笔试</a>
+<a href="/ai-interview-download">Windows 下载</a>
+  </nav><p>转写前请征得参与者同意。正式面试或笔试请遵守主办方规定。</p></aside>
+</main>
+<footer class="footer"><div class="wrap"><a href="/overview">OfferWinner 官网</a><a href="/terms">服务条款</a><a href="/privacy-policy">隐私政策</a><a href="/refund-policy">退款政策</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">加入 Discord 社群</a><a href="mailto:support-cn@example.invalid">support-cn@example.invalid</a></div></footer>
+</body>
+</html>

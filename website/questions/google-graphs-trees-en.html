@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Interview Questions · Graphs, trees and object design | OfferWinner</title>
+<meta name="description" content="10 Google questions on graphs, trees and object design with sources and sample answers. What is the minimum nonnegative edge cost to disconnect a root from every leaf?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google Interview Questions · Graphs, trees and object design">
+<meta property="og:description" content="10 Google questions on graphs, trees and object design with sources and sample answers. What is the minimum nonnegative edge cost to disconnect a root from every leaf?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/google-graphs-trees">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/google-graphs-trees#page",
+      "url": "/en/questions/google-graphs-trees",
+      "inLanguage": "en",
+      "name": "Google Interview Questions · Graphs, trees and object design | OfferWinner",
+      "description": "10 Google questions on graphs, trees and object design with sources and sample answers. What is the minimum nonnegative edge cost to disconnect a root from every leaf?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Google Interview Questions · Graphs, trees and object design",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/google#page"
+      },
+      "articleSection": "Graphs, trees and object design",
+      "citation": [
+        "https://leetcode.com/discuss/post/8527382/google-swe-ii-l3-interview-experience-in-hkeb/",
+        "https://leetcode.com/discuss/post/8524882/google-l3-swe-interviews-content-safety-pmcnq/",
+        "https://leetcode.com/discuss/post/7490325/google-phone-screen-l3-london-by-anonymo-3z60/",
+        "https://leetcode.com/discuss/post/8268786/google-l3-bangalore-india-interview-expe-dt1h/",
+        "https://leetcode.com/discuss/post/6950564/google-early-career-ii-us-onsite-by-anon-e7n3/",
+        "https://leetcode.com/discuss/post/7654954/google-sde-intern-vo-r1-by-oavo-wvk9/",
+        "https://leetcode.com/discuss/post/7371064/google-new-grad-2026-interview-experienc-fk5v/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Google Interview Questions",
+            "item": "/en/questions/google"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Google Interview Questions · Graphs, trees and object design",
+            "item": "/en/questions/google-graphs-trees"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/google">Google interviews</a></nav>
+<h1>Graphs, trees and object design</h1>
+<p class="intro">10 questions · Google · Set 2 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q11">
+<div class="ordinal"><a href="#q11" aria-label="Link to question 11">Google · 11 #</a><span class="kind report">Candidate report</span></div>
+<h2>What is the minimum nonnegative edge cost to disconnect a root from every leaf?</h2>
+<details><summary>Sample answer</summary><p>For each child choose the cheaper of cutting its incoming edge or disconnecting all leaves below it. Sum independent child costs. Give a leaf an infinite internal cost since there is no edge below it to cut.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8527382/google-swe-ii-l3-interview-experience-in-hkeb/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q12">
+<div class="ordinal"><a href="#q12" aria-label="Link to question 12">Google · 12 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you serve the highest-scoring ad without repeating the last one?</h2>
+<details><summary>Sample answer</summary><p>Store available ads in a max-heap. Hold the most recently displayed ad outside the heap with its decremented score. Choose the next ad before restoring the held one. Define a no-ad result if only one exists.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8524882/google-l3-swe-interviews-content-safety-pmcnq/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q13">
+<div class="ordinal"><a href="#q13" aria-label="Link to question 13">Google · 13 #</a><span class="kind report">Candidate report</span></div>
+<h2>An n-by-n board hides n−1 nonattacking rooks. How can rectangle counts locate a safe square for the last rook?</h2>
+<details><summary>Sample answer</summary><p>There is one empty row and one empty column. Query half the rows over all columns. A count below the number of rows identifies the deficient half. Repeat separately for columns using logarithmically many queries.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7490325/google-phone-screen-l3-london-by-anonymo-3z60/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q14">
+<div class="ordinal"><a href="#q14" aria-label="Link to question 14">Google · 14 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you track the most active chat user under heavy writes?</h2>
+<details><summary>Sample answer</summary><p>Define whether sending, receiving or both count. Increment affected counters and maintain the current leader when counts only increase. For rare top-k reads, scan counts with a bounded heap instead of reordering on each write.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7490325/google-phone-screen-l3-london-by-anonymo-3z60/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q15">
+<div class="ordinal"><a href="#q15" aria-label="Link to question 15">Google · 15 #</a><span class="kind report">Candidate report</span></div>
+<h2>How should moving books affect a saved bookshelf position?</h2>
+<details><summary>Sample answer</summary><p>Clarify whether the bookmark refers to a book or a slot. For a book, store its stable ID and resolve its current index after moves. Decide how removal affects the bookmark and test moving across shelves.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7490325/google-phone-screen-l3-london-by-anonymo-3z60/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q16">
+<div class="ordinal"><a href="#q16" aria-label="Link to question 16">Google · 16 #</a><span class="kind report">Candidate report</span></div>
+<h2>Can a passenger reach a destination using a timetable of connecting flights?</h2>
+<details><summary>Sample answer</summary><p>Track the earliest reachable arrival at each airport. Process flights by departure time, relaxing a destination only when the origin is reachable in time. Define transfer buffers and handle equal-time connections consistently.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8268786/google-l3-bangalore-india-interview-expe-dt1h/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q17">
+<div class="ordinal"><a href="#q17" aria-label="Link to question 17">Google · 17 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you find the fewest directed hops around forbidden vertices?</h2>
+<details><summary>Sample answer</summary><p>Run breadth-first search from the start, never enqueuing blocked vertices. Store a predecessor on first discovery for path reconstruction. Reject a forbidden endpoint and distinguish an unreachable target from a zero-hop trip.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6950564/google-early-career-ii-us-onsite-by-anon-e7n3/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q18">
+<div class="ordinal"><a href="#q18" aria-label="Link to question 18">Google · 18 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you return a shortest word transformation through a dictionary?</h2>
+<details><summary>Sample answer</summary><p>For equal-length words, group by patterns with one character masked. Traverse matching buckets breadth first and save parents. Reverse the parent chain at the target. Clarify whether insertions and deletions are allowed.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7654954/google-sde-intern-vo-r1-by-oavo-wvk9/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q19">
+<div class="ordinal"><a href="#q19" aria-label="Link to question 19">Google · 19 #</a><span class="kind report">Candidate report</span></div>
+<h2>Can routers relay a message across a plane with a ten-unit transmission radius?</h2>
+<details><summary>Sample answer</summary><p>Connect points whose squared distance is at most 100 and search from the sender. For many points, bucket by ten-unit cells and check only the same and adjacent cells before the exact distance test.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7371064/google-new-grad-2026-interview-experienc-fk5v/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q20">
+<div class="ordinal"><a href="#q20" aria-label="Link to question 20">Google · 20 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you count connected groups of ones in a binary tree?</h2>
+<details><summary>Sample answer</summary><p>A component begins at a one whose parent is zero or absent. Traverse once carrying the current component ID. Assign a fresh ID after crossing a zero and increment the matching size counter.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7371064/google-new-grad-2026-interview-experienc-fk5v/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Google</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/google-arrays-streams">Arrays and streaming algorithms ↗</a><a class="guide-link" href="/en/questions/google-hypothetical">Hypothetical decisions ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/google">← Google questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

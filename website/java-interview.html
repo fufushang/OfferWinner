@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java 面试题｜并发与后端开发 - OfferWinner</title>
+<meta name="description" content="Java 面试题，共 10 道原创场景题。了解并发与后端开发。 从一次库存超卖到一次慢查询，练习解释并发边界、事务和线上排障。">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<script defer src="/site/questions.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/java-interview">
+<link rel="alternate" hreflang="zh-CN" href="/java-interview">
+<link rel="alternate" hreflang="en" href="/en/java-interview">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "/java-interview#page",
+      "url": "/java-interview",
+      "inLanguage": "zh-CN",
+      "name": "Java 面试题｜并发与后端开发 - OfferWinner",
+      "description": "Java 面试题，共 10 道原创场景题。了解并发与后端开发。 从一次库存超卖到一次慢查询，练习解释并发边界、事务和线上排障。",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="题库导航">
+  <a class="brand" href="/overview"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+  <a href="/questions">面试题库</a><a href="/interview">面试助手</a><a href="/written">笔试助手</a>
+</nav></header>
+<main class="bank">
+  <div class="kicker"><a href="/questions">← 全部题库</a>　/　10 题</div>
+  <h1>Java 面试题</h1><p class="intro">从一次库存超卖到一次慢查询，练习解释并发边界、事务和线上排障。</p>
+  <button type="button" id="shuffle" hidden>随机练一题 ↗</button>
+    <article id="hashmap"><div class="ordinal">第 01 题</div><h2>用订单对象作 HashMap 的键，改完状态为什么取不到了？</h2>
+    <details><summary>参考答案</summary><p>如果状态参与 hashCode，修改后查找会按新的哈希值定位，而原条目仍保留旧哈希值。用不可变订单号作键，把状态放在值里。写个测试，先插入再改状态，用同一订单号查询并断言只有一条记录。</p></details></article>
+<article id="counter"><div class="ordinal">第 02 题</div><h2>接口计数器加了 volatile，压测时为什么仍然少计？</h2>
+    <details><summary>参考答案</summary><p>count++ 包含读取、加一和写回。两个线程都读到 7，就可能都写回 8。单进程精确递增可用 AtomicLong.incrementAndGet，等全部任务完成后核对计数。高竞争的统计场景也可考虑 LongAdder，但并发时 sum 不是原子快照。</p></details></article>
+<article id="stock"><div class="ordinal">第 03 题</div><h2>最后一件商品被两个请求同时买走，怎么防止超卖？</h2>
+    <details><summary>参考答案</summary><p>把库存大于零的条件与扣减放进同一条数据库更新语句，仅在影响一行时创建订单，并在同一事务中提交。给请求标识加唯一约束，避免重试重复下单。用两个同时放行的请求验证最终只有一笔成功订单。</p></details></article>
+<article id="pool"><div class="ordinal">第 04 题</div><h2>线程池队列越来越长，直接把线程数翻倍合适吗？</h2>
+    <details><summary>参考答案</summary><p>先对比任务等待时间和执行时间，再看 CPU、下游连接池和超时比例。若线程都在等数据库连接，加线程只会增加等待者。限制队列长度，设置超时和拒绝策略，用相同流量回放比较吞吐与尾延迟。</p></details></article>
+<article id="context"><div class="ordinal">第 05 题</div><h2>线程池复用后，日志里为什么偶尔出现上一个请求的编号？</h2>
+    <details><summary>参考答案</summary><p>ThreadLocal 的值跟随线程。任务结束后工作线程仍存活，下次没有设置编号就可能读到旧值。在任务入口设置上下文，在 finally 中清理。用单线程池依次执行一个抛异常的任务和一个无编号任务复现。</p></details></article>
+<article id="tx"><div class="ordinal">第 06 题</div><h2>Spring 服务里调用了带事务注解的方法，为什么没回滚？</h2>
+    <details><summary>参考答案</summary><p>先确认是否通过事务代理进入方法。默认代理模式下，同一对象内部直接调用不会触发新的事务拦截。再检查异常是否被捕获、是否符合回滚规则。可拆到独立 Bean，通过集成测试在第二次写入时抛异常并检查第一条记录。</p></details></article>
+<article id="deadlock"><div class="ordinal">第 07 题</div><h2>两个账户互相转账，偶尔同时卡住，怎么定位？</h2>
+    <details><summary>参考答案</summary><p>先用线程转储或数据库锁等待信息确认等待环。若请求分别先锁住转出账户再等对方，可统一按账户编号从小到大加锁。把校验和余额更新放在同一事务中，并发测试后检查余额总和和单笔流水。</p></details></article>
+<article id="cache"><div class="ordinal">第 08 题</div><h2>热点商品缓存刚过期，数据库负载突然升高，怎么办？</h2>
+    <details><summary>参考答案</summary><p>先确认大量请求是否同时查询同一个键。可让同一键只有一个加载任务，其余请求限时等待或在业务允许时读取旧值。加载失败也要释放占位。给不同键的过期时间加随机偏移只缓解批量过期，解决不了单键并发。</p></details></article>
+<article id="heap"><div class="ordinal">第 09 题</div><h2>一次批量导出后堆占用居高不下，怎样判断是否泄漏？</h2>
+    <details><summary>参考答案</summary><p>对比多轮相同负载后垃圾回收完成时的存活对象大小。若基线持续上升，再从受控环境的堆快照查找大对象的引用链，例如静态集合持有整批结果。改为分批读取和流式写出后复测峰值与基线。</p></details></article>
+<article id="queries"><div class="ordinal">第 10 题</div><h2>订单列表只有 20 行，为什么执行了 21 次查询？</h2>
+    <details><summary>参考答案</summary><p>先按请求统计 SQL 模板。如果一次查订单，随后逐行查客户，就是典型的 N+1。先分页取订单，再把去重后的客户编号批量查出，按编号映射回原顺序。测试时同时断言查询次数、缺失客户和分页条数。</p></details></article>
+    <h2>继续练习</h2><div class="topics"><a class="topic" href="/python-interview"><span aria-hidden="true">Py</span>
+    <strong>Python 面试题</strong><small>语言机制与异步编程 · 10 题 ↗</small></a>
+<a class="topic" href="/ai-interview"><span aria-hidden="true">AI</span>
+    <strong>AI 应用开发工程师面试题</strong><small>RAG 与大模型工程 · 10 题 ↗</small></a>
+<a class="topic" href="/cpp-interview"><span aria-hidden="true">C++</span>
+    <strong>C++ 面试题</strong><small>对象生命周期、STL 与并发 · 10 题 ↗</small></a></div>
+  <footer><a href="/questions">全部面试题</a><a href="/overview#download">下载 Windows 面试助手 ↓</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><nav aria-label="条款与政策"><a href="/terms">服务条款</a><a href="/privacy-policy">隐私政策</a><a href="/refund-policy">退款政策</a></nav><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">加入 Discord 社群</a><a href="mailto:support-cn@example.invalid">support-cn@example.invalid</a></div></footer>
+</body>
+</html>

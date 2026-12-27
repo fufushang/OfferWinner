@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /support
+Disallow: /en/support
+Disallow: /login
+Disallow: /web-api/
+Disallow: /auth/
+Disallow: /downloads/
+
+Sitemap: {{SITE_ORIGIN}}/sitemap.xml

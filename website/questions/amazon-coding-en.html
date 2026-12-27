@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Interview Questions · Coding and optimization | OfferWinner</title>
+<meta name="description" content="10 Amazon questions on coding and optimization with sources and sample answers. Which structure supports uniform random selection, insertion and removal in expected constant time?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Amazon Interview Questions · Coding and optimization">
+<meta property="og:description" content="10 Amazon questions on coding and optimization with sources and sample answers. Which structure supports uniform random selection, insertion and removal in expected constant time?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/amazon-coding">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/amazon-coding#page",
+      "url": "/en/questions/amazon-coding",
+      "inLanguage": "en",
+      "name": "Amazon Interview Questions · Coding and optimization | OfferWinner",
+      "description": "10 Amazon questions on coding and optimization with sources and sample answers. Which structure supports uniform random selection, insertion and removal in expected constant time?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Amazon Interview Questions · Coding and optimization",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/amazon#page"
+      },
+      "articleSection": "Coding and optimization",
+      "citation": [
+        "https://leetcode.com/discuss/post/8293563/amazon-sde-1-full-interview-loop-experie-n3xm/",
+        "https://leetcode.com/discuss/post/8471051/amazon-sde-1-interview-experience-offer-6msy0/",
+        "https://leetcode.com/discuss/post/8523471/amazon-sde-intern-oa-experience-by-kevin-4hnn/",
+        "https://leetcode.com/discuss/post/8510382/amazon-sde-intern-interview-experience-s-jqok/",
+        "https://leetcode.com/discuss/post/8098488/amazon-interview-sde-1-intern-dsa-round-srof2/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Amazon Interview Questions",
+            "item": "/en/questions/amazon"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Amazon Interview Questions · Coding and optimization",
+            "item": "/en/questions/amazon-coding"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/amazon">Amazon interviews</a></nav>
+<h1>Coding and optimization</h1>
+<p class="intro">10 questions · Amazon · Set 2 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q11">
+<div class="ordinal"><a href="#q11" aria-label="Link to question 11">Amazon · 11 #</a><span class="kind report">Candidate report</span></div>
+<h2>Which structure supports uniform random selection, insertion and removal in expected constant time?</h2>
+<details><summary>Sample answer</summary><p>Pair an array with a value-to-index map. Delete by moving the last value into the gap and updating its index before popping. Sample a uniform array position when nonempty.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8293563/amazon-sde-1-full-interview-loop-experie-n3xm/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q12">
+<div class="ordinal"><a href="#q12" aria-label="Link to question 12">Amazon · 12 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you spell an integer in English?</h2>
+<details><summary>Sample answer</summary><p>Translate three-digit chunks with tables for teens and tens. Skip empty chunks and append scale names in descending order. Handle zero separately and agree on punctuation and use of “and.”</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8293563/amazon-sde-1-full-interview-loop-experie-n3xm/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q13">
+<div class="ordinal"><a href="#q13" aria-label="Link to question 13">Amazon · 13 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you search a rotated array of distinct sorted values?</h2>
+<details><summary>Sample answer</summary><p>At each midpoint at least one half remains sorted. Test whether the target lies inside that half's value range and discard the other half accordingly. Duplicates can require additional handling.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8471051/amazon-sde-1-interview-experience-offer-6msy0/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q14">
+<div class="ordinal"><a href="#q14" aria-label="Link to question 14">Amazon · 14 #</a><span class="kind report">Candidate report</span></div>
+<h2>After repeatedly replacing 0 with 00 and 1 with 10, which bit is at index i?</h2>
+<details><summary>Sample answer</summary><p>Each original bit begins a block of length two to the power k followed by zeros. For zero-based i, return zero unless divisible by the block size. Otherwise read the corresponding original bit.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8471051/amazon-sde-1-interview-experience-offer-6msy0/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q15">
+<div class="ordinal"><a href="#q15" aria-label="Link to question 15">Amazon · 15 #</a><span class="kind report">Candidate report</span></div>
+<h2>Adding x to any contiguous range of server capacities costs x. What is the minimum cost to make the array nondecreasing?</h2>
+<details><summary>Sample answer</summary><p>Sum every positive drop between neighbors. Each drop must be covered by increments beginning after that boundary. Adding the drop to the entire suffix meets the bound without changing later differences.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8523471/amazon-sde-intern-oa-experience-by-kevin-4hnn/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q16">
+<div class="ordinal"><a href="#q16" aria-label="Link to question 16">Amazon · 16 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you remove k decimal digits to minimize the remaining number?</h2>
+<details><summary>Sample answer</summary><p>Maintain an increasing stack. While removals remain, pop larger digits before adding a smaller digit. Remove any unused quota from the tail, strip leading zeros and return zero if empty.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8510382/amazon-sde-intern-interview-experience-s-jqok/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q17">
+<div class="ordinal"><a href="#q17" aria-label="Link to question 17">Amazon · 17 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you find the next strictly cheaper ticket for each position?</h2>
+<details><summary>Sample answer</summary><p>Scan left to right keeping unresolved indices on a monotone stack. When the new price is lower, resolve all strictly larger prices on top. Equal prices must wait.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8510382/amazon-sde-intern-interview-experience-s-jqok/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q18">
+<div class="ordinal"><a href="#q18" aria-label="Link to question 18">Amazon · 18 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you maximize nonadjacent rewards arranged in a circle?</h2>
+<details><summary>Sample answer</summary><p>The first and last houses cannot both be selected. Solve the linear recurrence twice, excluding one endpoint each time, and take the larger result. Treat a single house separately.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8098488/amazon-interview-sde-1-intern-dsa-round-srof2/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q19">
+<div class="ordinal"><a href="#q19" aria-label="Link to question 19">Amazon · 19 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you group strings connected by one-swap transformations?</h2>
+<details><summary>Sample answer</summary><p>Compare equal-length strings and union pairs that match already or have exactly two cross-matching differences. Count final components. Transitive connections can group strings more than one swap apart.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8098488/amazon-interview-sde-1-intern-dsa-round-srof2/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q20">
+<div class="ordinal"><a href="#q20" aria-label="Link to question 20">Amazon · 20 #</a><span class="kind report">Candidate report</span></div>
+<h2>How far apart can you place a fixed number of items in sorted stalls?</h2>
+<details><summary>Sample answer</summary><p>For a proposed distance, greedily choose the earliest feasible stall after each placement. This leaves maximal room for later items. Binary search for the largest feasible distance.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8098488/amazon-interview-sde-1-intern-dsa-round-srof2/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Amazon</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/amazon-trees-graphs">Trees and graph search ↗</a><a class="guide-link" href="/en/questions/amazon-collections">Collections and query processing ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/amazon">← Amazon questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

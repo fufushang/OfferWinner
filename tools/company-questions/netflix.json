@@ -1,0 +1,253 @@
+{
+  "name": "Netflix",
+  "slug": "netflix",
+  "intro": "Handle partial failures in a video interface, design a streaming pipeline and evaluate a ranking experiment. The final set focuses on decisions, trust and feedback.",
+  "sources": [
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6821729/netflix-l4-phone-screen-by-hellcat123-ltfw/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7654072/interview-question-asked-for-netflix-scr-pnr5/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7421643/netflix-online-screening-round-1-poland-bfsh1/",
+      "year": 2025
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/en/advice/netflix-software-engineer-interview"
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7291543/netflix-data-modeling-round-senior-softw-8j2q/",
+      "year": 2025
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/en/advice/netflix-data-scientist-interview"
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "frontend",
+      "title": "Frontend and coding screens",
+      "questions": [
+        {
+          "id": 1,
+          "question": "How would you resolve a nested field path containing wildcards?",
+          "answer": "Start with the root as a candidate set. A named segment selects a field from each object. A wildcard expands all children. Keep explicit null values distinct from missing keys.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "Parallel workers take different times per notification. When will the batch finish?",
+          "answer": "At time t, sum floor(t divided by each worker's duration). This count never decreases. Binary search for the earliest time reaching the target, using the fastest worker alone as an upper bound.",
+          "source": 2
+        },
+        {
+          "id": 3,
+          "question": "How would you flatten a nested object into an array?",
+          "answer": "Clarify whether the caller needs paths or just values. Visit children depth first, appending leaves in the agreed order. Treat null as a leaf and define how empty containers behave.",
+          "source": 3
+        },
+        {
+          "id": 4,
+          "question": "How could a JavaScript assertion accept a greater-than matcher?",
+          "answer": "Have the threshold function return a predicate closing over its argument. The expectation object captures the actual value. Its comparison method calls the predicate and reports both values on failure.",
+          "source": 3
+        },
+        {
+          "id": 5,
+          "question": "How should a video page behave if only the likes request fails?",
+          "answer": "Start both requests concurrently and inspect both outcomes. Treat a video failure as a page error. When likes fail, render the videos with an unavailable count so users do not mistake it for zero.",
+          "source": 3
+        },
+        {
+          "id": 6,
+          "question": "How do you prevent an old expiration timer deleting a refreshed entry?",
+          "answer": "Store a deadline and generation alongside each key. A timer deletes only the generation it scheduled. Check the deadline again on read so delayed cleanup cannot serve expired data.",
+          "source": 4
+        }
+      ]
+    },
+    {
+      "slug": "streaming",
+      "title": "Streaming platform design",
+      "questions": [
+        {
+          "id": 7,
+          "question": "How would you model direct-sold advertising inventory?",
+          "answer": "Separate advertiser, order, line item, creative and placement. Version targeting and date ranges. Keep delivery events separate from contracted goals so operations can reconcile actual impressions against each agreement.",
+          "source": 5
+        },
+        {
+          "id": 8,
+          "question": "How would you handle a subscription payment whose outcome is uncertain?",
+          "answer": "Persist a billing attempt with a unique reference before contacting the provider. Reconcile ambiguous results against that reference. Apply the entitlement exactly once after confirmation and audit later adjustments separately.",
+          "source": 4
+        },
+        {
+          "id": 9,
+          "question": "How would you count plays across regions?",
+          "answer": "Partition increments by region and content ID, then merge partial counts periodically. Deduplicate retried play events using their IDs. State how stale a public count may be before choosing the merge interval.",
+          "source": 4
+        },
+        {
+          "id": 10,
+          "question": "How would a short link redirect millions of viewers to a title?",
+          "answer": "Create a unique short code pointing to a destination. Cache popular lookups near viewers and keep an authoritative mapping for misses. Use bounded cache lifetimes if destinations can change.",
+          "source": 4
+        },
+        {
+          "id": 11,
+          "question": "How would you process large video uploads?",
+          "answer": "Accept resumable parts into object storage. Validate the completed object, queue independent encoding jobs by rendition and publish a playback manifest only after required outputs pass validation.",
+          "source": 4
+        },
+        {
+          "id": 12,
+          "question": "How would you schedule release notifications across time zones?",
+          "answer": "Resolve eligible profiles using preferences, locale and local quiet hours. Partition sends by scheduled time, deduplicate by campaign and recipient, and suppress stale messages after a release changes.",
+          "source": 4
+        }
+      ]
+    },
+    {
+      "slug": "statistics",
+      "title": "Statistics and experimentation",
+      "questions": [
+        {
+          "id": 13,
+          "question": "How would you interpret a regression R² of 0.7?",
+          "answer": "On the evaluated data, squared residuals total 30% of the squared deviations from the mean. This says nothing by itself about causal effects or accuracy on future viewers.",
+          "source": 6
+        },
+        {
+          "id": 14,
+          "question": "What does a fitted linear coefficient tell a product team?",
+          "answer": "Holding the other modeled inputs fixed, one additional unit of the feature changes the predicted outcome by that coefficient. Specify the units and any transformations before interpreting the number.",
+          "source": 6
+        },
+        {
+          "id": 15,
+          "question": "What are the two ways a launch test can reach the wrong conclusion?",
+          "answer": "A false positive declares an effect under a true null. A false negative misses an actual effect. I would weigh the cost of a bad rollout against the cost of missing a useful change.",
+          "source": 6
+        },
+        {
+          "id": 16,
+          "question": "How would you describe false discovery rate across many tests?",
+          "answer": "It is the expected proportion of false positives among rejected hypotheses, counting the proportion as zero when none are rejected. In a simulation, compute that fraction each run and average it.",
+          "source": 6
+        },
+        {
+          "id": 17,
+          "question": "How would you test a new ranking of overlapping homepage rows?",
+          "answer": "Randomize by account, keep assignment stable and measure unique titles started per account. Track repeated exposures and abandonment so an extra click on a duplicate title cannot masquerade as discovery.",
+          "source": 6
+        },
+        {
+          "id": 18,
+          "question": "What goes wrong when you test many variants against one control?",
+          "answer": "Looking for any nominally significant winner raises the chance of a false alarm. Define primary comparisons in advance and apply a multiple-comparison procedure or validate the winner independently.",
+          "source": 6
+        }
+      ]
+    },
+    {
+      "slug": "production",
+      "title": "Production engineering",
+      "questions": [
+        {
+          "id": 19,
+          "question": "How would you rate-limit requests while allowing short bursts?",
+          "answer": "Store tokens and the last refill time per caller. Refill by elapsed time up to capacity, then consume a token atomically. A distributed limit needs coordinated updates for the same caller.",
+          "source": 4
+        },
+        {
+          "id": 20,
+          "question": "How would you identify recurring errors in service logs?",
+          "answer": "Parse timestamps and service versions, normalize changing request identifiers, then group errors by signature and time window. Compare rates per request before and after deployment to distinguish growth from regression.",
+          "source": 4
+        },
+        {
+          "id": 21,
+          "question": "How do you preserve event order in a processing pipeline?",
+          "answer": "Define whether ordering is global or per entity. Route one entity to one ordered partition, persist progress after processing and detect missing sequence numbers before applying dependent events.",
+          "source": 4
+        },
+        {
+          "id": 22,
+          "question": "What trade-offs do you see between locks and lock-free coordination?",
+          "answer": "Unguarded shared writes can race. Locks simplify invariants but can block or deadlock. Lock-free structures require careful lifetime management, and collective progress does not guarantee fairness for one thread.",
+          "source": 4
+        },
+        {
+          "id": 23,
+          "question": "When would you choose an SDK over calling an API directly?",
+          "answer": "An API defines the contract. An SDK packages language-specific conveniences such as pagination and retries. I would choose direct calls for a narrow integration if the SDK introduced unnecessary dependencies.",
+          "source": 4
+        },
+        {
+          "id": 24,
+          "question": "How did you resolve an unexpected production incident?",
+          "answer": "After a rollout, one device family stopped playing previews. I compared manifests, restored the prior encoding profile for those devices and added a compatibility fixture before enabling the profile again.",
+          "source": 4
+        }
+      ]
+    },
+    {
+      "slug": "culture",
+      "title": "Culture and decisions",
+      "questions": [
+        {
+          "id": 25,
+          "question": "How did you build trust after joining an established team?",
+          "answer": "I shadowed the release rotation, asked which checks people repeated manually and automated one with the owner. Taking the next rotation myself exposed a missing rollback step that we documented together.",
+          "source": 4
+        },
+        {
+          "id": 26,
+          "question": "Why does Netflix interest you as an engineer?",
+          "answer": "I enjoy problems where infrastructure choices change what viewers experience. My background in real-time services makes the delay between selecting a title and seeing the first frame especially interesting.",
+          "source": 4
+        },
+        {
+          "id": 27,
+          "question": "Which part of the Netflix culture memo would affect your daily decisions?",
+          "answer": "I would discuss the responsibility that comes with independent judgment. On a release I would seek dissent early, name the decision owner and explain afterward what evidence changed the plan.",
+          "source": 4
+        },
+        {
+          "id": 28,
+          "question": "How did you handle a technical disagreement with a teammate?",
+          "answer": "We disagreed about prefetching previews. I proposed measuring startup delay and wasted bytes on slow connections. We kept prefetching for likely selections and disabled it on constrained connections.",
+          "source": 4
+        },
+        {
+          "id": 29,
+          "question": "How did you decide when important data was missing?",
+          "answer": "We lacked reliable retention data before a launch deadline. I recommended a small reversible rollout, agreed on playback guardrails and set a review date once enough users had returned.",
+          "source": 4
+        },
+        {
+          "id": 30,
+          "question": "Which difficult feedback changed your behavior?",
+          "answer": "A colleague said I asked for input after the design was effectively settled. On my next proposal I shared two unfinished options first. Their feedback changed how we handled retries.",
+          "source": 4
+        }
+      ]
+    }
+  ]
+}

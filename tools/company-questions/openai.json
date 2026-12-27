@@ -1,0 +1,247 @@
+{
+  "name": "OpenAI",
+  "slug": "openai",
+  "intro": "Start with a stateful component such as a credit ledger. Add persistence, parallel access and recovery one step at a time, then explain how you would judge a model feature before release.",
+  "sources": [
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7281078/bombed-my-coding-round-and-dont-really-k-cm96/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6345468/openai-online-assessment-by-anonymous_us-giv7/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7572435/openai-interview-do-they-just-not-hire-n-lwpb/",
+      "year": 2026
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/en/advice/openai-interview-questions"
+    },
+    {
+      "publisher": "Hello Interview",
+      "type": "guide",
+      "url": "https://www.hellointerview.com/blog/openai-coding-questions"
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "coding",
+      "title": "Stateful coding",
+      "questions": [
+        {
+          "id": 1,
+          "question": "How would you track expiring compute credits when events arrive out of order?",
+          "answer": "Keep grants and charges in an event log. Replay in timestamp order, expiring grants before each charge and consuming the earliest expiry first. Recompute affected snapshots after late events.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "How can two grids be compared for identical connected regions?",
+          "answer": "Flood-fill equal nonzero neighbors in each grid. Store each component's value and sorted absolute coordinates. Intersect these signatures so a translated or partially overlapping shape cannot count.",
+          "source": 2
+        },
+        {
+          "id": 3,
+          "question": "How many contiguous ranges in 1 through n avoid all forbidden pairs?",
+          "answer": "Group each ordered pair by its larger endpoint. Sweep right endpoints, keeping the greatest smaller endpoint seen. For right endpoint r, add r minus that boundary to the count.",
+          "source": 2
+        },
+        {
+          "id": 4,
+          "question": "How would you represent a simple type system with generic functions?",
+          "answer": "Represent types as trees. Match parameters recursively against argument types, recording a binding for each generic variable. Reject inconsistent bindings and substitute the result into the return type.",
+          "source": 3
+        },
+        {
+          "id": 5,
+          "question": "How would you count machines connected as a tree using messages?",
+          "answer": "Send one request from the root down each edge. Each node waits for its children and returns one plus their totals. A request ID prevents retries from doubling the count.",
+          "source": 3
+        },
+        {
+          "id": 6,
+          "question": "What state lets an iterator resume exactly where it stopped?",
+          "answer": "Save the position of the next unread element and an identifier for the input version. Test checkpoints before the first read, at exhaustion and after skipping across a boundary.",
+          "source": 4
+        }
+      ]
+    },
+    {
+      "slug": "storage",
+      "title": "Storage and data structures",
+      "questions": [
+        {
+          "id": 7,
+          "question": "How can a key-value store serialize arbitrary text without delimiter collisions?",
+          "answer": "Encode each field as bytes and prefix its byte length. Decode with a cursor, rejecting lengths beyond the remaining buffer. Round-trip empty values and multibyte characters.",
+          "source": 5
+        },
+        {
+          "id": 8,
+          "question": "How would you persist records across fixed-size shards?",
+          "answer": "Write length-prefixed fragments with record IDs and sequence numbers. Commit a manifest after all pieces are durable. On recovery, load the last complete manifest and ignore abandoned fragments.",
+          "source": 4
+        },
+        {
+          "id": 9,
+          "question": "How do you answer a historical lookup for a given key?",
+          "answer": "Maintain timestamp-sorted versions per key. Find the first timestamp greater than the query and step back once. Return missing if the query precedes the earliest version.",
+          "source": 4
+        },
+        {
+          "id": 10,
+          "question": "How would you support formulas in a spreadsheet API?",
+          "answer": "Parse references into dependency edges. Reject cycles before committing an edit. Mark dependent cells dirty and recompute them in dependency order when a value is requested.",
+          "source": 4
+        },
+        {
+          "id": 11,
+          "question": "How would you build a small object-relational mapper in stages?",
+          "answer": "Start with explicit field mappings and parameterized inserts. Add typed query results and composable filters, then transactions. Test nulls and a rollback that spans two model updates.",
+          "source": 4
+        },
+        {
+          "id": 12,
+          "question": "How do you implement constant-time LRU reads and updates?",
+          "answer": "Map each key to a doubly linked node. Move hits and updates to the front. At capacity evict the tail from both structures. Handle zero capacity explicitly.",
+          "source": 4
+        }
+      ]
+    },
+    {
+      "slug": "concurrency",
+      "title": "Concurrency and code review",
+      "questions": [
+        {
+          "id": 13,
+          "question": "How would you parallelize matrix multiplication on CPUs?",
+          "answer": "Assign distinct output tiles to workers so each owns its accumulators. Block the shared dimension for cache reuse. Compare with a serial reference and measure scaling across thread counts.",
+          "source": 4
+        },
+        {
+          "id": 14,
+          "question": "How can concurrent readers safely query versioned values?",
+          "answer": "Protect the key directory separately from per-key version lists. Hold a read lock through the binary search or publish immutable snapshots. Define ordering for simultaneous writes at one timestamp.",
+          "source": 4
+        },
+        {
+          "id": 15,
+          "question": "How would you refactor several chat bots triggered by keywords?",
+          "answer": "Capture current behavior in tests, then separate routing from individual handlers. Define deterministic ordering for overlapping triggers and make state explicit per conversation. Test one message matching two bots.",
+          "source": 4
+        },
+        {
+          "id": 16,
+          "question": "How would you approach a repository with several failing tests?",
+          "answer": "Reproduce the smallest failure alone and compare with suite order. Trace the first broken invariant, fix it, then rerun related tests. Order-sensitive failures often indicate leaked state.",
+          "source": 4
+        },
+        {
+          "id": 17,
+          "question": "What would you inspect in an LRU cache that evicts the wrong key?",
+          "answer": "Trace put A, put B, get A, put C at capacity two. B should disappear. Check both list directions and ensure updating an existing key never creates a second node.",
+          "source": 4
+        },
+        {
+          "id": 18,
+          "question": "How should a scheduler assign overlapping meetings to rooms?",
+          "answer": "Sort by start time. Keep occupied rooms in a min-heap by end time and reuse the earliest available room. Agree that a meeting ending at noon frees its room at noon.",
+          "source": 4
+        }
+      ]
+    },
+    {
+      "slug": "design",
+      "title": "Product and infrastructure design",
+      "questions": [
+        {
+          "id": 19,
+          "question": "How would you deliver webhooks at high volume despite unreliable endpoints?",
+          "answer": "Persist events before acknowledging them. Partition delivery work by destination, isolate slow consumers and retry with backoff. Include a stable event ID so recipients can deduplicate repeated deliveries.",
+          "source": 3
+        },
+        {
+          "id": 20,
+          "question": "How would you design a reliable workflow runner like GitHub Actions?",
+          "answer": "Persist a job graph and lease runnable steps to workers. Expired leases permit retries. Give each attempt a unique identity so a late completion cannot overwrite a newer attempt.",
+          "source": 3
+        },
+        {
+          "id": 21,
+          "question": "How would you design Slack-style channel messaging?",
+          "answer": "Order messages within each channel and persist before broadcasting. Clients track a sequence cursor and fetch missed messages on reconnect. Check membership when reading history as well as subscribing.",
+          "source": 4
+        },
+        {
+          "id": 22,
+          "question": "What backend would you put behind a preferences screen?",
+          "answer": "Store a versioned settings record per account with explicit defaults. Validate partial updates and use a version check on save. Return current values on conflict so another device's changes survive.",
+          "source": 4
+        },
+        {
+          "id": 23,
+          "question": "How would you build enterprise search with an LLM?",
+          "answer": "Preserve document permissions and versions during ingestion. Retrieve authorized passages, rerank, then produce a cited response. Test stale permissions, conflicting documents and queries with no supporting evidence.",
+          "source": 4
+        },
+        {
+          "id": 24,
+          "question": "How would you design a streaming conversational AI product?",
+          "answer": "Store turns separately from generation attempts. Queue requests against model capacity and stream numbered chunks. Let clients resume a dropped stream without generating a duplicate answer. Measure time to first token.",
+          "source": 4
+        }
+      ]
+    },
+    {
+      "slug": "judgment",
+      "title": "Judgment and collaboration",
+      "questions": [
+        {
+          "id": 25,
+          "question": "What draws you to OpenAI specifically?",
+          "answer": "I care about the gap between a convincing demo and a dependable assistant. Building retrieval evaluations made that concrete for me. I want to work on how model behavior changes are measured before rollout.",
+          "source": 4
+        },
+        {
+          "id": 26,
+          "question": "When did you take ownership of an unassigned problem?",
+          "answer": "Support kept rebuilding the same failing examples. I proposed a small replay tool, agreed on a format with support and added the first cases. Engineers could reproduce failures without another handoff.",
+          "source": 4
+        },
+        {
+          "id": 27,
+          "question": "What technical assumption delayed one of your projects?",
+          "answer": "I assumed two event sources used the same clock. Late records broke our ordering tests. I flagged the delay, added explicit event versions and made a cross-source replay part of planning.",
+          "source": 4
+        },
+        {
+          "id": 28,
+          "question": "How did you settle a disagreement with a cross-functional partner?",
+          "answer": "Product wanted an immediate answer while support wanted citations. We compared responses on disputed cases and shipped a short answer with expandable evidence. Both teams reviewed the same failure examples.",
+          "source": 4
+        },
+        {
+          "id": 29,
+          "question": "How have you brought structure to an unclear request?",
+          "answer": "For a request to improve answer quality, I collected examples and separated missing evidence from confusing wording. We chose one measurable failure category and agreed on a small evaluation set.",
+          "source": 4
+        },
+        {
+          "id": 30,
+          "question": "When would you hold back a technically possible AI feature?",
+          "answer": "I would delay automatic sending if the assistant cannot reliably identify recipients. A draft-only release lets users review the content while we measure addressing errors before expanding permissions.",
+          "source": 4
+        }
+      ]
+    }
+  ]
+}

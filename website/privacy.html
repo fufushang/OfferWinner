@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="了解 OfferWinner 面试助手在 Windows 屏幕共享中的浮层显示效果，查看窗口捕获保护的兼容性、鼠标穿透设置和共享前的检查方法。">
+  <title>Windows 屏幕共享与隐私保护｜OfferWinner 面试助手</title>
+  <link rel="stylesheet" href="/site/product.css">
+  <link rel="stylesheet" href="/site/support.css">
+<script defer src="/site/product.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/privacy">
+<link rel="alternate" hreflang="zh-CN" href="/privacy">
+<link rel="alternate" hreflang="en" href="/en/privacy">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "/privacy#page",
+      "url": "/privacy",
+      "inLanguage": "zh-CN",
+      "name": "Windows 屏幕共享与隐私保护｜OfferWinner 面试助手",
+      "description": "了解 OfferWinner 面试助手在 Windows 屏幕共享中的浮层显示效果，查看窗口捕获保护的兼容性、鼠标穿透设置和共享前的检查方法。",
+      "about": {
+        "@id": "/overview#software"
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+  <header class="header"><div class="wrap nav">
+    <a class="brand" href="/overview" aria-label="OfferWinner 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Offer<span>Winner</span></a>
+    <nav aria-label="主导航"><a href="/overview">首页</a><a href="/interview">面试</a><a href="/written">笔试</a><a href="/privacy" aria-current="page">隐私与兼容</a><a href="/pricing">定价</a><a href="/manual">帮助</a><!-- site-account --><a class="nav-language" lang="en" hreflang="en" href="/en/privacy">English</a></nav>
+    <a class="nav-cta" href="/overview#download">获取 Windows 版 <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="privacy-showcase"><section class="hero"><div class="wrap"><div class="intro"><div><small class="ey">WINDOWS · 隐私与兼容</small><h1>共享屏幕时，<em>对方能看到什么？</em></h1></div><p>共享软件支持 Windows 窗口捕获保护时，对方看到底层编辑器，你仍能查看助手回答。</p></div>
+      <div id="views">
+        <div class="view-options" data-privacy-menu role="group" aria-label="查看场景">
+          <button type="button" aria-pressed="true" data-note="支持捕获保护时，共享画面排除浮层。共享前请用另一台设备查看实际接收画面。" data-viewer="对方的共享视角" data-local="编辑器和助手浮层">共享整个屏幕</button>
+          <button type="button" aria-pressed="false" data-note="不同工具的捕获方式可能不同。请检查实际截图或录制回放。" data-viewer="截图或录制画面" data-local="编辑器和助手浮层">截图与录制</button>
+          <button type="button" aria-pressed="false" data-note="收起助手后，本机也不再显示浮层。" data-viewer="对方的共享视角" data-local="仅显示编辑器" data-collapse>收起助手浮层</button>
+        </div>
+        <div class="view-pair">
+          <figure>
+            <figcaption><strong id="viewer">对方的共享视角</strong><small>仅显示编辑器</small></figcaption>
+            <div class="editor"><pre class="editor-code">◈　solution.cpp
+
+<i>#include</i> &lt;stack&gt;
+<i>#include</i> &lt;string&gt;
+<i>using namespace</i> std;
+
+<b>bool</b> isValid(<b>string</b> s) {
+    stack&lt;<b>char</b>&gt; st;
+    <i>for</i> (<b>char</b> c : s) {
+        <i>if</i> (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } <i>else</i> {
+            <i>if</i> (st.empty()) <i>return</i> false;
+            …</pre></div>
+          </figure>
+          <figure>
+            <figcaption><strong>你的本机视角</strong><small id="local-view">编辑器和助手浮层</small></figcaption>
+            <div class="editor">
+              <pre class="editor-code">◈　solution.cpp
+
+<i>#include</i> &lt;stack&gt;
+<i>#include</i> &lt;string&gt;
+<i>using namespace</i> std;
+
+<b>bool</b> isValid(<b>string</b> s) {
+    stack&lt;<b>char</b>&gt; st;
+    <i>for</i> (<b>char</b> c : s) {
+        <i>if</i> (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } <i>else</i> {
+            <i>if</i> (st.empty()) <i>return</i> false;
+            …</pre>
+              <div id="overlay"><!-- workspace:written --></div>
+            </div>
+          </figure>
+        </div>
+        <p class="view-note"><strong>场景示意</strong> <span id="note" aria-live="polite">支持捕获保护时，共享画面排除浮层。共享前请用另一台设备查看实际接收画面。</span></p>
+      </div>
+    </div></section>
+</main>
+  <footer class="footer"><div class="wrap"><a href="/manual">帮助 ↗</a><button type="button" popovertarget="wechat-help">微信客服 ↗</button>
+        <div id="wechat-help" popover>
+          <img src="/site/wechat-contact.png" width="154" height="154" alt="微信客服二维码">
+          <strong>微信扫码添加</strong>
+          <button type="button" popovertarget="wechat-help" popovertargetaction="hide" aria-label="关闭">×</button>
+        </div><a href="/support">提交工单</a></div><div class="wrap policy-links"><nav aria-label="条款与政策"><a href="/terms">服务条款</a><a href="/privacy-policy">隐私政策</a><a href="/refund-policy">退款政策</a></nav><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">加入 Discord 社群</a><a href="mailto:support-cn@example.invalid">support-cn@example.invalid</a></div></footer>
+
+</body>
+</html>

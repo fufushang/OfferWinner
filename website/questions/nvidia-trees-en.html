@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA Interview Questions · Trees and traversal | OfferWinner</title>
+<meta name="description" content="6 NVIDIA questions on trees and traversal with sources and sample answers. How would you serialize a binary tree with missing children?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NVIDIA Interview Questions · Trees and traversal">
+<meta property="og:description" content="6 NVIDIA questions on trees and traversal with sources and sample answers. How would you serialize a binary tree with missing children?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/nvidia-trees">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/nvidia-trees#page",
+      "url": "/en/questions/nvidia-trees",
+      "inLanguage": "en",
+      "name": "NVIDIA Interview Questions · Trees and traversal | OfferWinner",
+      "description": "6 NVIDIA questions on trees and traversal with sources and sample answers. How would you serialize a binary tree with missing children?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "NVIDIA Interview Questions · Trees and traversal",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/nvidia#page"
+      },
+      "articleSection": "Trees and traversal",
+      "citation": [
+        "https://leetcode.com/discuss/post/6809037/nvidia-interview-experiencerejection-by-v0hgv/",
+        "https://leetcode.com/discuss/post/6349997/nvidia-siemens-eda-avalara-rejected-by-a-fxk0/",
+        "https://igotanoffer.com/en/advice/nvidia-software-engineer-interview"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "NVIDIA Interview Questions",
+            "item": "/en/questions/nvidia"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "NVIDIA Interview Questions · Trees and traversal",
+            "item": "/en/questions/nvidia-trees"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/nvidia">NVIDIA interviews</a></nav>
+<h1>Trees and traversal</h1>
+<p class="intro">6 questions · NVIDIA · Set 3 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q13">
+<div class="ordinal"><a href="#q13" aria-label="Link to question 13">NVIDIA · 13 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you serialize a binary tree with missing children?</h2>
+<details><summary>Sample answer</summary><p>Write preorder values with explicit null markers. A decoder consumes one token, then recursively builds left and right children. Reject truncated input and unexpected trailing tokens.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6809037/nvidia-interview-experiencerejection-by-v0hgv/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q14">
+<div class="ordinal"><a href="#q14" aria-label="Link to question 14">NVIDIA · 14 #</a><span class="kind report">Candidate report</span></div>
+<h2>Can one traversal return both side views of a tree?</h2>
+<details><summary>Sample answer</summary><p>Process one breadth-first level at a time, enqueueing left children first. Record its first and last values. A single-node level contributes the same value to both views.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6349997/nvidia-siemens-eda-avalara-rejected-by-a-fxk0/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q15">
+<div class="ordinal"><a href="#q15" aria-label="Link to question 15">NVIDIA · 15 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you count turns between two nodes in a binary tree?</h2>
+<details><summary>Sample answer</summary><p>Find their lowest common ancestor. Record left and right branches from it to each node, reverse the first sequence and join them. Count adjacent direction changes, including the junction when both branches exist.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6349997/nvidia-siemens-eda-avalara-rejected-by-a-fxk0/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q16">
+<div class="ordinal"><a href="#q16" aria-label="Link to question 16">NVIDIA · 16 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you validate global BST ordering?</h2>
+<details><summary>Sample answer</summary><p>Carry lower and upper bounds from ancestors into each subtree. For strict ordering, reject equality at either bound. A descendant can violate the root's limit while satisfying its parent.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q17">
+<div class="ordinal"><a href="#q17" aria-label="Link to question 17">NVIDIA · 17 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you check whether a smaller tree occurs intact inside another?</h2>
+<details><summary>Sample answer</summary><p>At each matching root, compare both values and null positions recursively. If equality fails, continue searching other roots. Repeated values make a root-only test unreliable.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q18">
+<div class="ordinal"><a href="#q18" aria-label="Link to question 18">NVIDIA · 18 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How can dependency ordering also reveal a cycle?</h2>
+<details><summary>Sample answer</summary><p>Count incoming edges and repeatedly remove vertices with none. Decrement their successors' counts. If fewer vertices leave the queue than exist, at least one directed cycle remains.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/nvidia-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from NVIDIA</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/nvidia-memory">Operating systems and memory ↗</a><a class="guide-link" href="/en/questions/nvidia-cpp">C++ data structures ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/nvidia">← NVIDIA questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

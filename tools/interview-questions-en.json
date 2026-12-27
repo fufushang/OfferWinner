@@ -1,0 +1,190 @@
+{
+  "java-interview": {
+    "label": "Java",
+    "title": "Java Interview Questions by Company",
+    "summary": "Practice Java collections, concurrency and service design using ten company questions. Explain object identity, synchronization and the cost of each operation.",
+    "refs": [
+      [
+        "hashmap",
+        "amazon/11"
+      ],
+      [
+        "counter",
+        "netflix/8"
+      ],
+      [
+        "stock",
+        "amazon/36"
+      ],
+      [
+        "pool",
+        "bytedance/10"
+      ],
+      [
+        "context",
+        "microsoft/26"
+      ],
+      [
+        "tx",
+        "bytedance/5"
+      ],
+      [
+        "deadlock",
+        "uber/21"
+      ],
+      [
+        "cache",
+        "microsoft/23"
+      ],
+      [
+        "heap",
+        "microsoft/18"
+      ],
+      [
+        "queries",
+        "bytedance/4"
+      ]
+    ]
+  },
+  "python-interview": {
+    "label": "Python",
+    "title": "Python Interview Questions by Company",
+    "summary": "Work through ten company questions in Python. Practice iterators, dictionaries, batch processing and tests that expose boundary cases.",
+    "refs": [
+      [
+        "defaults",
+        "meta/8"
+      ],
+      [
+        "copy",
+        "microsoft/14"
+      ],
+      [
+        "closure",
+        "openai/16"
+      ],
+      [
+        "iterator",
+        "openai/6"
+      ],
+      [
+        "stream",
+        "amazon/21"
+      ],
+      [
+        "asyncio",
+        "netflix/5"
+      ],
+      [
+        "limits",
+        "openai/14"
+      ],
+      [
+        "gil",
+        "openai/13"
+      ],
+      [
+        "cleanup",
+        "openai/7"
+      ],
+      [
+        "testing",
+        "openai/17"
+      ]
+    ]
+  },
+  "ai-interview": {
+    "label": "AI engineering",
+    "title": "AI engineering Interview Questions by Company",
+    "summary": "Practice ten AI engineering questions on retrieval, inference, evaluations and responsible product decisions. Each links to a public interview source.",
+    "refs": [
+      [
+        "rag",
+        "openai/23"
+      ],
+      [
+        "chunk",
+        "openai/8"
+      ],
+      [
+        "search",
+        "bytedance/29"
+      ],
+      [
+        "citations",
+        "bytedance/30"
+      ],
+      [
+        "latency",
+        "nvidia/3"
+      ],
+      [
+        "stream",
+        "openai/24"
+      ],
+      [
+        "speech",
+        "bytedance/28"
+      ],
+      [
+        "eval",
+        "netflix/17"
+      ],
+      [
+        "cost",
+        "openai/1"
+      ],
+      [
+        "tools",
+        "openai/30"
+      ]
+    ]
+  },
+  "cpp-interview": {
+    "label": "C++",
+    "title": "C++ Interview Questions by Company",
+    "summary": "Practice C++ storage, allocation, pointer ownership and thread coordination with ten company questions. State who owns each resource and when it can be released.",
+    "refs": [
+      [
+        "move",
+        "apple/2"
+      ],
+      [
+        "owner",
+        "nvidia/12"
+      ],
+      [
+        "weak",
+        "meta/36"
+      ],
+      [
+        "capacity",
+        "apple/16"
+      ],
+      [
+        "insert",
+        "nvidia/21"
+      ],
+      [
+        "erase",
+        "nvidia/20"
+      ],
+      [
+        "lookup",
+        "amazon/11"
+      ],
+      [
+        "view",
+        "apple/8"
+      ],
+      [
+        "guard",
+        "nvidia/24"
+      ],
+      [
+        "wait",
+        "microsoft/25"
+      ]
+    ]
+  }
+}

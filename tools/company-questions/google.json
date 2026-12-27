@@ -1,0 +1,409 @@
+{
+  "name": "Google",
+  "slug": "google",
+  "intro": "Trace state changes on a whiteboard, then practice explaining a decision under ambiguous constraints. Start with a stream of out-of-order events or a roster that changes by the hour.",
+  "sources": [
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8543506/google-india-l3-interview-experience-off-1uw5/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8527382/google-swe-ii-l3-interview-experience-in-hkeb/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8524882/google-l3-swe-interviews-content-safety-pmcnq/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7406634/google-europe-l3-interview-experience-by-tk0f/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6950564/google-early-career-ii-us-onsite-by-anon-e7n3/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6848596/google-l3-sde-ii-interview-experience-5-9ffz2/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7490325/google-phone-screen-l3-london-by-anonymo-3z60/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8268786/google-l3-bangalore-india-interview-expe-dt1h/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7654954/google-sde-intern-vo-r1-by-oavo-wvk9/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7371064/google-new-grad-2026-interview-experienc-fk5v/",
+      "year": 2025
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/en/advice/google-hypothetical-interview-questions"
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/blogs/tech/google-behavioral-interview"
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "arrays-streams",
+      "title": "Arrays and streaming algorithms",
+      "questions": [
+        {
+          "id": 1,
+          "question": "A garland contains an even count of each of two letters. Where can you cut at most twice to split both counts equally?",
+          "answer": "Slide a half-length window until it contains half the occurrences of the first letter. The complementary half starts on the opposite side of the target count. Each shift changes the count by at most one, so a solution exists.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "Can deleting one number leave two nonempty contiguous halves of equal sum?",
+          "answer": "Sweep a split with sums L and R and frequency maps on both sides. Check for L−R on the left or R−L on the right. The side losing an element must have at least two entries.",
+          "source": 1
+        },
+        {
+          "id": 3,
+          "question": "What is the longest subsequence that increases by exactly one at each step?",
+          "answer": "For each value x, extend the best subsequence ending at x−1. Store the maximum length per ending value and update the overall best. Process in original order so later values cannot become predecessors.",
+          "source": 2
+        },
+        {
+          "id": 4,
+          "question": "What if an increasing subsequence may jump by any amount from one to d?",
+          "answer": "Query the best previous length in the value interval from x−d through x−1. Coordinate-compress the observed values and maintain a segment tree for range maxima and point updates.",
+          "source": 2
+        },
+        {
+          "id": 5,
+          "question": "How would you list everyone on duty during each time interval?",
+          "answer": "Create start and end events. Emit the active roster for the preceding span before applying all changes at a shared timestamp. Use counts if one person has overlapping shifts. Include output size in the complexity.",
+          "source": 3
+        },
+        {
+          "id": 6,
+          "question": "How many adjacent substring pairs use exactly the same set of letters?",
+          "answer": "Fix the split point. Grow leftward and count each distinct-character mask. Grow rightward and add the frequency of each matching mask. A fixed small alphabet gives quadratic time across all splits.",
+          "source": 3
+        },
+        {
+          "id": 7,
+          "question": "How do you count index pairs whose value difference equals their index difference?",
+          "answer": "Rearrange to equal values of a[i]−i. A group of size m contributes m times m−1 ordered pairs with distinct indices. Halve that if only increasing index pairs count.",
+          "source": 4
+        },
+        {
+          "id": 8,
+          "question": "How do you minimize packet count and then the largest packet size?",
+          "answer": "For positive size S and capacity C, take the ceiling of S divided by C packets. Divide S as evenly as possible across that count. Sizes differ by at most one, meeting the average-size lower bound.",
+          "source": 4
+        },
+        {
+          "id": 9,
+          "question": "When can an integer stream immediately emit three unused values within distance d?",
+          "answer": "Maintain an ordered multiset with no eligible triple after each step. A newly eligible triple must include the arrival. Check its two nearest neighbors on either side and remove one feasible triple by occurrence.",
+          "source": 5
+        },
+        {
+          "id": 10,
+          "question": "Starting at a known sequence number, how would you report the first missing number after each arrival?",
+          "answer": "Keep the smallest missing value and a set of larger arrivals. Ignore older duplicates. Insert new values and advance the cursor while its value is present, removing consumed entries. Each stored value advances it once.",
+          "source": 6
+        }
+      ]
+    },
+    {
+      "slug": "graphs-trees",
+      "title": "Graphs, trees and object design",
+      "questions": [
+        {
+          "id": 11,
+          "question": "What is the minimum nonnegative edge cost to disconnect a root from every leaf?",
+          "answer": "For each child choose the cheaper of cutting its incoming edge or disconnecting all leaves below it. Sum independent child costs. Give a leaf an infinite internal cost since there is no edge below it to cut.",
+          "source": 2
+        },
+        {
+          "id": 12,
+          "question": "How do you serve the highest-scoring ad without repeating the last one?",
+          "answer": "Store available ads in a max-heap. Hold the most recently displayed ad outside the heap with its decremented score. Choose the next ad before restoring the held one. Define a no-ad result if only one exists.",
+          "source": 3
+        },
+        {
+          "id": 13,
+          "question": "An n-by-n board hides n−1 nonattacking rooks. How can rectangle counts locate a safe square for the last rook?",
+          "answer": "There is one empty row and one empty column. Query half the rows over all columns. A count below the number of rows identifies the deficient half. Repeat separately for columns using logarithmically many queries.",
+          "source": 7
+        },
+        {
+          "id": 14,
+          "question": "How do you track the most active chat user under heavy writes?",
+          "answer": "Define whether sending, receiving or both count. Increment affected counters and maintain the current leader when counts only increase. For rare top-k reads, scan counts with a bounded heap instead of reordering on each write.",
+          "source": 7
+        },
+        {
+          "id": 15,
+          "question": "How should moving books affect a saved bookshelf position?",
+          "answer": "Clarify whether the bookmark refers to a book or a slot. For a book, store its stable ID and resolve its current index after moves. Decide how removal affects the bookmark and test moving across shelves.",
+          "source": 7
+        },
+        {
+          "id": 16,
+          "question": "Can a passenger reach a destination using a timetable of connecting flights?",
+          "answer": "Track the earliest reachable arrival at each airport. Process flights by departure time, relaxing a destination only when the origin is reachable in time. Define transfer buffers and handle equal-time connections consistently.",
+          "source": 8
+        },
+        {
+          "id": 17,
+          "question": "How do you find the fewest directed hops around forbidden vertices?",
+          "answer": "Run breadth-first search from the start, never enqueuing blocked vertices. Store a predecessor on first discovery for path reconstruction. Reject a forbidden endpoint and distinguish an unreachable target from a zero-hop trip.",
+          "source": 5
+        },
+        {
+          "id": 18,
+          "question": "How would you return a shortest word transformation through a dictionary?",
+          "answer": "For equal-length words, group by patterns with one character masked. Traverse matching buckets breadth first and save parents. Reverse the parent chain at the target. Clarify whether insertions and deletions are allowed.",
+          "source": 9
+        },
+        {
+          "id": 19,
+          "question": "Can routers relay a message across a plane with a ten-unit transmission radius?",
+          "answer": "Connect points whose squared distance is at most 100 and search from the sender. For many points, bucket by ten-unit cells and check only the same and adjacent cells before the exact distance test.",
+          "source": 10
+        },
+        {
+          "id": 20,
+          "question": "How would you count connected groups of ones in a binary tree?",
+          "answer": "A component begins at a one whose parent is zero or absent. Traverse once carrying the current component ID. Assign a fresh ID after crossing a zero and increment the matching size counter.",
+          "source": 10
+        }
+      ]
+    },
+    {
+      "slug": "hypothetical",
+      "title": "Hypothetical decisions",
+      "questions": [
+        {
+          "id": 21,
+          "question": "How would you organize the opening of a Google office?",
+          "answer": "Agree on the purpose and audience first. Work back from capacity, accessibility and budget to a guest plan, agenda and rehearsal. Assign contingency owners and check whether the intended guests made meaningful connections.",
+          "source": 11
+        },
+        {
+          "id": 22,
+          "question": "How would you approach a cloud customer about expanding their usage?",
+          "answer": "Ask which workload is currently constrained and what success costs them today. Propose a small pilot with an agreed performance target and spending limit. Compare results before recommending any wider commitment.",
+          "source": 11
+        },
+        {
+          "id": 23,
+          "question": "How would you decide whether to open a pastry shop?",
+          "answer": "Estimate daily break-even sales from fixed costs and contribution per pastry. Run a small preorder pilot to measure repeat demand and waste. Compare neighborhoods only after validating the unit economics.",
+          "source": 11
+        },
+        {
+          "id": 24,
+          "question": "How would you measure the value of an employee referral program?",
+          "answer": "Track qualified hires, time to hire and retention by comparable role and level. Include referral bonuses and interviewer time. Compare matched openings and check whether the program narrows the candidate pool.",
+          "source": 11
+        },
+        {
+          "id": 25,
+          "question": "What would you change first if you took over your company?",
+          "answer": "I would examine a repeated customer failure and how long it takes to reach an owner. If handoffs explain the delay, pilot one accountable team for that journey and measure resolution time.",
+          "source": 11
+        },
+        {
+          "id": 26,
+          "question": "How would you plan recruiting for a hundred engineering hires?",
+          "answer": "Split the target by skill and seniority, then work backward from acceptance and interview conversion rates. Budget interviewer hours, plan start dates and adjust sourcing weekly where the pipeline is thin.",
+          "source": 11
+        },
+        {
+          "id": 27,
+          "question": "What would you do if internal competition harmed collaboration?",
+          "answer": "Look for incentives rewarding individual launches at others' expense. Agree on a shared outcome and recognize reviews and mentoring. Check whether handoff delays and duplicated work improve over the next cycle.",
+          "source": 11
+        },
+        {
+          "id": 28,
+          "question": "How would you react to a teammate taking sole credit for shared work?",
+          "answer": "I would discuss the specific omission privately, show the contributions and ask for a correction in the same forum. If it recurred, I would involve the manager with concrete examples and propose shared release notes.",
+          "source": 11
+        },
+        {
+          "id": 29,
+          "question": "How would you help a blocked colleague when your own deadline is near?",
+          "answer": "Ask for the smallest reproducible problem and offer a bounded pairing session. If more help is needed, find an available owner or explicitly renegotiate priorities. Check back at a specific time.",
+          "source": 11
+        },
+        {
+          "id": 30,
+          "question": "How do you manage a project without a defined end date?",
+          "answer": "Set an outcome and a fixed review cadence. Commit to the next measurable milestone, cap ongoing costs and decide at each review whether to continue, change direction or stop.",
+          "source": 11
+        }
+      ]
+    },
+    {
+      "slug": "career",
+      "title": "Career and project stories",
+      "questions": [
+        {
+          "id": 31,
+          "question": "What makes Google a fit for your work?",
+          "answer": "I enjoy building tools that make large amounts of information easier to use. In a recent search project, small ranking changes affected whether users found the right manual. I want to work on that kind of retrieval problem at Google.",
+          "source": 12
+        },
+        {
+          "id": 32,
+          "question": "How would you introduce yourself for an engineering interview?",
+          "answer": "I work on backend systems for real-time applications. I recently owned the handoff between matchmaking and room allocation. A reconnect bug taught me how to design retries around user intent, and I can walk through that decision.",
+          "source": 12
+        },
+        {
+          "id": 33,
+          "question": "Which part of a past project would you explain first?",
+          "answer": "I would start with the user's problem. Our players could accept a match and still lose their seat after a disconnect. I owned reservation recovery and tested it by interrupting the join response.",
+          "source": 12
+        },
+        {
+          "id": 34,
+          "question": "When did you have to change how you worked?",
+          "answer": "Moving to a distributed team made spontaneous design discussions hard to follow. I started writing short proposals before meetings and recording the final decision. Teammates in other time zones began contributing before implementation.",
+          "source": 12
+        },
+        {
+          "id": 35,
+          "question": "What is an example of a creative fix you devised?",
+          "answer": "A rare ordering bug resisted live debugging. I turned a recorded sequence of synthetic events into a small replay where reviewers could reorder two steps. That made the race reproducible in a test.",
+          "source": 12
+        },
+        {
+          "id": 36,
+          "question": "What have you built from scratch?",
+          "answer": "I built a small practice tool that turned spoken questions into reviewable notes. I started with one recording and a manual review flow, then added session recovery when testers lost progress after closing the window.",
+          "source": 12
+        },
+        {
+          "id": 37,
+          "question": "What happened the last time you failed at a task?",
+          "answer": "I shipped an importer that mishandled dates from one region. I paused imports, identified the affected files and restored the records. I then added locale-specific fixtures and an explicit date preview.",
+          "source": 12
+        },
+        {
+          "id": 38,
+          "question": "Which Google product would you choose to discuss?",
+          "answer": "I would pick Maps because it lets people revise a decision while traveling. I would examine how it communicates a changed arrival estimate and test whether users understand the trade-off before rerouting.",
+          "source": 12
+        },
+        {
+          "id": 39,
+          "question": "Which strength and weakness would a teammate recognize?",
+          "answer": "I am good at turning vague failures into reproducible examples. I sometimes spend too long narrowing a bug before asking for help. I now set a checkpoint to share evidence and invite a second view.",
+          "source": 12
+        },
+        {
+          "id": 40,
+          "question": "What would you ask Google's CEO over coffee?",
+          "answer": "I would ask how teams decide when a faster answer justifies less supporting context. I would want to understand which signals show that users can evaluate an answer and recover when it is wrong.",
+          "source": 12
+        }
+      ]
+    },
+    {
+      "slug": "leadership",
+      "title": "Engineering leadership",
+      "questions": [
+        {
+          "id": 41,
+          "question": "What team size helps you do your best work?",
+          "answer": "I prefer a small group with clear ownership inside a larger engineering organization. It gives me short feedback loops while keeping specialist reviewers available for database or infrastructure changes.",
+          "source": 12
+        },
+        {
+          "id": 42,
+          "question": "How did you lead without managing anyone?",
+          "answer": "Two teams were debugging the same missing messages separately. I prepared a shared timeline and ran a short review. We agreed on one reproduction and divided the fixes by system boundary.",
+          "source": 12
+        },
+        {
+          "id": 43,
+          "question": "How did you develop and retain someone on your team?",
+          "answer": "A teammate wanted to move into architecture. I gave them ownership of a bounded design review, arranged coaching and protected preparation time. They later led the rollout and chose a second design assignment.",
+          "source": 12
+        },
+        {
+          "id": 44,
+          "question": "How would you make participation in design reviews more inclusive?",
+          "answer": "Share the proposal in advance, collect written comments and invite dissent before senior people state a preference. Rotate facilitation and check whose suggestions actually reach the final decision.",
+          "source": 12
+        },
+        {
+          "id": 45,
+          "question": "How would you spend your first 90 days?",
+          "answer": "First trace a real customer task and shadow support. Then ship a small improvement with a teammate. By day 90 I would own a measurable reliability issue and present a plan based on production evidence.",
+          "source": 12
+        },
+        {
+          "id": 46,
+          "question": "What did you do when a project was behind schedule?",
+          "answer": "I separated work required for a safe launch from optional reporting. We delivered the core flow behind a flag, gave stakeholders a revised reporting date and reviewed the dependency that caused the slip.",
+          "source": 12
+        },
+        {
+          "id": 47,
+          "question": "How would you persuade a team to adopt a new technology?",
+          "answer": "Choose a problem the team already feels and compare the current approach with a small prototype. Include migration, maintenance and rollback costs. Agree in advance on what result would justify adoption.",
+          "source": 12
+        },
+        {
+          "id": 48,
+          "question": "Which important decision did you make from data?",
+          "answer": "We considered rewriting a slow service. A breakdown of user wait time showed most delay came from repeated client calls. We combined the calls and measured the same journeys again before expanding scope.",
+          "source": 12
+        },
+        {
+          "id": 49,
+          "question": "How would you establish a geographically distributed engineering team?",
+          "answer": "Give each location a coherent area of ownership. Rotate overlap hours, document decisions and define an incident handoff with a named receiver. Track time spent waiting for reviews across locations.",
+          "source": 12
+        },
+        {
+          "id": 50,
+          "question": "How did you measure the impact of a data engineering change?",
+          "answer": "I compared report freshness and correction rates before and after altering ingestion. I matched weekdays and volumes, then checked whether downstream analysts actually received usable reports before their planning meetings.",
+          "source": 12
+        }
+      ]
+    }
+  ]
+}

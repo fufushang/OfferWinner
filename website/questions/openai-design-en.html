@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Interview Questions · Product and infrastructure design | OfferWinner</title>
+<meta name="description" content="6 OpenAI questions on product and infrastructure design with sources and sample answers. How would you deliver webhooks at high volume despite unreliable endpoints?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI Interview Questions · Product and infrastructure design">
+<meta property="og:description" content="6 OpenAI questions on product and infrastructure design with sources and sample answers. How would you deliver webhooks at high volume despite unreliable endpoints?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/openai-design">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/openai-design#page",
+      "url": "/en/questions/openai-design",
+      "inLanguage": "en",
+      "name": "OpenAI Interview Questions · Product and infrastructure design | OfferWinner",
+      "description": "6 OpenAI questions on product and infrastructure design with sources and sample answers. How would you deliver webhooks at high volume despite unreliable endpoints?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "OpenAI Interview Questions · Product and infrastructure design",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/openai#page"
+      },
+      "articleSection": "Product and infrastructure design",
+      "citation": [
+        "https://leetcode.com/discuss/post/7572435/openai-interview-do-they-just-not-hire-n-lwpb/",
+        "https://igotanoffer.com/en/advice/openai-interview-questions"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "OpenAI Interview Questions",
+            "item": "/en/questions/openai"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "OpenAI Interview Questions · Product and infrastructure design",
+            "item": "/en/questions/openai-design"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/openai">OpenAI interviews</a></nav>
+<h1>Product and infrastructure design</h1>
+<p class="intro">6 questions · OpenAI · Set 4 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q19">
+<div class="ordinal"><a href="#q19" aria-label="Link to question 19">OpenAI · 19 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you deliver webhooks at high volume despite unreliable endpoints?</h2>
+<details><summary>Sample answer</summary><p>Persist events before acknowledging them. Partition delivery work by destination, isolate slow consumers and retry with backoff. Include a stable event ID so recipients can deduplicate repeated deliveries.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7572435/openai-interview-do-they-just-not-hire-n-lwpb/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q20">
+<div class="ordinal"><a href="#q20" aria-label="Link to question 20">OpenAI · 20 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you design a reliable workflow runner like GitHub Actions?</h2>
+<details><summary>Sample answer</summary><p>Persist a job graph and lease runnable steps to workers. Expired leases permit retries. Give each attempt a unique identity so a late completion cannot overwrite a newer attempt.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7572435/openai-interview-do-they-just-not-hire-n-lwpb/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q21">
+<div class="ordinal"><a href="#q21" aria-label="Link to question 21">OpenAI · 21 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you design Slack-style channel messaging?</h2>
+<details><summary>Sample answer</summary><p>Order messages within each channel and persist before broadcasting. Clients track a sequence cursor and fetch missed messages on reconnect. Check membership when reading history as well as subscribing.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/openai-interview-questions" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q22">
+<div class="ordinal"><a href="#q22" aria-label="Link to question 22">OpenAI · 22 #</a><span class="kind guide">Interview guide</span></div>
+<h2>What backend would you put behind a preferences screen?</h2>
+<details><summary>Sample answer</summary><p>Store a versioned settings record per account with explicit defaults. Validate partial updates and use a version check on save. Return current values on conflict so another device's changes survive.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/openai-interview-questions" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q23">
+<div class="ordinal"><a href="#q23" aria-label="Link to question 23">OpenAI · 23 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you build enterprise search with an LLM?</h2>
+<details><summary>Sample answer</summary><p>Preserve document permissions and versions during ingestion. Retrieve authorized passages, rerank, then produce a cited response. Test stale permissions, conflicting documents and queries with no supporting evidence.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/openai-interview-questions" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q24">
+<div class="ordinal"><a href="#q24" aria-label="Link to question 24">OpenAI · 24 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you design a streaming conversational AI product?</h2>
+<details><summary>Sample answer</summary><p>Store turns separately from generation attempts. Queue requests against model capacity and stream numbered chunks. Let clients resume a dropped stream without generating a duplicate answer. Measure time to first token.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/openai-interview-questions" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from OpenAI</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/openai-concurrency">Concurrency and code review ↗</a><a class="guide-link" href="/en/questions/openai-judgment">Judgment and collaboration ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/openai">← OpenAI questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

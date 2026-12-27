@@ -1,0 +1,76 @@
+map $http_upgrade $interview_connection {
+    default upgrade;
+    '' close;
+}
+map $uri $interview_auth {
+    default "";
+    ~^/(web-api/)?(login|register|request-reset|reset-password|admin/session|auth/google/.*)$ $binary_remote_addr;
+}
+limit_req_zone $interview_auth zone=interview_auth:10m rate=10r/m;
+map $uri $support_client {
+    default "";
+    /site/support-chat $binary_remote_addr;
+}
+limit_req_zone $support_client zone=support_chat:1m rate=6r/m;
+
+server {
+    listen 80 default_server;
+    server_name legacy-api.example.invalid;
+    access_log off;
+    location /.well-known/acme-challenge/ { root /var/www/html; }
+    location / { return 308 https://legacy-api.example.invalid$request_uri; }
+}
+server {
+    listen 443 ssl default_server;
+    server_name legacy-api.example.invalid;
+    ssl_certificate /etc/letsencrypt/live/legacy-api.example.invalid/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/legacy-api.example.invalid/privkey.pem;
+    if ($host != legacy-api.example.invalid) { return 421; }
+    include /etc/nginx/snippets/interview-app.conf;
+}
+
+server {
+    listen 80;
+    server_name offerwinner.com www.offerwinner.com api.offerwinner.com admin.offerwinner.com download.offerwinner.com;
+    access_log off;
+    location /.well-known/acme-challenge/ { root /var/www/html; }
+    location / { return 308 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    server_name www.offerwinner.com;
+    ssl_certificate /etc/letsencrypt/live/offerwinner.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/offerwinner.com/privkey.pem;
+    access_log off;
+    return 308 https://offerwinner.com$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name admin.offerwinner.com;
+    ssl_certificate /etc/letsencrypt/live/offerwinner.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/offerwinner.com/privkey.pem;
+    access_log off;
+    # Keep admin login, verification and browser cookies on the canonical host.
+    location = / { return 302 https://offerwinner.com/admin; }
+    location / { return 308 https://offerwinner.com$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    server_name offerwinner.com api.offerwinner.com;
+    ssl_certificate /etc/letsencrypt/live/offerwinner.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/offerwinner.com/privkey.pem;
+    include /etc/nginx/snippets/interview-app.conf;
+}
+
+server {
+    listen 443 ssl;
+    server_name download.offerwinner.com;
+    ssl_certificate /etc/letsencrypt/live/offerwinner.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/offerwinner.com/privkey.pem;
+    if ($uri !~ "^/(?:downloads/windows(?:-[0-9]+\.[0-9]+\.[0-9]+|-installer)?|release/windows|_windows/[^/]+)?$") { return 404; }
+    location = / { return 302 https://offerwinner.com/downloads/windows-setup.exe; }
+    include /etc/nginx/snippets/interview-app.conf;
+}

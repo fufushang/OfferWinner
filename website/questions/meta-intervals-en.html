@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Interview Questions · Arrays and intervals | OfferWinner</title>
+<meta name="description" content="10 Meta questions on arrays and intervals with sources and sample answers. How would you merge two already sorted lists of overlapping intervals?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meta Interview Questions · Arrays and intervals">
+<meta property="og:description" content="10 Meta questions on arrays and intervals with sources and sample answers. How would you merge two already sorted lists of overlapping intervals?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/meta-intervals">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/meta-intervals#page",
+      "url": "/en/questions/meta-intervals",
+      "inLanguage": "en",
+      "name": "Meta Interview Questions · Arrays and intervals | OfferWinner",
+      "description": "10 Meta questions on arrays and intervals with sources and sample answers. How would you merge two already sorted lists of overlapping intervals?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Meta Interview Questions · Arrays and intervals",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/meta#page"
+      },
+      "articleSection": "Arrays and intervals",
+      "citation": [
+        "https://leetcode.com/discuss/post/6575634/meta-got-offer-swe-e3-us-new-grad-by-ano-640h/",
+        "https://leetcode.com/discuss/post/6242211/meta-swe-intern-by-anonymous_user-dm4b/",
+        "https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview",
+        "https://leetcode.com/discuss/post/8464329/meta-technical-screen-by-anonymous_user-912f/",
+        "https://leetcode.com/discuss/post/7357112/my-full-meta-interview-experience-sept-o-6bik/",
+        "https://leetcode.com/discuss/post/6463713/meta-vo-e3-us-offer-by-anonymous_user-wcwk/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Meta Interview Questions",
+            "item": "/en/questions/meta"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Meta Interview Questions · Arrays and intervals",
+            "item": "/en/questions/meta-intervals"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/meta">Meta interviews</a></nav>
+<h1>Arrays and intervals</h1>
+<p class="intro">10 questions · Meta · Set 1 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q1">
+<div class="ordinal"><a href="#q1" aria-label="Link to question 1">Meta · 01 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you merge two already sorted lists of overlapping intervals?</h2>
+<details><summary>Sample answer</summary><p>Advance the smaller next start across both lists. Extend the last emitted end on overlap, otherwise append a new interval. This avoids sorting the combined input and takes linear time.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6575634/meta-got-offer-swe-e3-us-new-grad-by-ano-640h/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q2">
+<div class="ordinal"><a href="#q2" aria-label="Link to question 2">Meta · 02 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you intersect two sorted lists of disjoint closed intervals?</h2>
+<details><summary>Sample answer</summary><p>Compare the later start with the earlier end. Emit that interval if the start does not exceed the end. Advance whichever interval ends first. Equal endpoints can produce a single-point intersection.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6242211/meta-swe-intern-by-anonymous_user-dm4b/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q3">
+<div class="ordinal"><a href="#q3" aria-label="Link to question 3">Meta · 03 #</a><span class="kind report">Candidate report</span></div>
+<h2>Which positive integer is the kth one missing from a strictly increasing array?</h2>
+<details><summary>Sample answer</summary><p>At index i the number missing through that value is a[i] minus i minus one. Find the first index with count at least k, or n if absent. Return index plus k.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6242211/meta-swe-intern-by-anonymous_user-dm4b/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q4">
+<div class="ordinal"><a href="#q4" aria-label="Link to question 4">Meta · 04 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you compute the intersection of two unsorted arrays?</h2>
+<details><summary>Sample answer</summary><p>Clarify whether duplicates matter. For distinct results, store the smaller input in a set and remove each match as it is emitted. For multiset intersection, decrement remaining counts instead.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q5">
+<div class="ordinal"><a href="#q5" aria-label="Link to question 5">Meta · 05 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you compact a sorted array to one copy per value?</h2>
+<details><summary>Sample answer</summary><p>Keep a write cursor. Copy a number only if it differs from the last written value or the output is empty. The cursor ends at the logical length.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8464329/meta-technical-screen-by-anonymous_user-912f/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q6">
+<div class="ordinal"><a href="#q6" aria-label="Link to question 6">Meta · 06 #</a><span class="kind report">Candidate report</span></div>
+<h2>Which buildings have an unobstructed ocean view to the right?</h2>
+<details><summary>Sample answer</summary><p>Scan from right to left with the tallest height seen. Keep only strictly taller buildings if equal heights block the view. Reverse the recorded indices to restore street order.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7357112/my-full-meta-interview-experience-sept-o-6bik/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q7">
+<div class="ordinal"><a href="#q7" aria-label="Link to question 7">Meta · 07 #</a><span class="kind report">Candidate report</span></div>
+<h2>Can you merge sorted arrays without concatenating and sorting?</h2>
+<details><summary>Sample answer</summary><p>Store each nonempty array's first element and coordinates in a heap. Repeatedly emit the minimum and advance that array. Keep one candidate per array regardless of total input size.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6463713/meta-vo-e3-us-offer-by-anonymous_user-wcwk/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q8">
+<div class="ordinal"><a href="#q8" aria-label="Link to question 8">Meta · 08 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How can each output hold the product of every other element without division?</h2>
+<details><summary>Sample answer</summary><p>Write running prefix products into the output. Sweep backward multiplying by the running suffix product before incorporating the current element. Zeros require no special branch.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q9">
+<div class="ordinal"><a href="#q9" aria-label="Link to question 9">Meta · 09 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you produce the next lexicographic permutation in place?</h2>
+<details><summary>Sample answer</summary><p>Find the rightmost ascent. Swap its lower element with the smallest greater suffix element, found from the right. Reverse the suffix. A fully descending array wraps to ascending order.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q10">
+<div class="ordinal"><a href="#q10" aria-label="Link to question 10">Meta · 10 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you return distinct triples summing to zero?</h2>
+<details><summary>Sample answer</summary><p>Sort the numbers. Fix each distinct first value, then move inward from both ends according to the sum. After a match skip repeated endpoint values. Three zeros yield one triple.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Meta</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/meta-social-products">Social products and teamwork ↗</a><a class="guide-link" href="/en/questions/meta-strings">String and expression processing ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/meta">← Meta questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

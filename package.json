@@ -1,0 +1,204 @@
+{
+  "name": "offerwinner",
+  "productName": "OfferWinner",
+  "version": "1.16.43",
+  "author": "fufushang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fufushang/OfferWinner.git"
+  },
+  "description": "OfferWinner desktop workspace for interviews, coding practice and meeting notes.",
+  "main": "src/main/main.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "homepage": "https://offerwinner.com",
+  "keywords": [
+    "electron",
+    "interview",
+    "deepgram",
+    "deepseek",
+    "gemini",
+    "openai",
+    "ollama",
+    "speech-to-text",
+    "llm",
+    "transcription"
+  ],
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "node tools/run-electron.cjs .",
+    "dev": "node tools/run-electron.cjs . --enable-logging",
+    "test": "node --test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "screenshot": "node tools/run-electron.cjs tools/make-social.js --screenshot",
+    "gif": "node tools/run-electron.cjs tools/make-social.js --gif",
+    "icon": "node tools/run-electron.cjs tools/make-icon.js",
+    "social": "node tools/run-electron.cjs tools/make-social.js",
+    "package": "node tools/package-mac.cjs . \"OfferWinner\" --platform=darwin --arch=x64 --app-bundle-id=com.offerwinner.desktop --icon=build/icon.icns --out=dist --overwrite --extend-info=extend-info.plist --prune=true",
+    "sign": "codesign --force --deep --sign - \"dist/OfferWinner-darwin-x64/OfferWinner.app\"",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux",
+    "portable": "node tools/portable-offerwinner.cjs",
+    "setup:win": "node tools/build-setup.cjs",
+    "audit:release": "node tools/audit-release.cjs",
+    "site:private": "node tools/export-site.cjs"
+  },
+  "build": {
+    "appId": "com.offerwinner.desktop",
+    "productName": "OfferWinner",
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "files": [
+      "src/main/_gifDemo.js",
+      "src/main/_screenshotDemo.js",
+      "src/main/accountSpace.js",
+      "src/main/accounts.js",
+      "src/main/captionTranslation.js",
+      "src/main/checkAnswer.js",
+      "src/main/check_answer.py",
+      "src/main/codingLanguage.js",
+      "src/main/config.js",
+      "src/main/credentialBoundary.js",
+      "src/main/dashboard-preload.js",
+      "src/main/deepseekCoding.js",
+      "src/main/demoCapture.js",
+      "src/main/documents.js",
+      "src/main/events.js",
+      "src/main/gemini.js",
+      "src/main/googleLogin.js",
+      "src/main/interfaceLanguage.js",
+      "src/main/keyStore.js",
+      "src/main/llm.js",
+      "src/main/localService.js",
+      "src/main/localVision.js",
+      "src/main/main.js",
+      "src/main/materialsSync.js",
+      "src/main/openaiCompat.js",
+      "src/main/overlay.js",
+      "src/main/phone-voice.js",
+      "src/main/practiceReview.js",
+      "src/main/preferences.js",
+      "src/main/preload.js",
+      "src/main/prompt.js",
+      "src/main/readScreenText.ps1",
+      "src/main/resumeAnswer.js",
+      "src/main/screenText.js",
+      "src/main/settings.js",
+      "src/main/singleInstance.js",
+      "src/main/store.js",
+      "src/main/updateDelta.js",
+      "src/main/updateProgress.js",
+      "src/main/updateTransfer.js",
+      "src/main/windowsUpdate.js",
+      "src/renderer/accounts.js",
+      "src/renderer/answer-check.js",
+      "src/renderer/answer-format.js",
+      "src/renderer/app.js",
+      "src/renderer/audio-channel.js",
+      "src/renderer/audio-inputs.js",
+      "src/renderer/caption-queue.js",
+      "src/renderer/coding.js",
+      "src/renderer/dashboard-audio.js",
+      "src/renderer/dashboard-pages.js",
+      "src/renderer/dashboard-phone.js",
+      "src/renderer/dashboard-resources.js",
+      "src/renderer/dashboard-web.js",
+      "src/renderer/dashboard.css",
+      "src/renderer/dashboard.html",
+      "src/renderer/dashboard.js",
+      "src/renderer/deepgram.js",
+      "src/renderer/dialogue-history.js",
+      "src/renderer/gear.js",
+      "src/renderer/google-g.png",
+      "src/renderer/help.js",
+      "src/renderer/index.html",
+      "src/renderer/journal-transfer.html",
+      "src/renderer/katex.LICENSE.txt",
+      "src/renderer/katex.min.js",
+      "src/renderer/notebook.css",
+      "src/renderer/overlay-move.js",
+      "src/renderer/overlay.css",
+      "src/renderer/partner-qr.js",
+      "src/renderer/partners.css",
+      "src/renderer/partners.js",
+      "src/renderer/pcm-worklet.js",
+      "src/renderer/phone-transcripts.js",
+      "src/renderer/practice-examples.js",
+      "src/renderer/practice-journal.js",
+      "src/renderer/practice.js",
+      "src/renderer/session-exit.js",
+      "src/renderer/shell.css",
+      "src/renderer/shell.js",
+      "src/renderer/styles.css",
+      "src/renderer/ui-language.js",
+      "src/renderer/update-progress.html",
+      "src/renderer/web-login.css",
+      "src/renderer/web-login.html",
+      "src/renderer/web-login.js",
+      "src/shared/access-time.js",
+      "src/shared/beta.json",
+      "src/shared/code-languages.js",
+      "src/shared/phone-voice.js",
+      "src/shared/preferences.json",
+      "tools/Install-Windows.ps1",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "OfferWinner transcribes your microphone (the candidate) in real time.",
+        "NSScreenCaptureUsageDescription": "OfferWinner captures system audio (the interviewer) via screen-capture loopback."
+      }
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    }
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "cross-env": "^10.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.8.3",
+    "resedit": "2.0.3"
+  },
+  "dependencies": {
+    "mammoth": "^1.13.1",
+    "pdf-parse": "^1.1.1"
+  },
+  "overrides": {
+    "tar@^7.5.0": "8.0.2",
+    "semver@~7.7.3": "7.8.6",
+    "minimatch@>=9 <11": "11.0.28"
+  }
+}

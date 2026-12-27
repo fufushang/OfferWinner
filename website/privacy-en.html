@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how the Windows overlay behaves during supported screen sharing and capture, and how to hide it.">
+  <title>Windows privacy and capture compatibility · OfferWinner</title>
+  <link rel="stylesheet" href="/site/product.css">
+  <link rel="stylesheet" href="/site/support.css">
+  <script defer src="/site/chat.js"></script>
+  <script defer src="/site/product.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/privacy">
+<link rel="alternate" hreflang="zh-CN" href="/privacy">
+<link rel="alternate" hreflang="en" href="/en/privacy">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "/en/privacy#page",
+      "url": "/en/privacy",
+      "inLanguage": "en",
+      "name": "Windows privacy and capture compatibility · OfferWinner",
+      "description": "See how the Windows overlay behaves during supported screen sharing and capture, and how to hide it.",
+      "about": {
+        "@id": "/overview#software"
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+  <header class="header"><div class="wrap nav">
+    <a class="brand" href="/en" aria-label="OfferWinner home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Offer<span>Winner</span></a>
+    <nav aria-label="Main navigation"><a href="/en">Home</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a><a href="/en/privacy" aria-current="page">Privacy</a><a href="/en/pricing">Pricing</a><a href="/en/manual">Help</a><!-- site-account --><a class="nav-language" lang="zh-CN" hreflang="zh-CN" href="/privacy?lang=zh">中文</a></nav>
+    <a class="nav-cta" href="/en#download">Get for Windows <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="privacy-showcase"><section class="hero"><div class="wrap"><div class="intro"><div><small class="ey">WINDOWS · PRIVACY &amp; COMPATIBILITY</small><h1>What can viewers see <em>when you share your screen?</em></h1></div><p>When your sharing app honors Windows capture protection, viewers see your editor while you can still see the assistant’s answers.</p></div>
+      <div id="views">
+        <div class="view-options" data-privacy-menu role="group" aria-label="Choose a scenario">
+          <button type="button" aria-pressed="true" data-note="Supported sharing apps exclude the overlay. Check the receiving device before you share." data-viewer="What viewers see" data-local="Editor and overlay">Share entire screen</button>
+          <button type="button" aria-pressed="false" data-note="Capture methods vary. Check the actual screenshot or recording." data-viewer="Captured image or recording" data-local="Editor and overlay">Screenshots and recording</button>
+          <button type="button" aria-pressed="false" data-note="Hiding the assistant removes the overlay from your own screen too." data-viewer="What viewers see" data-local="Editor only" data-collapse>Hide the overlay</button>
+        </div>
+        <div class="view-pair">
+          <figure>
+            <figcaption><strong id="viewer">What viewers see</strong><small>Editor only</small></figcaption>
+            <div class="editor"><pre class="editor-code">◈　solution.cpp
+
+<i>#include</i> &lt;stack&gt;
+<i>#include</i> &lt;string&gt;
+<i>using namespace</i> std;
+
+<b>bool</b> isValid(<b>string</b> s) {
+    stack&lt;<b>char</b>&gt; st;
+    <i>for</i> (<b>char</b> c : s) {
+        <i>if</i> (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } <i>else</i> {
+            <i>if</i> (st.empty()) <i>return</i> false;
+            …</pre></div>
+          </figure>
+          <figure>
+            <figcaption><strong>What you see</strong><small id="local-view">Editor and overlay</small></figcaption>
+            <div class="editor">
+              <pre class="editor-code">◈　solution.cpp
+
+<i>#include</i> &lt;stack&gt;
+<i>#include</i> &lt;string&gt;
+<i>using namespace</i> std;
+
+<b>bool</b> isValid(<b>string</b> s) {
+    stack&lt;<b>char</b>&gt; st;
+    <i>for</i> (<b>char</b> c : s) {
+        <i>if</i> (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } <i>else</i> {
+            <i>if</i> (st.empty()) <i>return</i> false;
+            …</pre>
+              <div id="overlay"><!-- workspace:written --></div>
+            </div>
+          </figure>
+        </div>
+        <p class="view-note"><strong>Illustration</strong> <span id="note" aria-live="polite">Supported sharing apps exclude the overlay. Check the receiving device before you share.</span></p>
+      </div>
+    </div></section>
+</main>
+  <footer class="footer"><div class="wrap"><a href="/en/manual">Help ↗</a><button type="button" class="nav-cta" id="ask-support" aria-haspopup="dialog" aria-controls="support" hidden>AI support</button></div><div class="wrap policy-links"><nav aria-label="Policies"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a></nav><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+  <dialog class="support" id="support" aria-labelledby="support-title"></dialog>
+</body>
+</html>

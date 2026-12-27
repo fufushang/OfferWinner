@@ -1,0 +1,15 @@
+[Unit]
+Description=Interview Assistant accounts
+
+[Service]
+WorkingDirectory=%h/interview-accounts
+ExecStart=/usr/bin/python3 -B server.py
+Restart=on-failure
+UMask=0077
+EnvironmentFile=-%h/.config/interview-accounts.env
+Environment=ACCOUNT_WEB_ROOT=%h/interview-accounts/web
+Environment=ACCOUNT_TEST_MAILBOX=%h/interview-accounts/test-mailbox
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

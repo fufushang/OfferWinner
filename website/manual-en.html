@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quick Windows help for OfferWinner, including installation, interview practice, coding, shortcuts, and troubleshooting.">
+  <title>Help · OfferWinner</title>
+  <link rel="stylesheet" href="/site/product.css">
+  <link rel="stylesheet" href="/site/support.css">
+  <script defer src="/site/chat.js"></script>
+  <script defer src="/site/product.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/manual">
+<link rel="alternate" hreflang="zh-CN" href="/manual">
+<link rel="alternate" hreflang="en" href="/en/manual">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "/en/manual#page",
+      "url": "/en/manual",
+      "inLanguage": "en",
+      "name": "Help · OfferWinner",
+      "description": "Quick Windows help for OfferWinner, including installation, interview practice, coding, shortcuts, and troubleshooting.",
+      "about": {
+        "@id": "/overview#software"
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body class="manual-page">
+  <header class="header"><div class="wrap nav">
+    <a class="brand" href="/en" aria-label="OfferWinner home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Offer<span>Winner</span></a>
+    <nav aria-label="Main navigation"><a href="/en">Home</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a><a href="/en/privacy">Privacy</a><a href="/en/pricing">Pricing</a><a href="/en/manual" aria-current="page">Help</a><!-- site-account --><a class="nav-language" lang="zh-CN" hreflang="zh-CN" href="/manual?lang=zh">中文</a></nav>
+    <a class="nav-cta" href="/en#download">Get for Windows <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap manual-layout" id="guide-main">
+    <aside class="manual-sidebar">
+      <nav aria-label="Contents">
+        <p>Contents</p>
+        <a data-help-chapter="install" href="/en/manual">Install and sign in</a>
+        <a data-help-chapter="interview" href="/en/manual/interview">Interview practice</a>
+        <a data-help-chapter="written" href="/en/manual/written">Coding practice</a>
+        <a data-help-chapter="shortcuts" href="/en/manual/shortcuts">Keyboard shortcuts</a>
+        <a data-help-chapter="window-controls" href="/en/manual/window-controls">Windows and screen sharing</a>
+        <a data-help-chapter="troubleshooting" href="/en/manual/troubleshooting">Troubleshooting</a>
+        <a data-help-chapter="account-support" href="/en/manual/account-support">Account and support</a>
+      </nav>
+      <div class="help-contact">
+        <p>Need more help?</p>
+        <a href="/en/support">Submit a ticket ↗</a>
+      </div>
+    </aside>
+    <article class="manual-content">
+      <header class="manual-intro" id="guide-top"><h1>Help</h1><span> / Windows app</span></header>
+      <section class="manual-section" id="install">
+        <h2>Install and sign in</h2>
+        <span class="manual-anchor" id="start"></span><span class="manual-anchor" id="install-package"></span>
+        <ol class="help-steps">
+          <li><h3>Choose one download</h3><p><a href="/en#download">Windows x64 installer (EXE)</a> is recommended. For a copy you can run from a folder, <a href="/downloads/offerwinner.zip" download="OfferWinner-Windows.zip">download the ZIP</a>. Both contain the same unsigned app.</p></li>
+          <li><h3>Open the app</h3><p><strong>EXE</strong> — Double-click OfferWinner-Setup.exe in Downloads. Follow the prompts and launch the app when setup finishes.</p><p><strong>ZIP</strong> — Right-click the ZIP, choose <strong>Extract All</strong>, then open <strong>OfferWinner.exe</strong> in the extracted folder. Keep the other files with it.</p></li>
+          <li><h3>Sign in</h3><p>Select <strong>Sign in or create an account</strong> and follow the prompts.</p></li>
+        </ol>
+        <h3 id="windows-update">Updating from an earlier version</h3>
+        <p>Save your work, accept the update and restart OfferWinner. If you started on 1.16.41 or earlier, you may see two updates. Version 1.16.42 updates the installer first. Restart again after the next update to finish. Keep your existing installation and data folders.</p>
+        <p>From 1.16.43 onward, Task Manager groups the app under <strong>OfferWinner</strong>. To check your version, right-click OfferWinner.exe in the app folder and choose <strong>Properties → Details → Product version</strong>. The product name alone does not verify the publisher.</p>
+        <h3 id="windows-security">What if Windows shows a warning?</h3>
+        <p class="manual-note"><strong>“Windows protected your PC” or “Unknown publisher”</strong><br>This release has no digital signature. Windows cannot verify the publisher. Select <strong>More info</strong> if available and check the file name. Confirm you downloaded it from <strong>offerwinner.com</strong>. If unsure, cancel.</p>
+        <p>To check the file, right-click it and scan with Microsoft Defender. The main EXE download also checks SHA-256 before saving. If the scan is clear, you trust the source and SmartScreen only reports an unrecognized app, you can choose <strong>Run anyway</strong> if offered.</p>
+        <p><strong>Stop if a threat is detected, the file fails verification or Windows blocks it.</strong> Do not disable protection or try the ZIP to bypass a block. Contact support or your IT administrator with the warning text.</p>
+        <figure class="manual-shot"><a href="/site/guide/welcome.png"><img src="/site/guide/welcome.png" width="550" height="540" loading="lazy" alt="Select Sign in or create an account on the welcome screen."></a><figcaption>Select Sign in or create an account on the welcome screen.</figcaption></figure>
+      </section>
+      <section class="manual-section" id="interview">
+        <h2>Interview practice</h2>
+        <p>Test your audio, follow the conversation and review your saved session.</p>
+        <div class="help-example">
+          <div>
+            <ol class="help-steps">
+              <li id="voice-check"><h3>Test both inputs</h3><p>In Dashboard → Audio &amp; devices, test your microphone and system audio separately.</p></li>
+              <li id="voice"><h3>Start the interview</h3><p>On Home, enable audio and select Start interview. Check the question once listening starts.</p></li>
+              <li id="voice-results"><h3>Read the outline</h3><p>Edit the question below and select Answer now. Open Settings → Current conversation to see both speakers.</p></li>
+              <li id="review"><h3>Finish and review</h3><p>Confirm End interview. If local saving is on, open Sessions to review the interview.</p></li>
+            </ol>
+            <p class="manual-note">No sound? Check the meeting app’s output device, then test system audio again.</p>
+          </div>
+          <div class="help-preview"><!-- workspace:interview --></div>
+        </div>
+        <nav class="help-next" aria-label="Related chapters"><a href="/en/manual">← Install and sign in</a><a href="/en/manual/written">Coding practice →</a></nav>
+      </section>
+      <section class="manual-section" id="written">
+        <h2>Coding practice</h2>
+        <p>Submit a screenshot or text to see the approach, code and sample results.</p>
+        <div class="help-example" id="solve">
+          <div>
+            <ol class="help-steps">
+              <li id="solve-screenshot"><h3>Capture or paste a task</h3><p>Press <span class="key-chord"><kbd>Ctrl</kbd> + <kbd>H</kbd></span> or paste the problem, language and samples into the question box.</p></li>
+              <li id="solve-text"><h3>Submit the task</h3><p>Check the thumbnail and press <span class="key-chord"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>. For text only, set Answer from to Question / transcript.</p></li>
+              <li id="check"><h3>Review the solution</h3><p>Read the approach, then check the code and sample results. All five samples pass in this example.</p></li>
+              <li id="solve-follow-up"><h3>Follow up or switch tasks</h3><p>Add constraints in the same workspace. Press <span class="key-chord"><kbd>Ctrl</kbd> + <kbd>G</kbd></span> to start a new question.</p></li>
+            </ol>
+            <p class="manual-note">Confirm End test to return to the dashboard. Collapse worksheet keeps your draft.</p>
+          </div>
+          <div class="help-preview"><!-- workspace:written --></div>
+        </div>
+        <nav class="help-next" aria-label="Related chapters"><a href="/en/manual/interview">← Interview practice</a><a href="/en/manual/shortcuts">Keyboard shortcuts →</a></nav>
+      </section>
+      <section class="manual-section" id="shortcuts">
+        <h2>Keyboard shortcuts</h2>
+        <p>These are the Windows defaults. View or change bindings in Dashboard → Shortcuts.</p>
+        <table class="manual-keys">
+          <thead><tr><th scope="col">Action</th><th scope="col">When to use it</th><th scope="col">Default shortcut</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Capture</th><td>Capture the problem on screen</td><td><kbd>Ctrl</kbd> + <kbd>H</kbd></td></tr>
+            <tr><th scope="row">Answer now</th><td>Submit the question or queued screenshots</td><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td></tr>
+            <tr><th scope="row">New question</th><td>Start a separate conversation</td><td><kbd>Ctrl</kbd> + <kbd>G</kbd></td></tr>
+            <tr><th scope="row">Show or hide overlay</th><td>Hide or restore the assistant</td><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td></tr>
+            <tr><th scope="row">Toggle click-through</th><td>Send clicks to the window underneath</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd></td></tr>
+          </tbody>
+        </table>
+        <p class="manual-note">Shortcut not working? Try the corresponding button first, then check for conflicts with other apps.</p>
+        <nav class="help-next" aria-label="Related chapters"><a href="/en/manual/written">← Coding practice</a><a href="/en/manual/window-controls">Windows and screen sharing →</a></nav>
+      </section>
+      <section class="manual-section" id="window-controls">
+        <h2>Windows and screen sharing</h2>
+        <p>Check what viewers can see before sharing. Hide the overlay if needed. <a href="/en/privacy#views">Capture protection</a>.</p>
+      </section>
+      <section class="manual-section" id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <p>Select a problem to see how to resolve it.</p>
+        <div class="help-issues" id="solve-troubleshooting">
+          <details id="install-launch" open>
+            <summary>The app won’t open or an old version starts</summary>
+            <ol><li>Save your work and quit all OfferWinner windows. Open OfferWinner from the Start menu and finish any <a href="/en/manual#windows-update">pending updates</a>.</li><li><span id="install-version"></span>Check the shortcut target. A shortcut to an old extracted folder will still start that copy.</li><li>If it still fails, run the latest <a href="/en#download">official installer</a>. Keep your data folders. For security warnings, <a href="/en/manual#windows-security">check the message first</a>.</li></ol>
+          </details>
+          <details id="solve-faq-display">
+            <summary>Screenshots are blank or show the wrong screen</summary>
+            <ol><li>Open Screenshot display in the gear menu and select the monitor again.</li><li>Capture a regular window and check the thumbnail.</li></ol>
+          </details>
+          <details id="solve-faq-shortcut">
+            <summary>A shortcut does nothing</summary>
+            <ol><li>Try the corresponding workspace button.</li><li>Check Dashboard → Shortcuts for conflicts and change the binding.</li></ol>
+          </details>
+          <details id="solve-faq-context">
+            <summary>The answer refers to an earlier problem</summary>
+            <ol><li>Select New question and verify the answer source and screenshot.</li><li><span id="solve-faq-language"></span>If the language is wrong, specify the programming language in the prompt.</li></ol>
+          </details>
+          <details id="solve-faq-waiting">
+            <summary>The answer is stuck</summary>
+            <ol><li>Check your sign-in and network connection.</li><li>Try a short question again.</li></ol>
+          </details>
+        </div>
+        <p class="manual-note">Still stuck? Include your app version, steps and error message. <a href="/en/support">Submit a ticket ↗</a></p>
+        <nav class="help-next" aria-label="Related chapters"><a href="/en/manual/window-controls">← Windows and screen sharing</a><a href="/en/manual/account-support">Account and support →</a></nav>
+      </section>
+      <section class="manual-section" id="account-support">
+        <h2>Account and support</h2>
+        <ul><li id="account-access">For a password reset, click <strong>Forgot password?</strong> on the sign-in page.</li><li id="account-cancel">Check billing in <a href="/en/my-account">My account</a>. <span id="account-refunds" class="manual-anchor"></span>Use the original purchase channel for cancellations or refunds.</li><li id="account-contact">Submit a problem or review replies in <a href="/en/support">Support tickets</a>.</li></ul>
+      </section>
+    </article>
+  </main>
+  <footer class="footer"><div class="wrap"><a href="#">Back to top ↑</a><button type="button" class="nav-cta" id="ask-support" aria-haspopup="dialog" aria-controls="support" hidden>AI support</button></div><div class="wrap policy-links"><nav aria-label="Policies"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a></nav><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+  <dialog class="support" id="support" aria-labelledby="support-title"></dialog>
+</body>
+</html>

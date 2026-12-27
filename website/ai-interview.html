@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 应用开发工程师面试题｜RAG 与大模型工程 - OfferWinner</title>
+<meta name="description" content="AI 应用开发工程师面试题，共 10 道原创场景题。了解RAG 与大模型工程。 沿着检索、生成、评测和上线流程，练习用数据解释 AI 应用的工程取舍。">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<script defer src="/site/questions.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/ai-interview">
+<link rel="alternate" hreflang="zh-CN" href="/ai-interview">
+<link rel="alternate" hreflang="en" href="/en/ai-interview">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "/ai-interview#page",
+      "url": "/ai-interview",
+      "inLanguage": "zh-CN",
+      "name": "AI 应用开发工程师面试题｜RAG 与大模型工程 - OfferWinner",
+      "description": "AI 应用开发工程师面试题，共 10 道原创场景题。了解RAG 与大模型工程。 沿着检索、生成、评测和上线流程，练习用数据解释 AI 应用的工程取舍。",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="题库导航">
+  <a class="brand" href="/overview"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+  <a href="/questions">面试题库</a><a href="/interview">面试助手</a><a href="/written">笔试助手</a>
+</nav></header>
+<main class="bank">
+  <div class="kicker"><a href="/questions">← 全部题库</a>　/　10 题</div>
+  <h1>AI 应用开发工程师面试题</h1><p class="intro">沿着检索、生成、评测和上线流程，练习用数据解释 AI 应用的工程取舍。</p>
+  <button type="button" id="shuffle" hidden>随机练一题 ↗</button>
+    <article id="rag"><div class="ordinal">第 01 题</div><h2>RAG 答错一道退款规则题，先查检索还是改提示词？</h2>
+    <details><summary>参考答案</summary><p>固定问题和文档版本，人工标出能回答问题的条款。先看候选段是否命中，再看重排和截断后条款是否仍在最终上下文。把正确条款直接交给模型重试。若仍答错，再检查生成指令和条款中的例外条件。</p></details></article>
+<article id="chunk"><div class="ordinal">第 02 题</div><h2>知识库按固定长度切分后，表格数字经常答错，怎么改？</h2>
+    <details><summary>参考答案</summary><p>取几条错例看数字是否与列名、单位或适用日期分离。按小节和表格行组切分，在每组保留表头、单位和来源位置。用同一组问题比较正确行召回率、答案准确率和上下文长度，避免只看相似度分数。</p></details></article>
+<article id="search"><div class="ordinal">第 03 题</div><h2>产品型号只有一位数字不同，向量检索总找错版本怎么办？</h2>
+    <details><summary>参考答案</summary><p>从查询中提取完整型号，用精确字段或关键词召回保留数字差异，同时用向量召回覆盖自然语言描述。合并去重后优先核对型号和版本。用仅差一位数字的成对问题评测，单独统计错版本比例。</p></details></article>
+<article id="citations"><div class="ordinal">第 04 题</div><h2>模型附了引用，为什么结论仍然没有依据？</h2>
+    <details><summary>参考答案</summary><p>引用存在只说明模型给出了出处。把答案拆成可核查的断言，逐条检查对应原文能否支持金额、日期和限制条件。只允许引用本次检索到的片段标识，缺少证据时明确说明缺口。抽样复核引用正确率和断言覆盖率。</p></details></article>
+<article id="latency"><div class="ordinal">第 05 题</div><h2>用户说首字等了五秒，如何定位流式回答的延迟？</h2>
+    <details><summary>参考答案</summary><p>用同一请求标识记录提交、检索完成、模型请求发出、首个有效文本到达和界面首次显示的时间。按阶段查看慢请求，区分排队、长输入处理和客户端缓冲。分别比较首字延迟与整段完成时间，避免把空事件当成首字。</p></details></article>
+<article id="stream"><div class="ordinal">第 06 题</div><h2>用户切换到下一道题，上一题的回答还在往新卡片里写，怎么修？</h2>
+    <details><summary>参考答案</summary><p>给每次生成分配请求标识，并绑定稳定的问题标识。切换时取消旧请求，接收每个增量时再核对归属，旧事件不能写入新卡片。用两个可控的流交错发送文本和结束事件，确认旧流也不能关闭新流的加载状态。</p></details></article>
+<article id="speech"><div class="ordinal">第 07 题</div><h2>语音转写不断修订句尾，面试助手重复生成了三次答案，怎么办？</h2>
+    <details><summary>参考答案</summary><p>把临时转写用于字幕预览，用稳定的语句标识合并修订。只在确认句结束或用户明确触发时发起生成，重复的完成事件要去重。用包含停顿、插话和自我纠正的录制样本回放，比较误触发率和等待时间。</p></details></article>
+<article id="eval"><div class="ordinal">第 08 题</div><h2>换了模型，怎样证明新版本更适合面试练习？</h2>
+    <details><summary>参考答案</summary><p>按岗位、题型和难度分层，保留独立测试集。固定简历样本与题目，随机交换两版答案顺序让评审盲评。分别记录技术正确性、是否虚构项目经历、表达清晰度、响应延迟和成本，再检查各类题的退化。</p></details></article>
+<article id="cost"><div class="ordinal">第 09 题</div><h2>一次对话越聊越贵，怎样降低上下文成本又保留关键信息？</h2>
+    <details><summary>参考答案</summary><p>按轮拆分系统指令、历史消息、检索片段和输出的用量。保留最近几轮原文，把更早内容压缩成带来源的事实摘要，去掉重复片段。回放需要跨轮记忆的追问，同时比较每次有效回答的成本和事实遗漏率。</p></details></article>
+<article id="tools"><div class="ordinal">第 10 题</div><h2>模型发起预约后网络超时，再试一次会不会重复预约？</h2>
+    <details><summary>参考答案</summary><p>把用户确认的一次预约意图绑定到稳定的操作编号，服务端持久化处理状态。超时后先按编号查询，重试沿用同一编号，并让下游也支持幂等。模拟写入成功但响应丢失，验证只产生一条预约。</p></details></article>
+    <h2>继续练习</h2><div class="topics"><a class="topic" href="/java-interview"><span aria-hidden="true">J</span>
+    <strong>Java 面试题</strong><small>并发与后端开发 · 10 题 ↗</small></a>
+<a class="topic" href="/python-interview"><span aria-hidden="true">Py</span>
+    <strong>Python 面试题</strong><small>语言机制与异步编程 · 10 题 ↗</small></a>
+<a class="topic" href="/cpp-interview"><span aria-hidden="true">C++</span>
+    <strong>C++ 面试题</strong><small>对象生命周期、STL 与并发 · 10 题 ↗</small></a></div>
+  <footer><a href="/questions">全部面试题</a><a href="/overview#download">下载 Windows 面试助手 ↓</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><nav aria-label="条款与政策"><a href="/terms">服务条款</a><a href="/privacy-policy">隐私政策</a><a href="/refund-policy">退款政策</a></nav><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">加入 Discord 社群</a><a href="mailto:support-cn@example.invalid">support-cn@example.invalid</a></div></footer>
+</body>
+</html>

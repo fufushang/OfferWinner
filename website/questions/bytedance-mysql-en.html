@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByteDance Interview Questions · MySQL and large datasets | OfferWinner</title>
+<meta name="description" content="6 ByteDance questions on mysql and large datasets with sources and sample answers. How does a MySQL replica apply a source transaction?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ByteDance Interview Questions · MySQL and large datasets">
+<meta property="og:description" content="6 ByteDance questions on mysql and large datasets with sources and sample answers. How does a MySQL replica apply a source transaction?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/bytedance-mysql">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/bytedance-mysql#page",
+      "url": "/en/questions/bytedance-mysql",
+      "inLanguage": "en",
+      "name": "ByteDance Interview Questions · MySQL and large datasets | OfferWinner",
+      "description": "6 ByteDance questions on mysql and large datasets with sources and sample answers. How does a MySQL replica apply a source transaction?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "ByteDance Interview Questions · MySQL and large datasets",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/bytedance#page"
+      },
+      "articleSection": "MySQL and large datasets",
+      "citation": [
+        "https://www.nowcoder.com/feed/main/detail/057523b2ca9d42738360e21b7108fc75?sourceSSR=subject",
+        "https://www.nowcoder.com/discuss/731211079094673408?sourceSSR=dynamic"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "ByteDance Interview Questions",
+            "item": "/en/questions/bytedance"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "ByteDance Interview Questions · MySQL and large datasets",
+            "item": "/en/questions/bytedance-mysql"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/bytedance">ByteDance interviews</a></nav>
+<h1>MySQL and large datasets</h1>
+<p class="intro">6 questions · ByteDance · Set 1 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q1">
+<div class="ordinal"><a href="#q1" aria-label="Link to question 1">ByteDance · 01 #</a><span class="kind report">Candidate report</span></div>
+<h2>How does a MySQL replica apply a source transaction?</h2>
+<details><summary>Sample answer</summary><p>The source records changes in a binary log. A replica retrieves events into relay logs and applies them. Monitor apply lag because a successful source commit can precede replica visibility.</p></details>
+<div class="attribution">Source · <a class="source" href="https://www.nowcoder.com/feed/main/detail/057523b2ca9d42738360e21b7108fc75?sourceSSR=subject" target="_blank" rel="noopener noreferrer">Nowcoder · Chinese ↗</a></div></article>
+<article id="q2">
+<div class="ordinal"><a href="#q2" aria-label="Link to question 2">ByteDance · 02 #</a><span class="kind report">Candidate report</span></div>
+<h2>Does an index on three columns create three trees?</h2>
+<details><summary>Sample answer</summary><p>One composite B-tree orders tuples lexicographically. For (a,b,c), equal a values are grouped, then ordered by b and c. A lookup on c alone cannot generally isolate one narrow interval.</p></details>
+<div class="attribution">Source · <a class="source" href="https://www.nowcoder.com/feed/main/detail/057523b2ca9d42738360e21b7108fc75?sourceSSR=subject" target="_blank" rel="noopener noreferrer">Nowcoder · Chinese ↗</a></div></article>
+<article id="q3">
+<div class="ordinal"><a href="#q3" aria-label="Link to question 3">ByteDance · 03 #</a><span class="kind report">Candidate report</span></div>
+<h2>Why can auto-increment IDs have gaps after rollback?</h2>
+<details><summary>Sample answer</summary><p>An insert may reserve an ID before the transaction commits. Rolling back the row need not release its number. Use a separate business process if a sequence must be gapless.</p></details>
+<div class="attribution">Source · <a class="source" href="https://www.nowcoder.com/discuss/731211079094673408?sourceSSR=dynamic" target="_blank" rel="noopener noreferrer">Nowcoder · Chinese · 2025 ↗</a></div></article>
+<article id="q4">
+<div class="ordinal"><a href="#q4" aria-label="Link to question 4">ByteDance · 04 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you investigate a query ignoring a composite index?</h2>
+<details><summary>Sample answer</summary><p>Inspect the execution plan and selectivity. Check leading columns, implicit conversions and functions applied to indexed fields. Rewrite a date extraction as a bounded range and compare rows examined.</p></details>
+<div class="attribution">Source · <a class="source" href="https://www.nowcoder.com/discuss/731211079094673408?sourceSSR=dynamic" target="_blank" rel="noopener noreferrer">Nowcoder · Chinese · 2025 ↗</a></div></article>
+<article id="q5">
+<div class="ordinal"><a href="#q5" aria-label="Link to question 5">ByteDance · 05 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you demonstrate transaction isolation with two sessions?</h2>
+<details><summary>Sample answer</summary><p>Read one row in session A, commit a change in B, then read again in A. Compare ordinary reads under read committed and repeatable read, keeping locking reads separate.</p></details>
+<div class="attribution">Source · <a class="source" href="https://www.nowcoder.com/discuss/731211079094673408?sourceSSR=dynamic" target="_blank" rel="noopener noreferrer">Nowcoder · Chinese · 2025 ↗</a></div></article>
+<article id="q6">
+<div class="ordinal"><a href="#q6" aria-label="Link to question 6">ByteDance · 06 #</a><span class="kind report">Candidate report</span></div>
+<h2>What would justify splitting a hundred-million-row table?</h2>
+<details><summary>Sample answer</summary><p>Measure working set, write pressure and query patterns first. Improve indexes and archive cold rows. If capacity remains limiting, choose a shard key that keeps frequent reads local and plan rebalancing.</p></details>
+<div class="attribution">Source · <a class="source" href="https://www.nowcoder.com/discuss/731211079094673408?sourceSSR=dynamic" target="_blank" rel="noopener noreferrer">Nowcoder · Chinese · 2025 ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from ByteDance</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/bytedance-design">System design and project depth ↗</a><a class="guide-link" href="/en/questions/bytedance-redis">Caching and server I/O ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/bytedance">← ByteDance questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

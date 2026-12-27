@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple Interview Questions · Product judgment and teamwork | OfferWinner</title>
+<meta name="description" content="6 Apple questions on product judgment and teamwork with sources and sample answers. How would you separate UI and game logic for tic-tac-toe?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Apple Interview Questions · Product judgment and teamwork">
+<meta property="og:description" content="6 Apple questions on product judgment and teamwork with sources and sample answers. How would you separate UI and game logic for tic-tac-toe?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/apple-teamwork">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/apple-teamwork#page",
+      "url": "/en/questions/apple-teamwork",
+      "inLanguage": "en",
+      "name": "Apple Interview Questions · Product judgment and teamwork | OfferWinner",
+      "description": "6 Apple questions on product judgment and teamwork with sources and sample answers. How would you separate UI and game logic for tic-tac-toe?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Apple Interview Questions · Product judgment and teamwork",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/apple#page"
+      },
+      "articleSection": "Product judgment and teamwork",
+      "citation": [
+        "https://igotanoffer.com/en/advice/apple-software-engineer-interview"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Apple Interview Questions",
+            "item": "/en/questions/apple"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Apple Interview Questions · Product judgment and teamwork",
+            "item": "/en/questions/apple-teamwork"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/apple">Apple interviews</a></nav>
+<h1>Product judgment and teamwork</h1>
+<p class="intro">6 questions · Apple · Set 5 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q25">
+<div class="ordinal"><a href="#q25" aria-label="Link to question 25">Apple · 25 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you separate UI and game logic for tic-tac-toe?</h2>
+<details><summary>Sample answer</summary><p>Keep board state, active player and game outcome in a pure transition function. The view sends a move and renders the returned state. Reject occupied cells and moves after a win.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/apple-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q26">
+<div class="ordinal"><a href="#q26" aria-label="Link to question 26">Apple · 26 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How should a priority scheduler prevent starvation?</h2>
+<details><summary>Sample answer</summary><p>Order ready tasks by priority with arrival order breaking ties. Increase waiting tasks' effective priority or reserve capacity for lower classes. Test under a sustained stream of high-priority arrivals.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/apple-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q27">
+<div class="ordinal"><a href="#q27" aria-label="Link to question 27">Apple · 27 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you protect code quality while improving performance?</h2>
+<details><summary>Sample answer</summary><p>I establish representative workloads and correctness fixtures before profiling. I optimize one measured bottleneck, compare tail latency and memory, and keep the smallest regression case in continuous testing.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/apple-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q28">
+<div class="ordinal"><a href="#q28" aria-label="Link to question 28">Apple · 28 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you get productive on an unfamiliar Apple team?</h2>
+<details><summary>Sample answer</summary><p>I would trace one user action through the code with a teammate, reproduce a small issue and submit a focused fix. I would document the build and test steps that slowed me down.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/apple-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q29">
+<div class="ordinal"><a href="#q29" aria-label="Link to question 29">Apple · 29 #</a><span class="kind guide">Interview guide</span></div>
+<h2>What professional decision do you regret?</h2>
+<details><summary>Sample answer</summary><p>I once postponed accessibility checks until a screen was almost complete. Fixing navigation then required reworking the component. I now test keyboard order and labels with the first interactive prototype.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/apple-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q30">
+<div class="ordinal"><a href="#q30" aria-label="Link to question 30">Apple · 30 #</a><span class="kind guide">Interview guide</span></div>
+<h2>Which product design detail excites you about Apple?</h2>
+<details><summary>Sample answer</summary><p>I like how Handoff can move an unfinished activity between devices. The interesting engineering question is how to preserve intent when the other device has stale state or an incompatible app version.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/apple-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Apple</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/apple-apps">Apps and service design ↗</a><a class="guide-link" href="/en/questions/apple-arrays">Arrays and strings ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/apple">← Apple questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

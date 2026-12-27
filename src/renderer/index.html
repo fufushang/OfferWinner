@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Main-process request filtering restricts WebSockets to the configured voice service. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' ws: wss:; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>OfferWinner · Practice notebook</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="shell.css" />
+    <link rel="stylesheet" href="notebook.css" />
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body data-view="welcome">
+    <section id="firstRun" aria-label="Set up OfferWinner">
+      <article class="setup-card">
+        <header class="welcome-bar">
+          <strong>OfferWinner</strong>
+          <select class="setup-interface-language" aria-label="Language / 语言" translate="no">
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+          </select>
+          <button id="minimizeWelcome" type="button" aria-label="Minimize" title="Minimize">−</button>
+          <button id="exitWelcome" type="button" aria-label="Close" title="Close">×</button>
+        </header>
+        <div id="welcomeStep">
+          <div class="app-mark" aria-hidden="true">OW</div>
+          <h1>Build a solution.<br>Explain your thinking.</h1>
+          <div class="welcome-actions">
+            <button id="welcomeEmail" class="setup-primary">Sign in or create an account</button>
+            <p>Sign in to start written and interview practice.</p>
+          </div>
+        </div>
+        <div id="roleStep" hidden>
+          <h1>Which one fits you best?</h1>
+          <div id="roleChoices">
+            <button>Looking for a job</button><button>Student</button>
+            <button>Professional</button><button>Curious</button>
+          </div>
+          <label class="setup-language">Transcript language <select id="setupLang">
+            <option value="en-US">English</option>
+            <option value="zh">Chinese</option>
+            <option value="multi">Multilingual (auto)</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="pt">Portuguese</option>
+            <option value="ru">Russian</option>
+            <option value="hi">Hindi</option>
+          </select></label>
+          <button id="finishSetup" class="setup-primary">Continue</button>
+        </div>
+      </article>
+    </section>
+    <nav id="commandBar" aria-label="Assistant controls" title="Drag or hover for 0.5 seconds to move. Pause to release.">
+      <span class="brand-token"><svg width="34" height="21" viewBox="0 0 40 22" aria-hidden="true">
+        <linearGradient id="ribbon"><stop stop-color="#00735c"/><stop offset=".5" stop-color="#21c596"/><stop offset="1" stop-color="#006951"/></linearGradient>
+        <path fill="url(#ribbon)" d="M0 2h9l6 11L21 2h8L19 20h-9zM18 2h9l3 6 3-6h7l-9 18h-4z"/>
+      </svg><b>OfferWinner</b></span>
+      <span class="move-grip"></span>
+      <div class="command-actions">
+        <span id="toolbarWorkspaceMode" role="status" hidden></span>
+        <div class="interview-controls" data-interview-only>
+          <svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-8v12m4-16v20m4-16v12m4-14v16m4-10v4"/></svg>
+          <span id="listenStatus" role="status">Audio on at start</span>
+          <span id="trialClock" hidden></span><time id="sessionClock" hidden></time>
+          <span class="shortcut-control" data-shortcut-control="session"><button id="sessionAction" class="session-action" title="">Start Interview <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>\</kbd></button></span>
+        </div>
+        <button id="openWorksheet" type="button" title="" hidden>Problem worksheet</button>
+      </div>
+      <button id="openWorkspace" title="Open workspace" aria-label="Open workspace" aria-expanded="false" hidden>⌄</button>
+      <div class="window-actions">
+        <button id="finishInterview" type="button" title="" hidden><span aria-hidden="true"></span><b id="finishLabel"></b></button>
+        <button id="barSettings" title="Settings" aria-label="Settings" aria-controls="toolMenu" aria-expanded="false"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.6 2 .9 2.4-1.2 2 3.5-2 1.9v4.6l2 1.9-2 3.5-2.4-1.2-2 .9L14 22h-4l-.6-2.6-2-.9L5 19.7l-2-3.5 2-1.9V9.7L3 7.8l2-3.5 2.4 1.2 2-.9zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg></button>
+      </div>
+    </nav>
+    <dialog id="endDialog" role="alertdialog" aria-labelledby="endTitle" aria-describedby="endMessage endDraft endStorage">
+      <div class="end-mark" aria-hidden="true"></div>
+      <h2 id="endTitle"></h2>
+      <p id="endMessage"></p>
+      <p id="endDraft" hidden>Unsubmitted drafts and screenshots will be discarded.</p>
+      <p id="endStorage"></p>
+      <p id="endError" role="alert" hidden></p>
+      <div class="end-actions">
+        <button type="button" id="keepWorking" autofocus></button>
+        <button type="button" id="confirmEnd"></button>
+      </div>
+    </dialog>
+    <section id="interviewPaywall" hidden aria-labelledby="paywallTitle">
+      <h2 id="paywallTitle"></h2>
+      <p id="paywallMessage"></p>
+      <button id="paywallRecharge" type="button">Go to checkout</button>
+    </section>
+    <main id="livePanel" hidden aria-labelledby="workspaceTitle">
+      <header class="workspace-header">
+        <div class="speaker"><button type="button" id="speakerHistory" aria-expanded="false" aria-controls="interviewerEarlier" title="Interviewer history"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg><strong>Interviewer</strong></button><button id="editInterviewerQuestion" type="button" disabled><span aria-hidden="true">✎</span> Edit question</button></div>
+        <h2 id="workspaceTitle">Practice notebook</h2>
+        <button id="jumpTurns" type="button" aria-controls="chatLog" hidden></button>
+        <button id="backToInterview" type="button" data-interview-only>Back to interview</button>
+        <span class="shortcut-control" data-shortcut-control="reset"><button id="resetSessionContext" type="button">New question <kbd>Ctrl G</kbd></button></span>
+      </header>
+      <div id="sessionSaved" data-interview-only hidden>
+        <span id="sessionSavedStatus" role="status"></span>
+        <button id="reviewSavedSession" type="button">Review session</button>
+      </div>
+      <div id="workspaceBody">
+        <section id="chatPage">
+          <div id="interviewerCaption" hidden>
+            <ol id="interviewerEarlier" hidden></ol>
+            <p id="interviewerCaptionText"></p>
+            <label id="cardTranslationOption" hidden><input type="checkbox" id="cardTranslate"> Chinese translation</label>
+            <p id="interviewerTranslation" lang="zh-CN" hidden></p>
+          </div>
+          <div id="chatLog"><div class="idle-hint"><b>Ready for a question</b><p>Type a question or capture a screenshot.</p></div><div id="chatHistory"></div>
+            <section id="answerRegion" aria-labelledby="workspaceAnswerTitle">
+              <div id="answerQuestion" hidden></div>
+              <h3 id="workspaceAnswerTitle">Answer</h3>
+              <div id="answer" class="answer" aria-live="polite"></div>
+              <div id="answerFormatted" class="formatted-answer" hidden></div>
+              <button id="expandSolution"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.7 9A8.4 8.4 0 0 1 18 6.6L20.5 10m0-6v6h-6M20.3 15A8.4 8.4 0 0 1 6 17.4L3.5 14m0 6v-6h6"/></svg>Review reasoning</button><button id="debugScreenAnswer" type="button" hidden>Debug this solution</button><button id="retryPixels" hidden>Retry with the original image</button>
+            </section>
+          </div>
+          <div class="composer">
+            <div id="screenDebugControls" hidden><span id="screenDebugHint">Describe the error or capture a screenshot of it.</span> <button id="cancelScreenDebug" type="button">Cancel debug</button></div>
+            <textarea id="questionBox" rows="2" aria-label="Question or follow-up" placeholder="Type a question or follow-up…"></textarea>
+            <button id="toggleAnswerOptions" type="button" title="Answer options" aria-label="Answer options" aria-expanded="false" aria-controls="answerOptions"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h10m6 0h4M2 17h4m6 0h10M18 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+            <div id="answerOptions" hidden>
+              <small id="submitAnswerInput"></small>
+              <label id="answerSourceLabel" class="answer-source">Answer from <select id="answerSource"><option value="auto">Auto</option><option id="answerFromQuestion" value="conversation">Question / transcript</option><option value="screenshots">Screenshots</option></select></label>
+              <button id="smartMode" type="button" aria-pressed="false" title="For typed or transcribed questions">More reasoning</button>
+              <label class="auto-toggle" data-interview-only><input type="checkbox" id="autoAnswer"> Auto-answer</label>
+              <div class="brief-answer-option"><button id="quickAnswer" type="button" aria-describedby="quickAnswerInput">Brief answer</button><small id="quickAnswerInput"></small></div>
+              <button id="clearQuestion" type="button">Clear input</button>
+              <div id="suggestions" hidden><button type="button">What should I say?</button><button type="button">Follow-up questions</button></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="tourPreview" hidden aria-label="Screenshot preview"><img id="tourCaptureImage" alt="Captured screen"></div>
+    <footer id="actionDock">
+      <button data-interview-only id="listenSwitch" type="button" aria-label="Turn off audio for the next interview" title="Turn off audio for the next interview" aria-describedby="listenStatus">
+              <svg id="interviewMicIcon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <rect x="7" y="2" width="6" height="10" rx="3"/>
+                <path d="M5 9v1a5 5 0 0 0 10 0V9M10 15v3m-2 0h4"/>
+                <path class="mic-off-mark" d="m3 3 14 14"/>
+              </svg>
+              <span id="listenPlaybackIcon" aria-hidden="true" hidden>▶</span>
+            <span id="listenLabel"></span></button>
+      <span class="shortcut-control" data-shortcut-control="capture"><button id="barCapture" aria-describedby="captureQueueStatus"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v11q0 2-2 2H4q-2 0-2-2V8q0-2 1-2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><span id="captureLabel">Screenshot</span> <span id="captureCount" aria-hidden="true" hidden></span> <kbd>Ctrl</kbd> <kbd>H</kbd></button></span>
+      <span id="captureQueueStatus" role="status"></span>
+      <span id="toolbarSolveControl" class="shortcut-control" data-shortcut-control="solve"><button id="barSolve"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg><span id="barSolveLabel">Answer</span> <kbd>Ctrl</kbd> <kbd>Enter</kbd></button></span>
+      <span id="answerShortcutControl" class="shortcut-control" data-shortcut-control="solve"><button id="generateBtn" type="button" aria-describedby="submitAnswerInput"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg><span id="answerActionLabel">Answer question</span> <kbd>Ctrl</kbd><kbd>Enter</kbd></button></span>
+      <button id="cancelBtn" type="button" disabled>Stop</button>
+    </footer>
+    <section id="audioPanel" aria-labelledby="audioPanelTitle" hidden>
+      <header class="notebook-heading"><h2 id="audioPanelTitle">Audio &amp; devices</h2><button id="closeAudioPanel" type="button">Close</button></header>
+      <div id="audioChecks">
+        <div id="audioDiagnostics" hidden>
+          <small id="audioChannels" role="status"></small>
+          <div class="audio-input"><label for="micLevel">Microphone</label><meter id="micLevel" min="0" max="1" value="0"></meter><small id="micSignal"></small><button id="retryMic" hidden>Reconnect microphone</button></div>
+          <div class="audio-input"><label for="sysLevel">System audio</label><meter id="sysLevel" min="0" max="1" value="0"></meter><small id="sysSignal"></small><button id="retrySys" hidden>Reconnect system audio</button></div>
+        </div>
+        <div class="check-inputs">
+          <label>Your microphone <select id="micSelect"></select></label>
+          <label>Interviewer audio <select id="sysSelect"><option value="__auto__">Automatic system audio</option><option value="__loopback__">System Audio (Loopback)</option></select></label>
+        </div>
+      </div>
+    </section>
+    <section id="toolMenu" hidden aria-label="Assistant menu">
+      <header>
+        <button type="button" id="backToQuick" aria-label="Back to settings" hidden><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <h2 id="quickTitle">Quick settings</h2><h2 id="advancedTitle" hidden>Advanced settings</h2>
+        <button id="closeGear" type="button" aria-label="Close settings" aria-describedby="closeGearHint">×</button>
+        <span id="closeGearHint" role="tooltip">Close settings. The main window stays open.</span></header>
+        <div id="transcriptPage" hidden>
+          <div class="transcript-tools">
+            <h3 id="conversationTitle">Current conversation</h3>
+            <div class="transcript-actions">
+              <button id="transcriptLatest" type="button" hidden>Latest</button>
+              <button id="backToResponse" type="button">Back to settings</button>
+              <button id="clearTranscript" type="button">Clear current transcript</button>
+            </div>
+          </div>
+          <details class="caption-info"><summary>Audio and transcription</summary>
+      <dl class="caption-status">
+        <div><dt>System audio input</dt><dd id="captionAudioSource"></dd></div>
+        <div><dt>Transcription language</dt><dd id="captionSpeechLanguage"></dd></div>
+        <div><dt>Audio and transcription</dt><dd id="captionAudioStatus"></dd></div>
+        <div><dt>Translation status</dt><dd id="captionTranslationStatus" role="status"></dd></div>
+          </dl>
+      <label id="captionTranslationOption"><input id="translateSystemCaptions" type="checkbox"> Translate system audio from English to Chinese
+        <small id="captionTranslationHint" hidden>Set Meeting audio language to English first</small>
+          </label>
+          </details>
+          <div id="transcript" class="transcript" role="region" aria-labelledby="conversationTitle" tabindex="0"></div>
+          <div id="liveIndicator" class="live-indicator hidden">Transcribing live audio…</div>
+        </div>
+      <div id="advancedSettings" hidden>
+        <label class="advanced-field"><span>Answer service</span>
+          <select id="codingEngine"><option value="deepseek">Configured model</option><option value="ollama">Local vision model</option></select>
+        </label>
+        <fieldset id="screenModeSetting">
+          <legend>Screenshot input</legend>
+          <label><input type="radio" name="screenInput" id="screenImage" value="image" checked>
+            <span><strong>Image and extracted text</strong><small>Send the image and extracted text to preserve diagrams and code layout.</small></span>
+          </label>
+          <label><input type="radio" name="screenInput" id="screenTextOnly" value="ocr">
+            <span><strong>Extracted text only</strong><small>Send only text recognized on this device, without uploading the screenshot.</small></span>
+          </label>
+        </fieldset>
+        <label class="advanced-field" id="visionModelLabel" hidden><span>Local model name</span>
+          <input id="visionModel" type="text" maxlength="160" spellcheck="false" value="gemma3:4b">
+          <small>Enter the name of a vision model installed locally in Ollama.</small>
+        </label>
+        <p id="advancedStatus" role="status"></p>
+      </div>
+      <select id="quickChoices" popover="manual" size="2"></select>
+      <div id="gearWorkspaceModes" class="settings-workspaces" role="group" aria-label="Practice workspaces" hidden>
+        <button id="gearInterview" type="button" aria-pressed="false">Interview</button>
+        <button id="gearWritten" type="button" aria-pressed="false">Written practice</button>
+      </div>
+      <div class="quick-setting-fields">
+        <label><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20z"/></svg><span>Answer language</span> <select id="gearOutput"><option value="auto">Follow question</option><option value="en">English</option><option value="zh">Chinese</option></select></label>
+        <label><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>Code language</span> <select id="gearCode"></select></label>
+        <label data-interview-only><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 5v15M14 10h8m-4 0v10"/></svg><span>Audio language</span> <select id="gearAudio"></select></label>
+        <label><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2zM12 17v4m-5 0h10"/></svg><span>Screen</span> <select id="gearDisplay"><option value="primary">Primary display</option></select></label>
+      </div>
+      <div class="settings-navigation"><button type="button" id="openAdvanced" aria-controls="advancedSettings"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 18h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg>Advanced settings</button></div>
+      <details class="settings-shortcut-reference"><summary><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2zM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></svg>Shortcuts</summary>
+        <div class="settings-shortcut-heading">
+          <button id="openShortcuts" type="button" aria-label="Edit keyboard shortcuts" data-dashboard-section="shortcuts" hidden>Edit</button>
+        </div>
+        <dl id="gearKeys"></dl>
+      </details>
+      <div class="settings-navigation">
+        <button id="conversationSettings" type="button" data-interview-only aria-controls="transcriptPage"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>Current conversation</button>
+        <button id="openDashboard" type="button" data-dashboard-section="home" hidden><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Dashboard</button>
+        <button id="gearMenuTutorial" type="button"><svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Start Tutorial</button>
+        <button id="openModelCredentials" type="button" hidden>Model and transcription credentials</button>
+      </div>
+      <div class="menu-utilities">
+        <span class="shortcut-control" data-shortcut-control="visibility"><button id="barHide">Show/Hide <kbd>Ctrl</kbd> <kbd>B</kbd></button></span>
+      </div>
+      <div class="account-row"><button id="upgradePro" type="button"><span>Upgrade to Pro</span><span aria-hidden="true">↗</span></button><button id="exitBar" type="button">Quit</button></div>
+      <small id="gearAccount">Not logged in</small>
+    </section>
+    <div hidden><button id="toggleBtn"><svg></svg><span class="label"></span></button><button id="closeWindow"></button>
+      <span id="statusDot"></span><span id="statusText"></span><span id="charCounter"></span>
+      <select id="sessionAudioMode">
+        <option value="audio">With audio</option>
+        <option value="silent">Without audio</option>
+      </select>
+      <select id="langSelect">
+        <option value="en-US">English</option>
+        <option value="zh">Chinese</option>
+        <option value="multi">Multilingual (auto)</option>
+        <option value="ja">Japanese</option>
+        <option value="ko">Korean</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="pt">Portuguese</option>
+        <option value="ru">Russian</option>
+        <option value="hi">Hindi</option>
+      </select>
+    </div>
+
+    <dialog id="modelCredentials" aria-labelledby="modelCredentialsTitle">
+        <header class="desktop-dialog-header">
+          <h2 id="modelCredentialsTitle">Model and transcription credentials</h2>
+          <button id="closeModelCredentials" type="button">Close</button>
+        </header>
+        <div class="modal-body">
+          <label for="setDeepgram" class="setting"><span>Deepgram API Key</span>
+            <input id="setDeepgram" autocomplete="off" type="password" placeholder="dg_…">
+          </label>
+          <label class="credential-removal"><input type="checkbox" id="removeDeepgram"> Remove saved Deepgram key</label>
+          <label for="setProvider" class="setting"><span>Answer provider</span>
+            <select id="setProvider" name="provider">
+              <option value="deepseek">DeepSeek</option><option value="gemini">Gemini</option>
+              <option value="openai">OpenAI</option><option value="ollama">Ollama (local)</option>
+            </select>
+          </label>
+          <label for="setDeepseek" class="setting"><span>DeepSeek API Key</span>
+            <input id="setDeepseek" autocomplete="off" type="password" placeholder="sk-…">
+          </label>
+          <label class="credential-removal"><input type="checkbox" id="removeDeepseek"> Remove saved DeepSeek key</label>
+          <label for="setDeepseekModel" class="setting"><span>DeepSeek model</span>
+            <input id="setDeepseekModel" placeholder="deepseek-chat" type="text">
+          </label>
+          <label for="setGemini" class="setting"><span>Gemini API Key</span>
+            <input id="setGemini" autocomplete="off" type="password" placeholder="AI…">
+          </label>
+          <label class="credential-removal"><input type="checkbox" id="removeGemini"> Remove saved Gemini key</label>
+          <label for="setModel" class="setting"><span>Gemini model ID</span>
+            <input id="setModel" placeholder="gemini-2.5-flash" type="text">
+          </label>
+          <label for="setOpenai" class="setting"><span>OpenAI API Key</span>
+            <input id="setOpenai" autocomplete="off" type="password" placeholder="sk-…">
+          </label>
+          <label class="credential-removal"><input type="checkbox" id="removeOpenai"> Remove saved OpenAI key</label>
+          <label for="setOpenaiModel" class="setting"><span>OpenAI model</span>
+            <input id="setOpenaiModel" placeholder="gpt-4o-mini" type="text">
+          </label>
+          <div class="setting-row">
+            <label for="setOllamaURL" class="setting"><span>Ollama base URL (local)</span>
+              <input id="setOllamaURL" type="text" placeholder="http://localhost:11434/v1/chat/completions">
+            </label>
+            <label for="setOllamaModel" class="setting"><span>Ollama model</span>
+              <input id="setOllamaModel" placeholder="llama3.1" type="text">
+            </label>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button id="saveModelCredentials" class="btn primary" type="button">Save</button>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast hidden"></div>
+    <dialog id="accountDialog">
+      <header class="account-bar">
+        <h2>Account</h2>
+        <select class="setup-interface-language" aria-label="Language / 语言" translate="no">
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+          </select>
+        <button type="button" id="minimizeAccount" aria-label="Minimize" title="Minimize">−</button>
+        <button type="button" id="closeAccount">Close</button>
+      </header>
+      <form id="accountForm">
+        <label class="setting">Email <input id="accountEmail" type="email" autocomplete="username" autofocus required maxlength="254"></label>
+        <label class="setting">Password <input id="accountPassword" type="password" autocomplete="current-password" required minlength="10" maxlength="128"></label>
+        <details id="accountOptions">
+          <summary>Registration · 购买地区 / 邀请码</summary>
+          <label class="setting">Market · 购买地区
+            <select id="registrationMarket">
+              <option value="">Follow language · 跟随当前语言</option>
+              <option value="cn">中国大陆 · CNY</option>
+              <option value="intl">International · USD</option>
+            </select>
+          </label>
+          <label class="setting">Referral code <input id="accountReferral" maxlength="16"></label>
+        </details>
+        <div class="account-actions">
+          <button type="submit" value="login">Sign in</button>
+          <button type="submit" value="register">Create account</button>
+        </div>
+      </form>
+      <button type="button" id="googleAccount" class="google-account" hidden>
+        <img src="google-g.png" alt="" width="18" height="18">
+        <span id="googleAccountLabel">Continue with Google</span>
+      </button>
+      <button type="button" id="cancelGoogleAccount" hidden>Cancel Google sign-in</button>
+      <button id="forgotPassword">Forgot password?</button>
+      <button id="webDashboard">Open My account on the web</button>
+      <form id="recoverAccount" hidden>
+        <label class="setting">Account email <input id="recoveryEmail" type="email" required maxlength="254"></label>
+        <button type="submit" value="request">Request reset code</button>
+        <label class="setting">Reset code <input id="recoveryCode" autocomplete="one-time-code" maxlength="128"></label>
+        <label class="setting">New password <input id="recoveryPassword" type="password" maxlength="128" autocomplete="new-password"></label>
+        <button type="submit" value="confirm">Reset password</button>
+        <button type="button" id="backToLogin">Back to sign in</button>
+      </form>
+      <small id="passwordHint" aria-live="polite"></small>
+      <p id="accountStatus" role="status"></p>
+      <button id="logoutBtn" hidden>Sign out</button>
+    </dialog>
+    <aside id="tutorialCard" role="region" aria-labelledby="tourTitle" hidden><button id="skipTour" aria-label="Close tutorial">×</button><h2 id="tourTitle"></h2><p id="tourBody"></p><footer><small id="tourProgress"></small><button id="previousTour">← Previous</button><button id="nextTour">Next →</button></footer></aside><dialog id="gearNotice"><h2 id="noticeTitle"></h2><p id="noticeBody"></p><button id="closeNotice">Close</button></dialog>
+    <dialog id="codingDialog" aria-labelledby="worksheetTitle">
+      <header class="worksheet-header"><h2 id="worksheetTitle">Problem worksheet</h2><button id="closeCoding" type="button"></button></header>
+      <label class="worksheet-source">Problem statement<textarea id="codingPrompt" class="question-box" placeholder="Paste a problem here or use Screenshot below…"></textarea></label>
+      <button id="captureBtn">Capture · Ctrl/⌘ + Alt + S</button>
+      <div class="worksheet-hint">
+        <svg class="ow-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="16" height="15" rx="2"/><path d="M5 15l5-5 4 4 3-3 4 4M2 7v12q0 2 2 2h13"/><circle cx="16" cy="7" r="1"/></svg>
+        <span>Up to 3 screenshots per question</span><span id="worksheetCount" aria-live="polite">0 / 3</span>
+      </div>
+      <div id="codingImages"></div>
+      <button id="analyzeBtn" type="button">Solve problem</button>
+      <p id="codingStatus" role="status"></p>
+    </dialog>
+    <dialog id="practiceDialog" aria-labelledby="journalTitle">
+      <header class="desktop-dialog-header">
+        <h2 id="journalTitle">Session journal</h2><button id="closePractice" type="button">Close</button>
+      </header>
+      <p id="practiceStats" aria-live="polite"></p>
+      <div class="journal-controls">
+        <label for="sessionChoice">Saved session <select id="sessionChoice"></select></label>
+        <button id="recordPractice" type="button">Start saving locally</button>
+      </div>
+      <p id="recordingStatus" class="journal-privacy" role="status"></p>
+      <div id="practiceReview"></div>
+      <div class="journal-actions">
+        <button id="aiReview" type="button" disabled>Generate DeepSeek review</button>
+        <details id="journalOptions">
+          <summary>Review &amp; export options</summary>
+          <label><input type="checkbox" id="reviewMaterials">Include documents and job description in the review</label>
+          <div class="journal-export">
+            <button id="exportPractice" type="button" disabled>Export Markdown</button>
+            <button id="deletePractice" type="button" disabled>Delete session</button>
+          </div>
+        </details>
+      </div>
+      <p class="journal-privacy">Sessions are saved on this device. Generating a review sends the transcript and AI suggestions to DeepSeek.</p>
+      <p id="reviewStatus" role="status"></p>
+    </dialog>
+
+    <script src="ui-language.js"></script>
+    <script src="audio-channel.js"></script>
+    <script src="../shared/phone-voice.js"></script>
+    <script src="phone-transcripts.js"></script>
+    <script src="audio-inputs.js"></script>
+    <script src="deepgram.js"></script>
+    <script src="answer-check.js"></script>
+    <script src="katex.min.js"></script>
+    <script src="answer-format.js"></script>
+    <script src="caption-queue.js"></script>
+    <script src="dialogue-history.js"></script><script src="app.js"></script>
+    <script src="practice-examples.js"></script><script src="practice-journal.js"></script><script src="practice.js"></script>
+    <script src="../shared/access-time.js"></script>
+    <script src="accounts.js"></script>
+    <script src="shell.js"></script>
+    <script src="../shared/code-languages.js"></script>
+    <script src="gear.js"></script>
+    <script src="overlay-move.js"></script>
+    <script src="coding.js"></script>
+    <script src="session-exit.js"></script>
+  </body>
+</html>

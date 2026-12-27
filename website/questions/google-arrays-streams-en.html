@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Interview Questions · Arrays and streaming algorithms | OfferWinner</title>
+<meta name="description" content="10 Google questions on arrays and streaming algorithms with sources and sample answers. A garland contains an even count of each of two letters. Where can you cut at most twice to split both counts equally?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google Interview Questions · Arrays and streaming algorithms">
+<meta property="og:description" content="10 Google questions on arrays and streaming algorithms with sources and sample answers. A garland contains an even count of each of two letters. Where can you cut at most twice to split both counts equally?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/google-arrays-streams">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/google-arrays-streams#page",
+      "url": "/en/questions/google-arrays-streams",
+      "inLanguage": "en",
+      "name": "Google Interview Questions · Arrays and streaming algorithms | OfferWinner",
+      "description": "10 Google questions on arrays and streaming algorithms with sources and sample answers. A garland contains an even count of each of two letters. Where can you cut at most twice to split both counts equally?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Google Interview Questions · Arrays and streaming algorithms",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/google#page"
+      },
+      "articleSection": "Arrays and streaming algorithms",
+      "citation": [
+        "https://leetcode.com/discuss/post/8543506/google-india-l3-interview-experience-off-1uw5/",
+        "https://leetcode.com/discuss/post/8527382/google-swe-ii-l3-interview-experience-in-hkeb/",
+        "https://leetcode.com/discuss/post/8524882/google-l3-swe-interviews-content-safety-pmcnq/",
+        "https://leetcode.com/discuss/post/7406634/google-europe-l3-interview-experience-by-tk0f/",
+        "https://leetcode.com/discuss/post/6950564/google-early-career-ii-us-onsite-by-anon-e7n3/",
+        "https://leetcode.com/discuss/post/6848596/google-l3-sde-ii-interview-experience-5-9ffz2/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Google Interview Questions",
+            "item": "/en/questions/google"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Google Interview Questions · Arrays and streaming algorithms",
+            "item": "/en/questions/google-arrays-streams"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/google">Google interviews</a></nav>
+<h1>Arrays and streaming algorithms</h1>
+<p class="intro">10 questions · Google · Set 1 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q1">
+<div class="ordinal"><a href="#q1" aria-label="Link to question 1">Google · 01 #</a><span class="kind report">Candidate report</span></div>
+<h2>A garland contains an even count of each of two letters. Where can you cut at most twice to split both counts equally?</h2>
+<details><summary>Sample answer</summary><p>Slide a half-length window until it contains half the occurrences of the first letter. The complementary half starts on the opposite side of the target count. Each shift changes the count by at most one, so a solution exists.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8543506/google-india-l3-interview-experience-off-1uw5/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q2">
+<div class="ordinal"><a href="#q2" aria-label="Link to question 2">Google · 02 #</a><span class="kind report">Candidate report</span></div>
+<h2>Can deleting one number leave two nonempty contiguous halves of equal sum?</h2>
+<details><summary>Sample answer</summary><p>Sweep a split with sums L and R and frequency maps on both sides. Check for L−R on the left or R−L on the right. The side losing an element must have at least two entries.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8543506/google-india-l3-interview-experience-off-1uw5/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q3">
+<div class="ordinal"><a href="#q3" aria-label="Link to question 3">Google · 03 #</a><span class="kind report">Candidate report</span></div>
+<h2>What is the longest subsequence that increases by exactly one at each step?</h2>
+<details><summary>Sample answer</summary><p>For each value x, extend the best subsequence ending at x−1. Store the maximum length per ending value and update the overall best. Process in original order so later values cannot become predecessors.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8527382/google-swe-ii-l3-interview-experience-in-hkeb/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q4">
+<div class="ordinal"><a href="#q4" aria-label="Link to question 4">Google · 04 #</a><span class="kind report">Candidate report</span></div>
+<h2>What if an increasing subsequence may jump by any amount from one to d?</h2>
+<details><summary>Sample answer</summary><p>Query the best previous length in the value interval from x−d through x−1. Coordinate-compress the observed values and maintain a segment tree for range maxima and point updates.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8527382/google-swe-ii-l3-interview-experience-in-hkeb/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q5">
+<div class="ordinal"><a href="#q5" aria-label="Link to question 5">Google · 05 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you list everyone on duty during each time interval?</h2>
+<details><summary>Sample answer</summary><p>Create start and end events. Emit the active roster for the preceding span before applying all changes at a shared timestamp. Use counts if one person has overlapping shifts. Include output size in the complexity.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8524882/google-l3-swe-interviews-content-safety-pmcnq/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q6">
+<div class="ordinal"><a href="#q6" aria-label="Link to question 6">Google · 06 #</a><span class="kind report">Candidate report</span></div>
+<h2>How many adjacent substring pairs use exactly the same set of letters?</h2>
+<details><summary>Sample answer</summary><p>Fix the split point. Grow leftward and count each distinct-character mask. Grow rightward and add the frequency of each matching mask. A fixed small alphabet gives quadratic time across all splits.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8524882/google-l3-swe-interviews-content-safety-pmcnq/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q7">
+<div class="ordinal"><a href="#q7" aria-label="Link to question 7">Google · 07 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you count index pairs whose value difference equals their index difference?</h2>
+<details><summary>Sample answer</summary><p>Rearrange to equal values of a[i]−i. A group of size m contributes m times m−1 ordered pairs with distinct indices. Halve that if only increasing index pairs count.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7406634/google-europe-l3-interview-experience-by-tk0f/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q8">
+<div class="ordinal"><a href="#q8" aria-label="Link to question 8">Google · 08 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you minimize packet count and then the largest packet size?</h2>
+<details><summary>Sample answer</summary><p>For positive size S and capacity C, take the ceiling of S divided by C packets. Divide S as evenly as possible across that count. Sizes differ by at most one, meeting the average-size lower bound.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7406634/google-europe-l3-interview-experience-by-tk0f/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q9">
+<div class="ordinal"><a href="#q9" aria-label="Link to question 9">Google · 09 #</a><span class="kind report">Candidate report</span></div>
+<h2>When can an integer stream immediately emit three unused values within distance d?</h2>
+<details><summary>Sample answer</summary><p>Maintain an ordered multiset with no eligible triple after each step. A newly eligible triple must include the arrival. Check its two nearest neighbors on either side and remove one feasible triple by occurrence.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6950564/google-early-career-ii-us-onsite-by-anon-e7n3/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q10">
+<div class="ordinal"><a href="#q10" aria-label="Link to question 10">Google · 10 #</a><span class="kind report">Candidate report</span></div>
+<h2>Starting at a known sequence number, how would you report the first missing number after each arrival?</h2>
+<details><summary>Sample answer</summary><p>Keep the smallest missing value and a set of larger arrivals. Ignore older duplicates. Insert new values and advance the cursor while its value is present, removing consumed entries. Each stored value advances it once.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6848596/google-l3-sde-ii-interview-experience-5-9ffz2/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Google</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/google-leadership">Engineering leadership ↗</a><a class="guide-link" href="/en/questions/google-graphs-trees">Graphs, trees and object design ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/google">← Google questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

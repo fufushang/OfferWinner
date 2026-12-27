@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Interview Questions · Stateful coding | OfferWinner</title>
+<meta name="description" content="6 OpenAI questions on stateful coding with sources and sample answers. How would you track expiring compute credits when events arrive out of order?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI Interview Questions · Stateful coding">
+<meta property="og:description" content="6 OpenAI questions on stateful coding with sources and sample answers. How would you track expiring compute credits when events arrive out of order?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/openai-coding">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/openai-coding#page",
+      "url": "/en/questions/openai-coding",
+      "inLanguage": "en",
+      "name": "OpenAI Interview Questions · Stateful coding | OfferWinner",
+      "description": "6 OpenAI questions on stateful coding with sources and sample answers. How would you track expiring compute credits when events arrive out of order?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "OpenAI Interview Questions · Stateful coding",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/openai#page"
+      },
+      "articleSection": "Stateful coding",
+      "citation": [
+        "https://leetcode.com/discuss/post/7281078/bombed-my-coding-round-and-dont-really-k-cm96/",
+        "https://leetcode.com/discuss/post/6345468/openai-online-assessment-by-anonymous_us-giv7/",
+        "https://leetcode.com/discuss/post/7572435/openai-interview-do-they-just-not-hire-n-lwpb/",
+        "https://igotanoffer.com/en/advice/openai-interview-questions"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "OpenAI Interview Questions",
+            "item": "/en/questions/openai"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "OpenAI Interview Questions · Stateful coding",
+            "item": "/en/questions/openai-coding"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/openai">OpenAI interviews</a></nav>
+<h1>Stateful coding</h1>
+<p class="intro">6 questions · OpenAI · Set 1 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q1">
+<div class="ordinal"><a href="#q1" aria-label="Link to question 1">OpenAI · 01 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you track expiring compute credits when events arrive out of order?</h2>
+<details><summary>Sample answer</summary><p>Keep grants and charges in an event log. Replay in timestamp order, expiring grants before each charge and consuming the earliest expiry first. Recompute affected snapshots after late events.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7281078/bombed-my-coding-round-and-dont-really-k-cm96/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q2">
+<div class="ordinal"><a href="#q2" aria-label="Link to question 2">OpenAI · 02 #</a><span class="kind report">Candidate report</span></div>
+<h2>How can two grids be compared for identical connected regions?</h2>
+<details><summary>Sample answer</summary><p>Flood-fill equal nonzero neighbors in each grid. Store each component's value and sorted absolute coordinates. Intersect these signatures so a translated or partially overlapping shape cannot count.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6345468/openai-online-assessment-by-anonymous_us-giv7/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q3">
+<div class="ordinal"><a href="#q3" aria-label="Link to question 3">OpenAI · 03 #</a><span class="kind report">Candidate report</span></div>
+<h2>How many contiguous ranges in 1 through n avoid all forbidden pairs?</h2>
+<details><summary>Sample answer</summary><p>Group each ordered pair by its larger endpoint. Sweep right endpoints, keeping the greatest smaller endpoint seen. For right endpoint r, add r minus that boundary to the count.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6345468/openai-online-assessment-by-anonymous_us-giv7/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q4">
+<div class="ordinal"><a href="#q4" aria-label="Link to question 4">OpenAI · 04 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you represent a simple type system with generic functions?</h2>
+<details><summary>Sample answer</summary><p>Represent types as trees. Match parameters recursively against argument types, recording a binding for each generic variable. Reject inconsistent bindings and substitute the result into the return type.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7572435/openai-interview-do-they-just-not-hire-n-lwpb/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q5">
+<div class="ordinal"><a href="#q5" aria-label="Link to question 5">OpenAI · 05 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you count machines connected as a tree using messages?</h2>
+<details><summary>Sample answer</summary><p>Send one request from the root down each edge. Each node waits for its children and returns one plus their totals. A request ID prevents retries from doubling the count.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7572435/openai-interview-do-they-just-not-hire-n-lwpb/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q6">
+<div class="ordinal"><a href="#q6" aria-label="Link to question 6">OpenAI · 06 #</a><span class="kind guide">Interview guide</span></div>
+<h2>What state lets an iterator resume exactly where it stopped?</h2>
+<details><summary>Sample answer</summary><p>Save the position of the next unread element and an identifier for the input version. Test checkpoints before the first read, at exhaustion and after skipping across a boundary.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/openai-interview-questions" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from OpenAI</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/openai-judgment">Judgment and collaboration ↗</a><a class="guide-link" href="/en/questions/openai-storage">Storage and data structures ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/openai">← OpenAI questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,254 @@
+{
+  "name": "NVIDIA",
+  "slug": "nvidia",
+  "intro": "Connect C++ fundamentals to memory access and GPU execution. Sketch the data layout first and name a measurement that would confirm or refute your performance hypothesis.",
+  "sources": [
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/en/advice/nvidia-software-engineer-interview"
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7392214/on-campus-placements-iit-interview-exper-199m/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6809037/nvidia-interview-experiencerejection-by-v0hgv/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6349997/nvidia-siemens-eda-avalara-rejected-by-a-fxk0/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7542688/nvidia-interview-experience-for-senior-s-v2mi/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6814900/nvidia-strange-sse-interview-experience-78oju/",
+      "year": 2025
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "cuda",
+      "title": "GPU execution and profiling",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Why does the address pattern within a CUDA warp matter?",
+          "answer": "Adjacent lanes reading aligned neighboring words often need fewer memory transactions. Compare contiguous and strided reads of the same data and inspect bytes transferred per useful byte.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "How would you cut repeated global reads in a CUDA kernel?",
+          "answer": "Tile the input so a block reuses values in shared memory. Account for halo cells and synchronization. Measure whether reuse outweighs the smaller number of resident blocks.",
+          "source": 1
+        },
+        {
+          "id": 3,
+          "question": "Where would you start with a slow GPU application?",
+          "answer": "Capture a timeline to separate host waits, transfers and kernel execution. Profile the dominant kernel for memory throughput and stalls, then benchmark one change against the same input.",
+          "source": 1
+        },
+        {
+          "id": 4,
+          "question": "How can one kernel scale across GPU sizes?",
+          "answer": "Use a grid-stride loop and derive launch dimensions from the device and workload. Check small, uneven and very large inputs on multiple devices before tuning block size.",
+          "source": 1
+        },
+        {
+          "id": 5,
+          "question": "How would you reduce host-to-device transfer overhead?",
+          "answer": "Keep intermediate results on the device and batch small transfers. Where hardware permits, overlap asynchronous copies from pinned buffers with independent work. Time end-to-end completion.",
+          "source": 1
+        },
+        {
+          "id": 6,
+          "question": "Which CUDA mistakes can survive small tests?",
+          "answer": "A partial final block can expose out-of-bounds access or divergent barriers. Guard data access while keeping block-wide barriers reachable by every participating thread. Test nonmultiples of the block size.",
+          "source": 1
+        }
+      ]
+    },
+    {
+      "slug": "memory",
+      "title": "Operating systems and memory",
+      "questions": [
+        {
+          "id": 7,
+          "question": "What changes when execution enters kernel mode?",
+          "answer": "The processor permits privileged operations under kernel control. A system call enters a designated handler, which validates arguments and performs the operation before returning to user mode.",
+          "source": 1
+        },
+        {
+          "id": 8,
+          "question": "How can a process see contiguous virtual addresses over scattered RAM?",
+          "answer": "Page tables map virtual pages to physical frames independently. Two neighboring pages can occupy unrelated frames. A translation cache reduces the cost of repeatedly consulting those mappings.",
+          "source": 1
+        },
+        {
+          "id": 9,
+          "question": "How can two Linux processes share a buffer?",
+          "answer": "Map the same shared memory object into each process. Their virtual addresses can differ, so store offsets inside the buffer. Coordinate writers and readers with process-shared synchronization.",
+          "source": 1
+        },
+        {
+          "id": 10,
+          "question": "Why might a large array fit on the heap but fail on a thread stack?",
+          "answer": "Threads commonly have bounded stacks. A large local array can exceed that limit even with free RAM. Allocate large working buffers dynamically and check allocation failures.",
+          "source": 2
+        },
+        {
+          "id": 11,
+          "question": "How does the memory hierarchy affect matrix traversal?",
+          "answer": "A row-major scan uses neighboring elements already fetched into cache. A column walk with a large stride wastes cache lines. Blocking can improve locality for both inputs.",
+          "source": 1
+        },
+        {
+          "id": 12,
+          "question": "How would you allocate equal-sized memory blocks quickly?",
+          "answer": "Split an aligned arena into slots and chain the unused slots. Allocation pops the head and release pushes a slot back. Track ownership separately to catch a duplicate release.",
+          "source": 1
+        }
+      ]
+    },
+    {
+      "slug": "trees",
+      "title": "Trees and traversal",
+      "questions": [
+        {
+          "id": 13,
+          "question": "How would you serialize a binary tree with missing children?",
+          "answer": "Write preorder values with explicit null markers. A decoder consumes one token, then recursively builds left and right children. Reject truncated input and unexpected trailing tokens.",
+          "source": 3
+        },
+        {
+          "id": 14,
+          "question": "Can one traversal return both side views of a tree?",
+          "answer": "Process one breadth-first level at a time, enqueueing left children first. Record its first and last values. A single-node level contributes the same value to both views.",
+          "source": 4
+        },
+        {
+          "id": 15,
+          "question": "How do you count turns between two nodes in a binary tree?",
+          "answer": "Find their lowest common ancestor. Record left and right branches from it to each node, reverse the first sequence and join them. Count adjacent direction changes, including the junction when both branches exist.",
+          "source": 4
+        },
+        {
+          "id": 16,
+          "question": "How do you validate global BST ordering?",
+          "answer": "Carry lower and upper bounds from ancestors into each subtree. For strict ordering, reject equality at either bound. A descendant can violate the root's limit while satisfying its parent.",
+          "source": 1
+        },
+        {
+          "id": 17,
+          "question": "How do you check whether a smaller tree occurs intact inside another?",
+          "answer": "At each matching root, compare both values and null positions recursively. If equality fails, continue searching other roots. Repeated values make a root-only test unreliable.",
+          "source": 1
+        },
+        {
+          "id": 18,
+          "question": "How can dependency ordering also reveal a cycle?",
+          "answer": "Count incoming edges and repeatedly remove vertices with none. Decrement their successors' counts. If fewer vertices leave the queue than exist, at least one directed cycle remains.",
+          "source": 1
+        }
+      ]
+    },
+    {
+      "slug": "cpp",
+      "title": "C++ data structures",
+      "questions": [
+        {
+          "id": 19,
+          "question": "How would you sort 100 integers drawn only from 0 through 9?",
+          "answer": "Use ten counters, count each occurrence, then emit each digit its recorded number of times. The work is linear in input length plus ten, independent of the original ordering.",
+          "source": 2
+        },
+        {
+          "id": 20,
+          "question": "How would you reverse complete groups of k linked nodes?",
+          "answer": "Find the kth node before rewiring. Save the following node, reverse links up to that boundary and reconnect the previous group. Leave an incomplete tail untouched if required.",
+          "source": 4
+        },
+        {
+          "id": 21,
+          "question": "How would you implement a hash map without standard containers?",
+          "answer": "Use an array of bucket heads with linked entries. Compare keys on collisions and update existing entries. Grow and redistribute entries when the load factor crosses a chosen threshold.",
+          "source": 5
+        },
+        {
+          "id": 22,
+          "question": "How can a stack return its minimum in constant time?",
+          "answer": "Store the running minimum beside each pushed value. Popping exposes the prior minimum automatically, even when two equal minima occur consecutively. Define behavior on an empty stack.",
+          "source": 1
+        },
+        {
+          "id": 23,
+          "question": "How do you round a buffer width up to an alignment?",
+          "answer": "For positive alignment n, compute the remainder r. Add zero when r is zero and n minus r otherwise. Check that the addition fits the destination type.",
+          "source": 1
+        },
+        {
+          "id": 24,
+          "question": "How would ten threads safely share a map of pointers?",
+          "answer": "Protect map structure while obtaining an owning reference. Use per-object synchronization for independent updates and a consistent lock order for multi-object operations. A lookup lock alone cannot guarantee lifetime.",
+          "source": 2
+        }
+      ]
+    },
+    {
+      "slug": "matrices",
+      "title": "Matrix work and scheduling",
+      "questions": [
+        {
+          "id": 25,
+          "question": "How do you read a rectangular matrix in spiral order?",
+          "answer": "Maintain four boundaries. Traverse the top and right edges, shrink them, then recheck the remaining bounds before visiting bottom and left. Test a single row and a single column.",
+          "source": 6
+        },
+        {
+          "id": 26,
+          "question": "How would you implement dense matrix multiplication in C++?",
+          "answer": "Validate inner dimensions, zero the output and accumulate each A row times the corresponding B rows. For row-major storage, an i-k-j loop walks B and the output contiguously.",
+          "source": 1
+        },
+        {
+          "id": 27,
+          "question": "How does transposing a square matrix differ from a rectangle?",
+          "answer": "For square storage swap each pair above the diagonal with its reflected position once. For a rectangular matrix, an output buffer with reversed dimensions simplifies index mapping.",
+          "source": 1
+        },
+        {
+          "id": 28,
+          "question": "How would you handle padding in a two-dimensional convolution kernel?",
+          "answer": "Assign an output position per thread. Compute each input coordinate using stride and padding. Treat out-of-range samples as zero and clarify whether the operation flips the filter.",
+          "source": 1
+        },
+        {
+          "id": 29,
+          "question": "What would a multi-GPU job submission interface expose?",
+          "answer": "Accept resource requirements, an image reference and a request ID. Return a job handle for status and cancellation. Reserve compatible devices together and release reservations when a worker disappears.",
+          "source": 1
+        },
+        {
+          "id": 30,
+          "question": "How would a proximity service find nearby points quickly?",
+          "answer": "Index points by spatial cells. Enumerate cells intersecting the search circle, then filter candidates by exact distance. Test points across a cell boundary and dense neighborhoods.",
+          "source": 1
+        }
+      ]
+    }
+  ]
+}

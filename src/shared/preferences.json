@@ -1,0 +1,45 @@
+{
+  "answerLanguage": [
+    "auto",
+    "en",
+    "zh"
+  ],
+  "codeLanguage": [
+    "C++",
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "Java",
+    "Go",
+    "Rust",
+    "SQL",
+    "C#",
+    "R",
+    "Ruby",
+    "Kotlin",
+    "Swift"
+  ],
+  "sttLanguage": [
+    "en-US",
+    "zh",
+    "multi",
+    "ja",
+    "ko",
+    "es",
+    "fr",
+    "de"
+  ],
+  "shortcuts": {
+    "solve": "Mod+Enter",
+    "reset": "Mod+G",
+    "capture": "Mod+H",
+    "visibility": "Mod+B",
+    "Up": "Mod+Up",
+    "Left": "Mod+Left",
+    "Down": "Mod+Down",
+    "Right": "Mod+Right",
+    "scroll-up": "Mod+Shift+Up",
+    "scroll-down": "Mod+Shift+Down",
+    "session": "Mod+Shift+\\"
+  }
+}

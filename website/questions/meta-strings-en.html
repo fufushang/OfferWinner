@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Interview Questions · String and expression processing | OfferWinner</title>
+<meta name="description" content="10 Meta questions on string and expression processing with sources and sample answers. How do you evaluate nonnegative integers joined by addition and multiplication?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meta Interview Questions · String and expression processing">
+<meta property="og:description" content="10 Meta questions on string and expression processing with sources and sample answers. How do you evaluate nonnegative integers joined by addition and multiplication?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/meta-strings">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/meta-strings#page",
+      "url": "/en/questions/meta-strings",
+      "inLanguage": "en",
+      "name": "Meta Interview Questions · String and expression processing | OfferWinner",
+      "description": "10 Meta questions on string and expression processing with sources and sample answers. How do you evaluate nonnegative integers joined by addition and multiplication?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Meta Interview Questions · String and expression processing",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/meta#page"
+      },
+      "articleSection": "String and expression processing",
+      "citation": [
+        "https://leetcode.com/discuss/post/6575634/meta-got-offer-swe-e3-us-new-grad-by-ano-640h/",
+        "https://leetcode.com/discuss/post/6242211/meta-swe-intern-by-anonymous_user-dm4b/",
+        "https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview",
+        "https://leetcode.com/discuss/post/7072760/meta-phone-screening-by-anonymous_user-4pxr/",
+        "https://leetcode.com/discuss/post/7298185/meta-phone-screening-experience-october-ajh8w/"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Meta Interview Questions",
+            "item": "/en/questions/meta"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Meta Interview Questions · String and expression processing",
+            "item": "/en/questions/meta-strings"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/meta">Meta interviews</a></nav>
+<h1>String and expression processing</h1>
+<p class="intro">10 questions · Meta · Set 2 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q11">
+<div class="ordinal"><a href="#q11" aria-label="Link to question 11">Meta · 11 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you evaluate nonnegative integers joined by addition and multiplication?</h2>
+<details><summary>Sample answer</summary><p>Accumulate the current product separately from completed terms. At a plus sign add the product to the total and start another term. Flush the final product after reading all digits.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6575634/meta-got-offer-swe-e3-us-new-grad-by-ano-640h/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q12">
+<div class="ordinal"><a href="#q12" aria-label="Link to question 12">Meta · 12 #</a><span class="kind report">Candidate report</span></div>
+<h2>How can one string specify the sort order of another?</h2>
+<details><summary>Sample answer</summary><p>Count target characters. Emit each specified character as often as its count, then append unspecified characters in original order. Clarify whether those leftovers need a particular ordering.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6242211/meta-swe-intern-by-anonymous_user-dm4b/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q13">
+<div class="ordinal"><a href="#q13" aria-label="Link to question 13">Meta · 13 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How can you identify which opening bracket matches each closer?</h2>
+<details><summary>Sample answer</summary><p>Store opening positions and types on a stack. A valid closing symbol consumes the top and records the pair of indices. If the stack is empty or types disagree, report the first mismatch.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q14">
+<div class="ordinal"><a href="#q14" aria-label="Link to question 14">Meta · 14 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you validate an abbreviation mixing letters and skipped lengths?</h2>
+<details><summary>Sample answer</summary><p>Walk both strings. A letter must match the current word position. Parse a full digit run, reject a leading zero and skip exactly that many characters. Both inputs must finish together.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7072760/meta-phone-screening-by-anonymous_user-4pxr/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q15">
+<div class="ordinal"><a href="#q15" aria-label="Link to question 15">Meta · 15 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you classify a full-form IPv4 or IPv6 string?</h2>
+<details><summary>Sample answer</summary><p>For IPv4 require four decimal groups in range 0–255 without redundant leading zeros. For uncompressed IPv6 require eight groups of one to four hexadecimal digits. Reject mixed separators and empty groups.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7298185/meta-phone-screening-experience-october-ajh8w/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q16">
+<div class="ordinal"><a href="#q16" aria-label="Link to question 16">Meta · 16 #</a><span class="kind guide">Interview guide</span></div>
+<h2>What is the longest uniform substring achievable with at most k replacements?</h2>
+<details><summary>Sample answer</summary><p>Maintain a sliding window and character frequencies. Its true replacement cost is width minus the largest count. Shrink until feasible and record the longest window. Recomputing the maximum is cheap for a fixed alphabet.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q17">
+<div class="ordinal"><a href="#q17" aria-label="Link to question 17">Meta · 17 #</a><span class="kind guide">Interview guide</span></div>
+<h2>Can one deletion make a string palindromic?</h2>
+<details><summary>Sample answer</summary><p>Move inward while endpoints match. At the first mismatch, test the remaining substring after skipping either endpoint. Any single successful deletion must resolve that first disagreement.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q18">
+<div class="ordinal"><a href="#q18" aria-label="Link to question 18">Meta · 18 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How would you group anagrams without comparing every pair?</h2>
+<details><summary>Sample answer</summary><p>Use a sorted character sequence as the grouping key. For a fixed small alphabet a frequency tuple avoids sorting. Specify normalization of case and spaces before generating keys.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q19">
+<div class="ordinal"><a href="#q19" aria-label="Link to question 19">Meta · 19 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How do you validate several kinds of nested brackets?</h2>
+<details><summary>Sample answer</summary><p>Push the expected closer for each opener. Each closing symbol must match the stack top. Reject an empty pop or any leftover expectation. Equal counts cannot detect crossed pairs.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/blogs/tech/facebook-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<article id="q20">
+<div class="ordinal"><a href="#q20" aria-label="Link to question 20">Meta · 20 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you report duplicate names across nested folders?</h2>
+<details><summary>Sample answer</summary><p>Traverse folders iteratively. Count filenames independently of their full paths and emit a name when its count reaches two. Clarify whether two different paths with identical basenames qualify.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7298185/meta-phone-screening-experience-october-ajh8w/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Meta</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/meta-intervals">Arrays and intervals ↗</a><a class="guide-link" href="/en/questions/meta-graphs">Trees and graph traversal ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/meta">← Meta questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,302 @@
+{
+  "name": "Uber",
+  "slug": "uber",
+  "intro": "Turn dispatch, delivery and scheduling scenarios into graphs, intervals and state transitions. Separate the algorithmic objective from the outcome a rider, driver or merchant would notice.",
+  "sources": [
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7647484/uber-sde-i-interview-experience-feb-2026-snr8/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7217970/uber-sde2-interview-experience-us-offer-hfj64/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7270594/usa-uber-swe-ii-backend-interview-by-mat-wibz/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7578312/uber-interview-experience-oa-and-phone-s-z9hr/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8351633/uber-interview-experience-october-2025-r-y75m/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8396093/uber-2027-swe-intern-oa-experience-by-ra-4t3x/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7605181/how-i-got-a-6-month-sde-internship-ppo-a-qofy/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7182332/uber-sde-2-interview-experience-l4-banga-fd1d/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6770968/uber-l4-bangalore-offer-by-10399vk-c73t/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8520134/uber-new-grad-sde-phone-screen-usa-first-k57o/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6300303/uber-usa-onsite-technical-problems-by-an-idac/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7684685/uber-sde-1-interview-exp-by-anonymous_us-zcbu/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7706639/uber-l4-sde-2-interview-experience-offer-r0k1/",
+      "year": 2026
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/blogs/product-manager/uber-product-manager-interview"
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "graphs",
+      "title": "Graphs and connectivity",
+      "questions": [
+        {
+          "id": 1,
+          "question": "When do shared rides first connect every user indirectly?",
+          "answer": "Sort ride events chronologically. Union the participants and maintain the number of distinct components. The first event reducing the count to one supplies the timestamp. Ignore repeated edges.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "How do ride cancellations change the connectivity algorithm?",
+          "answer": "Ordinary union-find cannot split a component. For known events, index each edge's active intervals in a time segment tree. Traverse it with rollback union-find and undo changes on exit.",
+          "source": 1
+        },
+        {
+          "id": 3,
+          "question": "How can a sorted alien dictionary reveal character order?",
+          "answer": "Add every character as a vertex. The first difference between adjacent words yields one precedence edge. Reject a longer word before its exact prefix, then topologically sort and check for cycles.",
+          "source": 2
+        },
+        {
+          "id": 4,
+          "question": "How many delivery zones remain as restaurants open on a grid?",
+          "answer": "Make a newly opened cell its own component. For each occupied orthogonal neighbor, decrement the count only on a successful union. Duplicate openings have no effect.",
+          "source": 3
+        },
+        {
+          "id": 5,
+          "question": "Where should a signal start to reach every tree node fastest?",
+          "answer": "Find a diameter using two breadth-first searches and choose a middle vertex. For unit-time edges, the optimal completion time is half the diameter rounded up.",
+          "source": 4
+        },
+        {
+          "id": 6,
+          "question": "What is the longest tree path whose adjacent labels always differ?",
+          "answer": "In postorder, retain the two longest downward chains through differently labeled children. Combine them through the current node for a global candidate and return only the longer chain upward.",
+          "source": 5
+        }
+      ]
+    },
+    {
+      "slug": "optimization",
+      "title": "Search and optimization",
+      "questions": [
+        {
+          "id": 7,
+          "question": "When does the last truck leave a lane if collisions swap velocities?",
+          "answer": "For identical trucks whose identities do not matter, swapping velocities looks like passing through. Compute each unobstructed exit time from direction, distance and speed. Take the maximum.",
+          "source": 6
+        },
+        {
+          "id": 8,
+          "question": "How long can you wait before crossing a grid with spreading gas?",
+          "answer": "Compute gas arrival times by multi-source BFS. For a proposed delay, search for a route reaching cells before the gas. Feasibility decreases with delay, so binary search the largest safe value.",
+          "source": 7
+        },
+        {
+          "id": 9,
+          "question": "How do you find the nearest different decimal palindrome?",
+          "answer": "Mirror the leading half and its immediate neighbors. Include the all-nines and power-of-ten-plus-one boundaries for length changes. Exclude the input and break equal differences toward the smaller candidate.",
+          "source": 2
+        },
+        {
+          "id": 10,
+          "question": "How do you find the longest driver window with bounded value spread?",
+          "answer": "Keep decreasing maximum and increasing minimum deques of indices. Shrink the left edge while their front values differ too much. Each index enters and leaves each deque at most once.",
+          "source": 8
+        },
+        {
+          "id": 11,
+          "question": "How can you maximize points from k cards taken at either end?",
+          "answer": "Start with k cards from the left. Replace one left pick at a time with a right pick, updating the sum and keeping its maximum. This examines every split in O(k) time.",
+          "source": 9
+        },
+        {
+          "id": 12,
+          "question": "How do you minimize flight cost with at most k intermediate stops?",
+          "answer": "Use k plus one rounds of edge relaxation. Read only the previous round when computing the next, preventing extra flights in one pass. Retain earlier cheaper routes and return failure when unreachable.",
+          "source": 9
+        }
+      ]
+    },
+    {
+      "slug": "events",
+      "title": "State and event processing",
+      "questions": [
+        {
+          "id": 13,
+          "question": "Which visitor arrived earliest among those seen exactly once so far?",
+          "answer": "Count visits and enqueue each ID on its first appearance. Before answering, remove repeated IDs from the front. Each ID enters and leaves at most once, giving amortized constant work.",
+          "source": 10
+        },
+        {
+          "id": 14,
+          "question": "How many left-to-right scans restart dependent services?",
+          "answer": "Topologically process dependencies. A prerequisite at a lower index can finish in the same scan. A higher index forces another scan. Take the maximum required scan over parents and reject cycles.",
+          "source": 1
+        },
+        {
+          "id": 15,
+          "question": "How would you implement directory creation, navigation and current path in memory?",
+          "answer": "Give each directory a parent pointer and a child map. Resolve segments from root or the current node, handling dot and parent. Only commit a directory change after the whole path succeeds.",
+          "source": 1
+        },
+        {
+          "id": 16,
+          "question": "How would you serve millions of ratio queries over known equations?",
+          "answer": "Use weighted union-find storing the ratio of each node to its parent. Path compression multiplies ratios along the path. Divide two root-relative weights for connected variables and reject unknowns.",
+          "source": 11
+        },
+        {
+          "id": 17,
+          "question": "How few moves must change so adjacent players around a circle differ?",
+          "answer": "Try each of three initial moves. For each next position retain the lowest cost per move from different previous moves. Exclude final moves equal to the first, then minimize across runs.",
+          "source": 12
+        },
+        {
+          "id": 18,
+          "question": "Each tap covers a known radius around its position. How few taps can water the entire garden interval?",
+          "answer": "Turn each tap into its clipped interval and sort by left endpoint. Among intervals beginning before or at the covered frontier, select the farthest reach. If nothing extends coverage, report failure.",
+          "source": 9
+        }
+      ]
+    },
+    {
+      "slug": "services",
+      "title": "Service and object design",
+      "questions": [
+        {
+          "id": 19,
+          "question": "How would you rank restaurants near a rider with a tight latency budget?",
+          "answer": "Fetch nearby candidates from a spatial index, remove unavailable restaurants, then rank using delivery estimates and preferences. Cache region-level candidates and compute user-specific features only for the shortlist.",
+          "source": 2
+        },
+        {
+          "id": 20,
+          "question": "How do you prevent two simultaneous reservations for one room?",
+          "answer": "Find the insertion point in a room's sorted schedule and check neighboring intervals. Repeat the check inside a per-room transaction or enforce overlap exclusion in storage. Return alternatives on conflict.",
+          "source": 3
+        },
+        {
+          "id": 21,
+          "question": "How would a concurrent circuit breaker limit requests after a threshold?",
+          "answer": "Update a windowed counter atomically. Open the breaker at the defined threshold, reject work during cooldown and admit bounded probes in half-open state. Ignore late outcomes from older generations.",
+          "source": 13
+        },
+        {
+          "id": 22,
+          "question": "How would you find which train occupied a platform at a specific time?",
+          "answer": "Store nonoverlapping intervals per platform and a reverse index per train. Find the latest start at or before the query and check its exclusive end. Update both indexes in one operation.",
+          "source": 8
+        },
+        {
+          "id": 23,
+          "question": "How would you model a parking lot with different vehicle sizes?",
+          "answer": "Separate spaces, vehicles, tickets and allocation rules. Reserve a compatible space atomically, issue one ticket and make ticket closure idempotent so duplicate exits cannot release a newly occupied spot.",
+          "source": 9
+        },
+        {
+          "id": 24,
+          "question": "How would a publish-subscribe queue preserve processing order?",
+          "answer": "Agree on an ordering key, serialize appends per partition and track each subscriber's offset separately. A failed delivery blocks later work for that key until retry or an explicit skip decision.",
+          "source": 5
+        }
+      ]
+    },
+    {
+      "slug": "marketplace",
+      "title": "Marketplace product decisions",
+      "questions": [
+        {
+          "id": 25,
+          "question": "What must change when a delivery marketplace adds groceries?",
+          "answer": "Inventory varies by store and customers need substitution preferences. Start with a small catalog, measure item fill rate and picking time, and include store labor in delivery estimates.",
+          "source": 14
+        },
+        {
+          "id": 26,
+          "question": "How could Uber Eats increase revenue per basket?",
+          "answer": "Test relevant side dishes after a main item is chosen. Compare incremental revenue per eligible session, checkout completion and cancellations. A higher average order can hide lost small orders.",
+          "source": 14
+        },
+        {
+          "id": 27,
+          "question": "Should the platform offer cars to potential drivers?",
+          "answer": "Pilot through a rental partner in one supply-constrained area. Compare incremental completed trips, driver earnings after rent, vehicle utilization and operational costs before committing to a fleet.",
+          "source": 14
+        },
+        {
+          "id": 28,
+          "question": "How would you reduce cancellations after matching?",
+          "answer": "Separate cancellations by actor, wait time and pickup location. If pickup confusion dominates, test a shared meeting pin. Measure completed rides per request and watch driver waiting time.",
+          "source": 14
+        },
+        {
+          "id": 29,
+          "question": "How would you match riders and drivers during a rush?",
+          "answer": "Build feasible pairs from pickup time and vehicle requirements. Compare a short batch assignment with immediate matching. Track wait-time tails and drivers left idle across neighborhoods.",
+          "source": 14
+        },
+        {
+          "id": 30,
+          "question": "How should pickup work after a stadium event?",
+          "answer": "Create signed pickup zones with walking directions and queue positions. Coordinate arrivals with venue exits. Track successful pickups, driver dwell time and the number of riders walking to the wrong zone.",
+          "source": 14
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account · OfferWinner</title><link rel="stylesheet" href="/web-login.css"><script defer src="/web-login.js"></script></head>
+<body><main><header><b>OW</b>OfferWinner</header><h1>Sign in</h1>
+<form data-return-path="/my-account"><label>Email<input name="email" type="email" maxlength="254" autocomplete="username" required></label>
+<label id="market" hidden>Purchase market / 购买地区
+<select name="market"><option value="cn">中国大陆 · CNY · 20 分钟</option><option value="intl">International · USD · 30 min</option></select>
+<small>Fixed at registration · 注册后切换语言不会更改地区</small></label>
+<label id="referral" hidden>Referral code (optional)<input name="referral" maxlength="16"></label>
+<label id="code" hidden>Email reset code<input name="code" maxlength="128" autocomplete="one-time-code"></label>
+<label id="password"><span>Password</span><input name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required></label>
+<button id="submit">Sign in</button></form><p id="status" role="status"></p>
+<nav><a href="#login">Sign in</a><a href="#register">Create account</a><a href="#request-reset">Forgot password?</a><a href="#reset-password">Enter reset code</a></nav>
+</main></body></html>

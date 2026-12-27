@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>管理后台 · OfferWinner</title>
+  <link rel="stylesheet" href="/site/admin.css">
+  <script defer src="/site/access-time.js"></script>
+  <script defer src="/site/admin.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/my-account" aria-label="OfferWinner 我的账号">OfferWinner</a>
+    <nav id="admin-nav" aria-label="管理栏目" hidden>
+      <button id="show-users" type="button" aria-pressed="true"><span class="nav-icon icon-user" aria-hidden="true"></span>用户管理</button>
+      <button id="show-usage" type="button" aria-pressed="false"><span class="nav-icon icon-record" aria-hidden="true"></span>使用记录</button>
+      <button id="show-tickets" type="button" aria-pressed="false"><span class="nav-icon icon-ticket" aria-hidden="true"></span>工单管理<span id="ticket-count" hidden></span></button>
+      <button id="show-audit" type="button" aria-pressed="false"><span class="nav-icon icon-audit" aria-hidden="true"></span>操作审计</button>
+      <button id="show-channels" type="button" aria-pressed="false">渠道统计</button>
+      <button id="show-partners" type="button" aria-pressed="false">佣金结算</button>
+      <button id="show-model" type="button" aria-pressed="false">模型设置</button>
+    </nav>
+  </aside>
+  <main class="shell">
+    <h1 id="page-title">管理后台</h1>
+    <p id="session-status" role="status">正在验证管理员会话…</p>
+    <form id="verify" class="panel verify" hidden>
+      <h2>管理员二次验证</h2>
+      <p>输入验证器应用中当前的六位验证码。</p>
+      <label>验证码<input name="code" type="text" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="one-time-code" required></label>
+      <button class="primary" type="submit">进入后台</button>
+    </form>
+    <div id="workspace" hidden>
+      <section id="tickets" hidden aria-label="工单管理">
+        <div class="ticket-toolbar"><span id="ticket-feedback" role="status"></span><button id="ticket-refresh">↻ 刷新</button></div>
+        <div class="panel inbox">
+          <div class="ticket-browser">
+            <form id="ticket-search"><input type="search" id="ticket-query" maxlength="254" placeholder="搜索邮箱或工单号" aria-label="搜索邮箱或工单号"><button>搜索</button></form>
+            <div id="ticket-tabs"></div>
+            <div id="ticket-list"></div>
+            <div id="ticket-pages"></div>
+          </div>
+          <div id="thread-empty">选择工单查看对话</div>
+          <section id="thread" hidden aria-label="工单详情">
+            <div class="ticket-line">
+              <h2 id="ticket-title"></h2>
+              <select id="ticket-state" aria-label="修改工单状态">
+                <option value="open">待处理</option><option value="in_progress">处理中</option><option value="resolved">已解决</option>
+              </select>
+            </div>
+            <div class="ticket-line"><span id="ticket-meta"></span><button id="ticket-user">查看用户 ↗</button></div>
+            <div id="ticket-history"></div>
+            <form id="ticket-compose">
+              <textarea id="ticket-message" required maxlength="1000" rows="4" aria-label="回复内容" placeholder="输入回复内容…"></textarea>
+              <div class="ticket-line"><label><input type="checkbox" id="ticket-resolve">回复后标记为已解决</label><button class="primary" id="ticket-send">发送回复</button></div>
+            </form>
+          </section>
+        </div>
+      </section>
+      <section id="channels" hidden>
+        <div class="panel">
+          <div class="section-heading">
+            <h2>渠道表现</h2>
+            <label>统计周期<select id="channel-days"><option value="1">今天</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option></select></label>
+            <label>分组<select id="channel-group"><option value="source">按平台</option><option value="campaign">按平台和活动</option></select></label>
+            <button id="channel-refresh" type="button">刷新数据</button>
+          </div>
+          <p id="channel-state" role="status" class="muted"></p>
+          <input id="traffic-mode" type="hidden" value="human">
+          <div id="traffic-split" aria-label="流量分类"></div>
+          <p class="muted" id="traffic-note"></p>
+          <div id="channel-totals"></div>
+          <section class="trend-panel">
+            <div class="section-heading">
+              <h3>每日趋势</h3>
+              <label>趋势指标<select id="traffic-metric"><option value="views">浏览量</option><option value="visits">访问次数</option><option value="uv">独立访客</option><option value="downloads">下载次数</option></select></label>
+            </div>
+            <div id="traffic-chart"></div>
+            <details><summary>每日明细</summary><div class="partner-scroll" id="traffic-days"></div></details>
+          </section>
+          <h3>渠道明细</h3>
+          <div class="partner-scroll">
+            <table id="channel-table" aria-label="各渠道转化与收入">
+              <thead><tr><th>平台</th><th>访问次数</th><th>浏览量</th><th>独立访客</th><th>下载次数</th><th>注册人数</th><th>参与推广人数</th><th>付费人数</th><th>收入 USD</th><th>收入 CNY</th></tr></thead>
+              <tbody id="channel-rows"></tbody>
+            </table>
+          </div>
+          <div class="insight-columns">
+            <section><h3>访客国家和地区</h3><div class="partner-scroll" id="traffic-regions"></div>
+              <small>按会话首次请求的网络出口估算，代理或 VPN 可能造成偏差。<a href="https://db-ip.com" rel="noopener noreferrer" target="_blank">IP Geolocation by DB-IP</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
+            </section>
+            <section><h3>疑似自动访问来源</h3><div class="partner-scroll" id="traffic-bots"></div>
+              <small>显示所选日期内全部自动流量，按请求标识归类。</small>
+            </section>
+          </div>
+          <section>
+            <h3>搜索引擎抓取监控</h3>
+            <p class="muted" id="crawl-note"></p>
+            <div class="partner-scroll" id="crawl-summary"></div>
+            <small>按请求标识分类。百度和头条搜索的 DNS 核验通过数仅计反向和正向解析均匹配的请求，核验可能延迟或失败。头条按 Bytespider 统计，旧数据仍归入 AI 抓取工具。抓取不代表收录。</small>
+            <details>
+              <summary>每日抓取明细 · 每个引擎最近 50 条</summary>
+              <label>搜索引擎 <select id="crawl-engine"></select></label>
+              <div class="partner-scroll" id="crawl-details"></div>
+            </details>
+          </section>
+          <section><h3>热门页面 · 前 50</h3><div class="partner-scroll" id="traffic-pages"></div></section>
+          <section><h3>热门面试题 · 前 50</h3><div class="partner-scroll" id="traffic-questions"></div>
+            <small>按实际展开答案的会话数排序，同一会话反复展开同一题只计一次。</small>
+          </section>
+          <p class="muted" id="traffic-since"></p>
+          <details class="channel-notes"><summary>了解统计口径与测试排除</summary>
+            <p>按北京时间统计周期内各项事件。访问只计公开网页，同一浏览器在 30 分钟内连续浏览合并为一次访问，换渠道或跨日另计。刷新只增加浏览量。</p>
+            <p>优先使用推广链接的 utm_source，其次是来源网站。账号采用注册前 30 天内最近一次非直接来源，老账号采用首次可识别来源。有邀请码但没有站内来源时参考推广归因。跨设备、客户端注册或平台隐藏来源时，可能显示为直接访问或未归因。</p>
+            <p>参与推广为首次领取推广码。付费人数为期内有净实付订单的去重账号数，复购只增加收入。按成交日扣除已入账退款，美元为税前金额，未扣渠道佣金、支付手续费。未同步的退款不在内。</p>
+            <p>标识为爬虫、预览或脚本的请求，以及同一会话 60 秒内浏览至少 20 页的访问归入疑似爬虫。其余归入疑似真人，可能有误判。旧会话只能按总时长和浏览量估算，过去已过滤的爬虫无法补回。</p>
+            <p>UV 按浏览器统计，清除 Cookie 或换设备会重复。自动访问按每日临时标识估算。各天与各渠道的 UV 不可直接相加。Google、Bing 为来源或渠道标签，Googlebot、Bingbot 为请求自报身份。</p>
+            <p>下载次数按官网 Windows 普通下载请求或加速下载启动计数，不含分片、续传和自动更新。校验通过不代表已安装。历史未记录地区显示为未知。地区按网络出口估算。</p>
+            <p>自动忽略管理账号、通过后台验证的浏览器、预取请求和带隐私退出信号的访问。在用户管理中可排除测试账号。匿名测试请先打开下方测试链接，当前浏览器会话不计入统计，使用 ow_test=0 可退出临时测试模式。</p>
+          </details>
+        </div>
+        <section class="panel">
+          <h2>生成渠道链接</h2>
+          <p class="muted">每个平台使用独立链接。活动代号可区分不同帖子，请勿填写个人信息。此链接用于统计，不替代个人邀请码。</p>
+          <div class="channel-form">
+            <label>推广平台<select id="channel-platform"></select></label>
+            <label>落地页<select id="channel-page">
+              <option value="/en/affiliate">英文推广计划</option><option value="/en">英文首页</option>
+              <option value="/en/questions">英文面试题库</option><option value="/en/pricing">英文定价</option>
+              <option value="/affiliate">中文推广计划</option><option value="/zh">中文首页</option>
+              <option value="/questions">中文题库</option><option value="/pricing">中文定价</option>
+            </select></label>
+            <label>活动代号（可选）<input id="channel-campaign" placeholder="earn01" maxlength="48" pattern="[a-zA-Z][a-zA-Z0-9_\-]{0,47}"></label>
+          </div>
+          <div class="channel-form">
+            <input aria-label="正式推广网址" id="channel-url" readonly>
+            <button id="copy-channel" class="primary" type="button">复制推广链接</button>
+            <button id="copy-internal" type="button">复制测试链接</button>
+          </div>
+          <p id="channel-feedback" role="status"></p>
+        </section>
+      </section>
+      <section id="partners" class="panel" hidden>
+        <div class="section-heading"><h2>推广订单与提现</h2><label>结算市场<select id="ledger-currency"><option value="CNY">国内 · CNY</option><option value="USD">海外 · USD</option></select></label><button id="refresh-partners" type="button">刷新账本</button></div>
+        <p>国内订单请在用户管理中核对微信流水后开通，海外由 Paddle 查单确认。推荐订单按扣除退款后实付的 30% 计佣。提现须管理员手动审核，通过后请核对收款人，线下转账并登记回执。</p>
+        <p id="partner-status" role="status"></p>
+        <div id="partner-book"></div>
+      </section>
+      <section id="model" class="panel" aria-label="模型设置" hidden>
+        <p id="model-current"></p>
+        <form id="model-form" class="filters">
+          <label>托管回答模型<select id="model-choice" required disabled>
+            <option value="">请选择模型</option>
+            <option value="deepseek-flash">DeepSeek Flash（deepseek-flash）</option>
+            <option value="deepseek-v4-pro">DeepSeek V4 Pro（deepseek-v4-pro）</option>
+            <option value="gpt-6.3-astra">GPT-6.3 Astra（gpt-6.3-astra）</option>
+            <option value="gpt-6.2-astra">GPT-6.2 Astra（gpt-6.2-astra）</option>
+            <option value="gpt-6.2-sol">GPT-6.2 Sol（gpt-6.2-sol）</option>
+          </select></label>
+          <button class="primary" id="save-model" type="submit" disabled>保存并生效</button>
+        </form>
+        <p>保存后，新发起的面试回答和字幕翻译将使用所选模型。</p>
+        <p id="model-status" class="status" role="status"></p>
+      </section>
+      <section id="users" class="panel" aria-label="用户列表">
+        <form id="user-search" class="filters">
+          <label class="search"><span class="visually-hidden">搜索邮箱或用户 ID</span><input name="q" type="search" placeholder="搜索邮箱或用户 ID" maxlength="254"></label>
+          <label><span class="visually-hidden">期限状态</span><select name="status">
+            <option value="">全部状态</option><option value="inactive">未开通</option>
+            <option value="active">有效</option><option value="expiring">7 天内到期</option>
+            <option value="expired">已到期</option>
+          </select></label>
+          <button type="submit" class="primary">搜索</button>
+        </form>
+        <p id="users-status" class="status" role="status"></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">用户邮箱</th><th scope="col">状态</th><th scope="col">到期时间</th><th scope="col">最近使用</th></tr></thead>
+          <tbody id="users-rows"></tbody>
+        </table></div>
+        <div id="users-pages" class="pagination" hidden></div>
+      </section>
+      <section id="detail" aria-labelledby="detail-title" hidden>
+        <div class="section-heading">
+          <h2 id="detail-title" tabindex="-1"></h2><span id="detail-status" class="badge"></span>
+        </div>
+        <div class="panel account-panel">
+          <h3>账号与期限</h3>
+          <div class="account-meta">
+            <p>余额或到期时间 <strong id="detail-expiry"></strong> <span class="muted">北京时间</span></p>
+            <p class="muted" id="detail-access"></p>
+          </div>
+          <label class="channel-user"><input type="checkbox" id="channel-exclude">内部测试账号 · 排除渠道统计</label>
+          <p id="channel-user-status" class="muted" role="status"></p>
+          <form id="partner-sale" hidden>
+            <h3>国内小时包 · <span id="partner-code"></span></h3>
+            <div class="filters">
+              <label>微信支付流水<input name="payment" required pattern="[a-zA-Z0-9_\-]{6,64}" autocomplete="off"></label>
+              <label>套餐<select name="hours"><option value="1">1 小时</option><option value="5" selected>5 小时</option><option value="10">10 小时</option></select></label>
+              <label>实收金额（元）<input name="amount" required type="number" min="0.01" step="0.01" value="98" readonly></label>
+              <button type="submit" class="primary">核款充值</button>
+            </div>
+            <p>推荐订单自动分佣 30%。下方按天授权仅用于期限调整，请勿重复开通。</p>
+          </form>
+          <form id="adjust" class="filters">
+            <fieldset class="choices">
+              <legend class="visually-hidden">期限操作</legend>
+              <label><input type="radio" name="choice" value="7" checked><span>+7 天</span></label>
+              <label><input type="radio" name="choice" value="30"><span>+30 天</span></label>
+              <label><input type="radio" name="choice" value="custom"><span>自定义</span></label>
+              <label><input type="radio" name="choice" value="set"><span>指定到期时间</span></label>
+            </fieldset>
+            <label id="days-label" hidden><span class="visually-hidden">增加天数</span><input name="days" placeholder="增加天数" type="number" min="1" max="3650" step="1" disabled></label>
+            <label id="expiry-label" hidden><span class="visually-hidden">到期时间（北京时间）</span><input name="expiry" type="datetime-local" disabled></label>
+            <label class="reason"><span class="visually-hidden">操作原因</span><input name="reason" placeholder="填写操作原因" type="text" maxlength="300" required></label>
+            <button class="primary" type="submit">预览变更</button>
+          </form>
+          <p id="expiry-preview" class="expiry-preview" aria-live="polite"></p>
+          <button id="end-access" class="text-action danger" type="button">立即结束授权</button>
+          <p id="adjust-status" class="status" role="status"></p>
+        </div>
+        <div id="detail-grid" class="detail-grid">
+          <section id="usage" class="panel data-panel" aria-labelledby="usage-title">
+            <h3 id="usage-title">近 7 天使用</h3>
+            <p id="usage-user" class="muted" hidden></p>
+            <div id="usage-summary" class="metrics"></div>
+            <p id="usage-breakdown" class="status"></p>
+            <form id="usage-filter" class="filters">
+              <label><span class="visually-hidden">统计范围</span><select name="range"><option value="7">最近 7 天</option><option value="30">最近 30 天</option><option value="custom">自定义日期</option></select></label>
+              <label data-custom-date hidden>起始日期<input name="start" type="date" disabled></label>
+              <label data-custom-date hidden>结束日期<input name="end" type="date" disabled></label>
+              <button type="submit">查询</button>
+            </form>
+            <p id="usage-since" class="status"></p>
+            <p id="usage-status" class="status" role="status"></p>
+            <div class="table-wrap"><table>
+              <thead><tr><th scope="col">开始时间</th><th scope="col">功能</th><th scope="col">结果</th><th scope="col">语音连接时长</th></tr></thead>
+              <tbody id="usage-rows"></tbody>
+            </table></div>
+            <div id="usage-pages" class="pagination" hidden></div>
+          </section>
+          <section class="panel data-panel" aria-labelledby="recent-title">
+            <div class="section-heading"><h3 id="recent-title">最近变更</h3><button id="user-audit" class="text-action" type="button">查看审计</button></div>
+            <p id="recent-status" class="status" role="status"></p>
+            <div class="table-wrap"><table>
+              <thead><tr><th scope="col">变更内容</th><th scope="col">时间</th></tr></thead>
+              <tbody id="recent-rows"></tbody>
+            </table></div>
+          </section>
+        </div>
+      </section>
+      <div id="usage-view" hidden></div>
+      <section id="audit" class="panel" aria-labelledby="audit-title" hidden>
+        <h2 id="audit-title" class="visually-hidden">操作审计查询</h2>
+        <form id="audit-filter" class="filters">
+          <label>目标邮箱或用户 ID<input name="target" type="search" maxlength="254"></label>
+          <label>管理员邮箱<input name="actor" type="email" maxlength="254"></label>
+          <label>记录范围<select name="range"><option value="7">最近 7 天</option><option value="30">最近 30 天</option><option value="custom">自定义日期</option></select></label>
+          <label data-custom-date hidden>起始日期<input name="start" type="date" disabled></label>
+          <label data-custom-date hidden>结束日期<input name="end" type="date" disabled></label>
+          <button type="submit" class="primary">查询审计</button>
+        </form>
+        <p id="audit-status" class="status" role="status"></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">时间</th><th scope="col">管理员</th><th scope="col">用户</th><th scope="col">操作</th><th scope="col">原到期</th><th scope="col">新到期</th><th scope="col">原因</th></tr></thead>
+          <tbody id="audit-rows"></tbody>
+        </table></div>
+        <div id="audit-pages" class="pagination" hidden></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="receipt-dialog" aria-labelledby="receipt-title" aria-describedby="receipt-target receipt-help">
+    <form id="receipt-form">
+      <h2 id="receipt-title">登记转账回执</h2>
+      <p id="receipt-target"></p>
+      <p id="receipt-help" class="muted">请核对收款人和金额。此处仅登记已完成的转账，不会发起付款。</p>
+      <label>转账流水号
+        <input id="receipt-number" required maxlength="64" autocomplete="off" spellcheck="false"
+               placeholder="6–64 位字母、数字、下划线或短横线" aria-describedby="receipt-status" autofocus>
+      </label>
+      <p id="receipt-status" class="status" role="status"></p>
+      <div class="dialog-actions">
+        <button id="receipt-cancel" type="button">取消</button>
+        <button id="receipt-save" class="primary" type="submit">确认登记</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <div>
+      <h2 id="confirm-title">确认期限变更</h2>
+      <p id="confirmation-target"></p>
+      <dl><dt>原到期时间</dt><dd id="confirmation-before"></dd><dt>新到期时间</dt><dd id="confirmation-after"></dd></dl>
+      <p id="confirmation-reason"></p>
+      <div class="dialog-actions">
+        <button id="cancel-adjust" type="button" autofocus>返回</button><button id="save-adjust" class="primary" type="button">确认提交</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

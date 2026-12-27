@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect x="40" y="40" width="944" height="944" rx="216" fill="#fffef8"/>
+  <defs><linearGradient id="offerwinner"><stop stop-color="#00735c"/><stop offset=".5" stop-color="#21c596"/><stop offset="1" stop-color="#006951"/></linearGradient></defs>
+  <g transform="translate(112 292) scale(20)">
+    <path fill="url(#offerwinner)" d="M0 2h9l6 11L21 2h8L19 20h-9zM18 2h9l3 6 3-6h7l-9 18h-4z"/>
+  </g>
+</svg>

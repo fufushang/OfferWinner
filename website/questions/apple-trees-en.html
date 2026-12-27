@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple Interview Questions · Trees and selection | OfferWinner</title>
+<meta name="description" content="6 Apple questions on trees and selection with sources and sample answers. How would you merge k ascending linked lists?">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Apple Interview Questions · Trees and selection">
+<meta property="og:description" content="6 Apple questions on trees and selection with sources and sample answers. How would you merge k ascending linked lists?">
+<link rel="stylesheet" href="/site/product.css">
+<link rel="stylesheet" href="/site/questions.css">
+<link rel="stylesheet" href="/site/guides.css">
+<script defer src="/site/guides.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="/en/questions/apple-trees">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "/overview#organization",
+      "name": "OfferWinner",
+      "url": "/overview"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "/overview#software",
+      "name": "OfferWinner",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "/downloads/windows-setup.exe",
+      "publisher": {
+        "@id": "/overview#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "/en/questions/apple-trees#page",
+      "url": "/en/questions/apple-trees",
+      "inLanguage": "en",
+      "name": "Apple Interview Questions · Trees and selection | OfferWinner",
+      "description": "6 Apple questions on trees and selection with sources and sample answers. How would you merge k ascending linked lists?",
+      "publisher": {
+        "@id": "/overview#organization"
+      },
+      "headline": "Apple Interview Questions · Trees and selection",
+      "author": {
+        "@id": "/overview#organization"
+      },
+      "isPartOf": {
+        "@id": "/en/questions/apple#page"
+      },
+      "articleSection": "Trees and selection",
+      "citation": [
+        "https://leetcode.com/discuss/post/7276464/apple-interview-experience-by-nullp0inte-n7du/",
+        "https://leetcode.com/discuss/post/7291518/apple-phone-screen-by-anonymous_user-pe59/",
+        "https://leetcode.com/discuss/post/8385857/random-country-generator-with-population-2cyy/",
+        "https://leetcode.com/discuss/post/7380999/apple-swe-hyd-screening-by-debmalyapan53-4ql5/",
+        "https://leetcode.com/discuss/post/6579616/apple-ict3-full-stack-engineer-interview-si3q/",
+        "https://igotanoffer.com/en/advice/apple-software-engineer-interview"
+      ],
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "380 Interview Questions by Company",
+            "item": "/en/questions"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Apple Interview Questions",
+            "item": "/en/questions/apple"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Apple Interview Questions · Trees and selection",
+            "item": "/en/questions/apple-trees"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script defer src="/site/events.js"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bank-bar"><nav aria-label="Main navigation">
+<a class="brand" href="/en"><img src="/site/art/assistant.webp" alt="" width="30" height="30">OfferWinner</a>
+<a href="/en/questions">Questions</a><a href="/en/interview">Interviews</a><a href="/en/written">Coding</a>
+</nav></header>
+<main class="bank company-bank guide-page">
+<nav class="kicker" aria-label="Breadcrumb"><a href="/en/questions">All companies</a> / <a href="/en/questions/apple">Apple interviews</a></nav>
+<h1>Trees and selection</h1>
+<p class="intro">6 questions · Apple · Set 2 of 5</p>
+<p class="practice-note">Try an answer aloud before opening the example. The prompts are adapted from the linked sources. First-person examples are fictional.</p>
+<div class="practice-tools" hidden><button id="guide-timer" type="button">Start 60-second practice</button><span id="time-left" role="timer">1:00</span><button id="timer-reset" type="button">Reset</button><span id="timer-message" role="status"></span></div>
+<article id="q7">
+<div class="ordinal"><a href="#q7" aria-label="Link to question 7">Apple · 07 #</a><span class="kind report">Candidate report</span></div>
+<h2>How would you merge k ascending linked lists?</h2>
+<details><summary>Sample answer</summary><p>Push each nonempty head into a min-heap. Append the smallest node and push its successor. Break equal keys with a list index. N total nodes take O(N log k) time for k greater than one.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7276464/apple-interview-experience-by-nullp0inte-n7du/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q8">
+<div class="ordinal"><a href="#q8" aria-label="Link to question 8">Apple · 08 #</a><span class="kind report">Candidate report</span></div>
+<h2>Can a sorted singly linked list become a balanced search tree in linear time?</h2>
+<details><summary>Sample answer</summary><p>Count nodes, then build subtrees by size in inorder. Build the left half, consume the current list node as root and build the rest on the right. Advance a shared cursor once per node.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7291518/apple-phone-screen-by-anonymous_user-pe59/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q9">
+<div class="ordinal"><a href="#q9" aria-label="Link to question 9">Apple · 09 #</a><span class="kind report">Candidate report</span></div>
+<h2>How can you sample a country in proportion to population?</h2>
+<details><summary>Sample answer</summary><p>Build cumulative integer weights. Draw an integer uniformly from zero through total minus one and select the first cumulative weight strictly greater than the draw. A zero-weight country owns no interval.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/8385857/random-country-generator-with-population-2cyy/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2026 ↗</a></div></article>
+<article id="q10">
+<div class="ordinal"><a href="#q10" aria-label="Link to question 10">Apple · 10 #</a><span class="kind report">Candidate report</span></div>
+<h2>How do you count right-and-down paths with a sum divisible by k?</h2>
+<details><summary>Sample answer</summary><p>Store counts by remainder at each cell. Combine counts from above and left, shifting remainders by the current value. Initialize the origin once and read remainder zero at the destination.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/7380999/apple-swe-hyd-screening-by-debmalyapan53-4ql5/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q11">
+<div class="ordinal"><a href="#q11" aria-label="Link to question 11">Apple · 11 #</a><span class="kind report">Candidate report</span></div>
+<h2>Which dictionary words can you make from a bag of letters?</h2>
+<details><summary>Sample answer</summary><p>Traverse a dictionary trie with a frequency table. Consume a letter before descending and restore it on return. Emit terminal words even if letters remain, assuming shorter words are allowed.</p></details>
+<div class="attribution">Source · <a class="source" href="https://leetcode.com/discuss/post/6579616/apple-ict3-full-stack-engineer-interview-si3q/" target="_blank" rel="noopener noreferrer">LeetCode Discuss · 2025 ↗</a></div></article>
+<article id="q12">
+<div class="ordinal"><a href="#q12" aria-label="Link to question 12">Apple · 12 #</a><span class="kind guide">Interview guide</span></div>
+<h2>How does a lazy BST iterator produce the next smallest value?</h2>
+<details><summary>Sample answer</summary><p>Push the root's left spine. Pop one node on each request and push the left spine of its right subtree. Each node enters and leaves the stack once, with space proportional to height.</p></details>
+<div class="attribution">Source · <a class="source" href="https://igotanoffer.com/en/advice/apple-software-engineer-interview" target="_blank" rel="noopener noreferrer">IGotAnOffer ↗</a></div></article>
+<details class="method"><summary>How we source these questions</summary>
+<p>Candidate reports are personal accounts posted on LeetCode Discuss, Reddit or Nowcoder. Interview guides are secondary collections by IGotAnOffer or Hello Interview. Some reports were located through <a href="https://jugaldb.github.io/faang-interview-prep/" rel="noopener">FAANG Interview Prep</a>. A date beside a source refers to its publication year. Some sources require sign-in.</p>
+<p>OfferWinner paraphrases or translates each prompt and sometimes separates a follow-up from the original task. Company names identify the interview context. Employers have not verified this collection. Our English answers are illustrative, including any first-person stories. Use your own experience in interviews.</p></details>
+<h2>More from Apple</h2>
+<nav class="guide-grid"><a class="guide-link" href="/en/questions/apple-arrays">Arrays and strings ↗</a><a class="guide-link" href="/en/questions/apple-systems">Systems programming ↗</a></nav>
+<aside class="guide-cta"><div><h2>Practice with your own resume</h2><p>Enter a practice question in OfferWinner for Windows. Compare the suggested outline with your own answer and check every detail against your experience.</p></div><a href="/en#download">Download for Windows ↓</a></aside>
+<footer><a href="/en/questions/apple">← Apple questions</a><a href="/en/pricing">Plans and pricing</a></footer>
+</main>
+<footer class="footer"><div class="wrap policy-links"><a href="/en/terms">Terms of Service</a><a href="/en/privacy-policy">Privacy Policy</a><a href="/en/refund-policy">Refund Policy</a><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join our Discord</a><a href="mailto:support-en@example.invalid">support-en@example.invalid</a></div></footer>
+</body>
+</html>

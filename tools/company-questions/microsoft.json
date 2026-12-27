@@ -1,0 +1,419 @@
+{
+  "name": "Microsoft",
+  "slug": "microsoft",
+  "intro": "Move from array invariants to application design and team decisions. Try explaining a version conflict to an engineer first, then explain its effect on a release to a manager.",
+  "sources": [
+    {
+      "publisher": "Reddit · r/csMajors",
+      "type": "report",
+      "url": "https://www.reddit.com/r/csMajors/comments/1wq4inb/microsoft_swe_intern_interview_what_to_expect/"
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8526095/my-microsoft-on-campus-internship-interv-epi9/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/8464067/microsoft-on-campus-oa-swe-intern-2027-b-t5ue/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7495317/microsoft-interview-experience-swe-gener-0cqi/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7361123/microsoft-interview-experience-sde-1-l60-ev95/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7606563/microsoft-l60-interview-experience-by-an-s89w/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6331043/microsoft-swe-internship-interview-exper-sv0y/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6456363/microsoft-oa-sde-2-redmond-by-anonymous_-0h0l/",
+      "year": 2025
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7516846/microsoft-sde-2-usa-by-akshithasudini-6sjr/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/6563980/microsoft-l60-interview-experience-benga-kw4i/"
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/blogs/tech/microsoft-engineering-manager-interview"
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7563238/microsoft-sde2-interview-experience-offe-cpo7/",
+      "year": 2026
+    },
+    {
+      "publisher": "LeetCode Discuss",
+      "type": "report",
+      "url": "https://leetcode.com/discuss/post/7460178/microsoft-sde-intern-interview-experienc-42vu/",
+      "year": 2026
+    },
+    {
+      "publisher": "IGotAnOffer",
+      "type": "guide",
+      "url": "https://igotanoffer.com/en/advice/microsoft-behavioral-interview"
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "sequences",
+      "title": "Sequences and search",
+      "questions": [
+        {
+          "id": 1,
+          "question": "How do you keep the smallest k distinct values with limited memory?",
+          "answer": "Keep a max-heap and a membership set for its current values. Ignore duplicates. When full, replace the maximum only with a smaller candidate. Reject negative k and define behavior when too few values exist.",
+          "source": 1
+        },
+        {
+          "id": 2,
+          "question": "How do you simulate asteroids moving in opposite directions?",
+          "answer": "Maintain surviving asteroids in a stack. A negative arrival can collide only with a positive top. Pop smaller opponents repeatedly, destroy both on equality and keep an unopposed survivor.",
+          "source": 2
+        },
+        {
+          "id": 3,
+          "question": "Which ordering maximizes the number of positive prefix sums?",
+          "answer": "Sort descending. For every prefix length the largest values give the maximum possible sum at that length. Count strictly positive running sums using a wide integer.",
+          "source": 3
+        },
+        {
+          "id": 4,
+          "question": "How do you count palindromic substrings including overlaps?",
+          "answer": "Expand from each odd and even center. Every successful expansion contributes one occurrence. For aaa the three single letters, two pairs and full string contribute six.",
+          "source": 4
+        },
+        {
+          "id": 5,
+          "question": "What is the longest safe substring if one blocker is allowed?",
+          "answer": "Count blockers inside a sliding window. Advance the left edge until at most one remains, then update the best width. A zero-blocker version simply resets after each blocker.",
+          "source": 5
+        },
+        {
+          "id": 6,
+          "question": "What is the smallest common heater radius covering all houses?",
+          "answer": "Sort heater positions. For each house, binary search the first heater to its right and compare with the predecessor. The largest nearest-heater distance determines the radius.",
+          "source": 6
+        },
+        {
+          "id": 7,
+          "question": "How would you find the median of two sorted arrays in logarithmic time?",
+          "answer": "Binary search a split in the shorter array and derive the other split to balance the halves. Adjust until both left boundaries fit below the opposite right boundaries. Handle empty sides with sentinels.",
+          "source": 7
+        },
+        {
+          "id": 8,
+          "question": "How many adjacent swaps bring all red balls together?",
+          "answer": "List red positions and subtract each position's zero-based rank. Consecutive targets then share a common offset. Choose the median adjusted position and sum absolute deviations from it.",
+          "source": 8
+        },
+        {
+          "id": 9,
+          "question": "Which letters have every lowercase occurrence before every uppercase occurrence?",
+          "answer": "Track the last lowercase and first uppercase index of each letter. Count only letters present in both cases whose last lowercase index is smaller than their first uppercase index.",
+          "source": 8
+        },
+        {
+          "id": 10,
+          "question": "How do you maximize a positive number by replacing at most k digits with 5?",
+          "answer": "Scan from the most significant digit. Replace digits below five while budget remains and skip larger or equal digits. An earlier improvement outweighs every possible change to later places.",
+          "source": 8
+        }
+      ]
+    },
+    {
+      "slug": "trees",
+      "title": "Trees, matrices and heaps",
+      "questions": [
+        {
+          "id": 11,
+          "question": "How do you test whether a tree has equally many A and B nodes without a helper function?",
+          "answer": "Use an explicit stack. Add one for A and subtract one for B while pushing children. A final balance of zero means equal counts. Clarify how other labels should be treated.",
+          "source": 1
+        },
+        {
+          "id": 12,
+          "question": "Can a word be traced through adjacent cells without reusing a position?",
+          "answer": "Start at each matching first letter. Mark the cell while exploring four neighbors for the next character, then restore it before returning. A character-count check can rule out impossible inputs early.",
+          "source": 2
+        },
+        {
+          "id": 13,
+          "question": "Do pairwise race results determine a unique finishing order?",
+          "answer": "Create directed precedence edges and run a topological sort. A cycle means contradictory results. Multiple available runners at one step imply ambiguity. A unique ordering identifies both endpoints.",
+          "source": 2
+        },
+        {
+          "id": 14,
+          "question": "How do you recursively copy nodes with arbitrary links and cycles?",
+          "answer": "Create and memoize the clone before following any outgoing links. Reuse a recorded clone whenever a cycle revisits it. This preserves object identity even when two links reach the same target.",
+          "source": 4
+        },
+        {
+          "id": 15,
+          "question": "How would you remove a node with two children from a search tree?",
+          "answer": "Find its inorder successor in the right subtree. Move the successor's key and associated value into place, then remove the successor from its previous position. Preserve its possible right child.",
+          "source": 9
+        },
+        {
+          "id": 16,
+          "question": "How does a clockwise image rotation extend to an m-by-n rectangle?",
+          "answer": "Allocate an n-by-m result. Map input row r and column c to output row c and column m−1−r. A square-only diagonal swap cannot directly handle the changed shape.",
+          "source": 10
+        },
+        {
+          "id": 17,
+          "question": "How would you encode a tree with a variable number of children?",
+          "answer": "Write each value with its child count in preorder. Read one node and recursively consume exactly its declared number of children. Reject incomplete streams and excess trailing nodes.",
+          "source": 11
+        },
+        {
+          "id": 18,
+          "question": "How does in-place heap sort produce ascending output?",
+          "answer": "Build a max heap, swap its root with the last active element and shrink the heap. Restore the root invariant after each swap. The sorted suffix grows in O(n log n) total time.",
+          "source": 7
+        },
+        {
+          "id": 19,
+          "question": "How long can a subsequence be if consecutive letters differ by at most k alphabet positions?",
+          "answer": "Maintain the best length ending at each letter. For a new character take one plus the maximum over allowed predecessor letters. Update only its own slot and retain the global best.",
+          "source": 7
+        },
+        {
+          "id": 20,
+          "question": "How can you locate the inorder successor of a BST node?",
+          "answer": "If it has a right subtree, take that subtree’s leftmost node. Otherwise walk from the root, remembering the last ancestor where the search went left. The maximum node has no successor.",
+          "source": 11
+        }
+      ]
+    },
+    {
+      "slug": "services",
+      "title": "Services and application design",
+      "questions": [
+        {
+          "id": 21,
+          "question": "How would you implement a calendar that rejects conflicting bookings?",
+          "answer": "Store disjoint intervals ordered by start. Check the predecessor's end and successor's start before insertion. Use half-open intervals so a new meeting can begin exactly when another ends.",
+          "source": 9
+        },
+        {
+          "id": 22,
+          "question": "What is the peak number of simultaneously active sessions?",
+          "answer": "Accumulate plus one at starts and minus one at ends in a sorted map. Combine deltas at identical timestamps for half-open sessions. Track the highest running total.",
+          "source": 9
+        },
+        {
+          "id": 23,
+          "question": "How would you let a cache switch eviction policies without rewriting storage?",
+          "answer": "Keep key storage behind a small cache interface. Delegate insert, access, removal and victim selection to a policy object. For LRU, maintain ordering with linked nodes indexed by key.",
+          "source": 5
+        },
+        {
+          "id": 24,
+          "question": "What interface should other services use to send targeted notifications?",
+          "answer": "Accept a recipient set, template, parameters and deduplication key. Resolve delivery preferences centrally. Queue per-channel tasks and expose acceptance separately from final delivery status.",
+          "source": 6
+        },
+        {
+          "id": 25,
+          "question": "How would you coordinate producers and consumers in a bounded queue?",
+          "answer": "A mutex protects queue changes. Use separate conditions for space and available work, rechecking predicates after wakeup. Release the mutex before processing items and wake all waiters on shutdown.",
+          "source": 12
+        },
+        {
+          "id": 26,
+          "question": "How would you support membership lookup in both directions without a hash map?",
+          "answer": "Maintain two ordered sets of pairs, keyed first by user and first by group respectively. A range scan returns one membership list. Insert and remove both entries atomically.",
+          "source": 13
+        },
+        {
+          "id": 27,
+          "question": "How would you design a distributed in-memory database?",
+          "answer": "Partition by key, assign replicas and define the write acknowledgement rule. Combine snapshots with a replayable change log if durability matters. Test failover during writes and shard reassignment.",
+          "source": 11
+        },
+        {
+          "id": 28,
+          "question": "How would you connect a project management tool to Copilot?",
+          "answer": "Expose scoped operations for reading assigned tasks and proposing edits. Preserve project permissions during retrieval. Show the proposed changes and validate current task versions before applying them.",
+          "source": 11
+        },
+        {
+          "id": 29,
+          "question": "How would you design an online multiplayer game?",
+          "answer": "Use matchmaking to assign a regional session. An authoritative room server processes ordered player inputs and sends state updates. Clients predict local movement and reconcile against confirmed snapshots.",
+          "source": 11
+        },
+        {
+          "id": 30,
+          "question": "How would you keep a Visual Studio–style editor responsive?",
+          "answer": "Separate editing from indexing, diagnostics and builds. Tag results with document versions and discard obsolete responses. Incremental parsing and cancellation keep background work from delaying typing.",
+          "source": 11
+        }
+      ]
+    },
+    {
+      "slug": "growth",
+      "title": "Growth and teamwork",
+      "questions": [
+        {
+          "id": 31,
+          "question": "How would you introduce your engineering background at Microsoft?",
+          "answer": "I build services for collaborative applications. My last project focused on keeping shared drafts consistent across devices. I am interested in this role because it combines storage reliability with a user-facing editing experience.",
+          "source": 14
+        },
+        {
+          "id": 32,
+          "question": "How would you explain the transitions on your resume?",
+          "answer": "I moved from testing desktop tools to building their sync service after investigating repeated data conflicts. I later owned the service rollout. Each move increased my responsibility for reliability across devices.",
+          "source": 14
+        },
+        {
+          "id": 33,
+          "question": "Which Microsoft product do you particularly value and why?",
+          "answer": "I use Visual Studio Code because its extension model lets teams share workflows without requiring one large configuration. I would improve the visibility of extensions that slow startup.",
+          "source": 14
+        },
+        {
+          "id": 34,
+          "question": "What would you like to be doing two years from now?",
+          "answer": "I want to own a service through design, operation and a major migration. I would also like another engineer to be able to lead a release independently using practices we developed together.",
+          "source": 14
+        },
+        {
+          "id": 35,
+          "question": "When did you discover your initial diagnosis was wrong?",
+          "answer": "I blamed database latency for a slow screen. Traces showed repeated requests from the client. I corrected my incident note, fixed the duplicate trigger and added a request-count check.",
+          "source": 14
+        },
+        {
+          "id": 36,
+          "question": "How did you learn a skill you needed on a project?",
+          "answer": "I needed to understand event-driven processing. I built a small consumer, forced failures around acknowledgements and reviewed the results with an experienced teammate before applying the pattern to our service.",
+          "source": 14
+        },
+        {
+          "id": 37,
+          "question": "How do you decide which new technologies deserve attention?",
+          "answer": "I start with recurring problems from our work, read release notes and run one representative experiment. I share the migration costs and failure cases alongside any improvement before proposing adoption.",
+          "source": 14
+        },
+        {
+          "id": 38,
+          "question": "How did you coordinate a project across several disciplines?",
+          "answer": "For a new export format, support supplied tricky examples, design clarified error messages and engineering built validation. I turned the examples into acceptance tests so all three groups could verify the same behavior.",
+          "source": 14
+        },
+        {
+          "id": 39,
+          "question": "How have you disagreed with management about a release?",
+          "answer": "I showed how a full rollout could leave older clients unable to sync. I proposed a client-version gate and volunteered to monitor it. Once we agreed, I documented the rollback criteria.",
+          "source": 14
+        },
+        {
+          "id": 40,
+          "question": "How have you worked across cultures and time zones?",
+          "answer": "We rotated meeting times and circulated written proposals before decisions. I added an asynchronous review window so teammates who were asleep during discussion could raise objections before implementation.",
+          "source": 14
+        }
+      ]
+    },
+    {
+      "slug": "leadership",
+      "title": "Leadership and delivery",
+      "questions": [
+        {
+          "id": 41,
+          "question": "When did you make an unpopular technical decision?",
+          "answer": "I postponed a feature after restore rehearsals failed. I explained the specific recovery risk and published the conditions for reopening the release. The team shipped after a successful rehearsal.",
+          "source": 14
+        },
+        {
+          "id": 42,
+          "question": "How do you support engineers with different levels of experience?",
+          "answer": "I give newer engineers smaller decisions with frequent review and senior engineers broader outcomes with explicit constraints. I agree on milestones individually and adjust as their ownership grows.",
+          "source": 14
+        },
+        {
+          "id": 43,
+          "question": "How does leading managers differ from managing engineers directly?",
+          "answer": "I focus on the managers' decision quality, team health and ability to develop others. I use skip-level conversations to understand patterns, then coach the manager without silently taking over their team.",
+          "source": 14
+        },
+        {
+          "id": 44,
+          "question": "How would you help a teammate make progress toward promotion?",
+          "answer": "Agree on the next level's expectations, identify one gap and find a real assignment that demonstrates it. Schedule feedback during the work and record evidence of impact with the engineer.",
+          "source": 14
+        },
+        {
+          "id": 45,
+          "question": "How did you maintain continuity during a reorganization?",
+          "answer": "I mapped service ownership, open incidents and upcoming deadlines before the handover. Each service got a receiving owner and a joint on-call period. We reviewed unresolved responsibilities at the end.",
+          "source": 14
+        },
+        {
+          "id": 46,
+          "question": "How did you take a product from initial idea to launch?",
+          "answer": "Support requests suggested users needed offline drafts. I prototyped recovery after a restart, tested it with users and coordinated a small release. We monitored recovered drafts and conflict reports together.",
+          "source": 14
+        },
+        {
+          "id": 47,
+          "question": "How did you respond when a deadline slipped?",
+          "answer": "A dependency arrived with an incompatible schema. I notified stakeholders, separated the unaffected release from the blocked work and agreed on a new delivery checkpoint with the other team.",
+          "source": 14
+        },
+        {
+          "id": 48,
+          "question": "How do you work out what customers actually want?",
+          "answer": "I ask users to demonstrate the last time the problem occurred. I compare those observations with product data, then test a small prototype against the task they were trying to complete.",
+          "source": 14
+        },
+        {
+          "id": 49,
+          "question": "How did you manage an incident involving multiple teams?",
+          "answer": "I assigned separate investigation and communication leads, kept one shared timeline and set the next update time. After recovery we replayed the trigger and added a release check.",
+          "source": 14
+        },
+        {
+          "id": 50,
+          "question": "How do you keep several commitments from slipping?",
+          "answer": "I keep a short list of deliverables with owners, dependencies and next decisions. I review blocked items first and renegotiate lower-priority work as soon as a critical dependency moves.",
+          "source": 14
+        }
+      ]
+    }
+  ]
+}

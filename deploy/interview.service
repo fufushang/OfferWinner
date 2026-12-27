@@ -1,0 +1,27 @@
+[Unit]
+Description=Interview Assistant website and account API
+After=network.target
+
+[Service]
+User=interview
+WorkingDirectory=/opt/interview/backend
+ExecStart=/opt/interview/venv/bin/python -B server.py
+EnvironmentFile=/etc/interview.env
+Environment=ACCOUNT_PUBLIC_ORIGIN=https://offerwinner.com
+Environment=ACCOUNT_PUBLIC_ALIASES=https://legacy-api.example.invalid,https://api.offerwinner.com
+Environment=PUBLIC_ENGLISH_SUPPORT=1
+Environment=ACCOUNT_WEB_ROOT=/opt/interview
+Environment=ACCOUNT_DB=/var/lib/interview/accounts.sqlite3
+Environment=ACCOUNT_RELEASE_ROOT=/srv/interview-releases
+Environment=ACCOUNT_NGINX_DOWNLOADS=1
+StateDirectory=interview
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

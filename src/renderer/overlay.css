@@ -1,0 +1,367 @@
+/* The header, answer pane, previews and actions share one native surface. */
+#actionDock {display:none}
+body:is([data-view=compact],[data-view=expanded]) {
+  --forest:#152923; --leaf:#006957; --rule:#dce5e1; --moss:#61736d; --wash:#edf7f3;
+  --paper:#fff; --sheet:#f7f9f8; --left:6px; --right:6px; --settings-width:328px;
+  display:grid; padding:6px var(--right) 6px var(--left);
+  grid-template:"head" 44px "content" minmax(0,1fr) "shots" auto "actions" auto / minmax(0,1fr);
+  color:var(--forest); background:transparent; backdrop-filter:none;
+  font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;
+}
+body[data-menu-dock=right]{--right:calc(var(--settings-width) + 14px)}
+body[data-menu-dock=left]{--left:calc(var(--settings-width) + 14px)}
+body:is([data-view=compact],[data-view=expanded])::before {
+  content:"";position:fixed;inset:6px var(--right) 6px var(--left);pointer-events:none;
+  background:white;border:1px solid #cddad5;border-radius:17px;box-shadow:0 2px 6px #14372927;
+}
+body:is([data-view=compact],[data-view=expanded]) > :is(#livePanel,#actionDock,#tourPreview,#codingDialog[open]:not(:modal),#interviewPaywall,#audioPanel) {
+  position:relative; min-width:0; min-height:0;
+}
+.ow-icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body:is([data-view=compact],[data-view=expanded]) #commandBar{
+  grid-area:head; position:relative; width:100%; max-width:none;height:100%;min-width:0;
+  margin:0; padding:0 10px 0 14px;gap:5px;
+  background:transparent; border:0;border-radius:16px 16px 0 0;box-shadow:none;
+  border-bottom:1px solid var(--rule);font-weight:500;user-select:none;
+}
+#commandBar .brand-token{display:flex;align-items:center;gap:7px;width:auto;background:none;color:#122821;font:16px Arial,sans-serif;letter-spacing:-.6px}
+#commandBar .brand-token svg{width:28px;height:17px}
+body:is([data-view=compact],[data-view=expanded]) #commandBar{-webkit-app-region:no-drag;cursor:move}
+body.following-pointer #commandBar .move-grip::before{content:"✥";background:none;line-height:18px;font-size:16px}
+#commandBar .move-grip{margin-inline:1px 3px;color:#85968f;transform:scale(.86)}
+#commandBar .command-actions{flex:1;gap:6px;padding:0;overflow:visible}
+#commandBar .interview-controls{flex:1;min-width:0;gap:7px}
+#commandBar .interview-controls .ow-icon{width:19px;color:#97a5a0;stroke-width:2.6}
+body[data-listening=true] #commandBar .interview-controls .ow-icon{color:#009878}
+#commandBar #listenStatus,#commandBar #toolbarWorkspaceMode{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;color:#2b483f}
+#commandBar #toolbarWorkspaceMode{flex:1;padding:0;background:none}
+body:not([data-workspace-mode=written]) #toolbarWorkspaceMode{display:none}
+#sessionClock,#trialClock{color:var(--moss);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#commandBar #barSettings,#commandBar #openWorkspace,#toolMenu #closeGear{
+  flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;
+  background:transparent;color:var(--forest);border:0;border-radius:8px;font:20px/1 "Segoe UI",sans-serif;
+}
+#commandBar #barSettings .ow-icon{width:18px;height:18px}
+#commandBar #barSettings[aria-expanded=true],#commandBar #barSettings:hover,#commandBar #openWorkspace:hover,#toolMenu #closeGear:hover{background:#dcf6ed;color:var(--leaf)}
+#commandBar .shortcut-control:has(#sessionAction[hidden]),#commandBar kbd{display:none}
+#commandBar #sessionAction{height:30px;white-space:nowrap;border-radius:8px;background:var(--leaf);color:white;padding:4px 9px}
+#commandBar #openWorksheet{color:var(--leaf);background:var(--wash);border-radius:7px}
+body[data-view=expanded]:has(#codingDialog[open]) #commandBar #openWorksheet{display:none}
+body[data-view=expanded] #livePanel,body[data-view=expanded] #codingDialog[open]:not(:modal){
+  grid-area:content; width:100%; max-width:none;max-height:none; height:100%; min-width:0;
+  margin:0;padding:0;background:none;color:var(--forest);border:none;box-shadow:none;border-radius:0;
+}
+body[data-view=expanded] #livePanel{display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:clip;container-type:normal}
+body[data-view=expanded]:has(#codingDialog[open]:not(:modal)) #livePanel{display:none}
+body:not([data-panel=chat],[data-panel=menu]) #codingDialog[open]:not(:modal){display:none}
+body[data-view=expanded] #codingDialog[open]:not(:modal){padding:15px 20px;overflow:auto}
+#codingDialog .worksheet-header{border-bottom:1px solid var(--rule);padding-bottom:8px}
+#codingDialog :is(#analyzeBtn,#captureBtn){display:none}
+#codingImages{display:flex;overflow:auto}
+#codingImages img{max-height:65px;max-width:96px;object-fit:contain}
+#interviewPaywall,#audioPanel{grid-area:content;max-width:95%}
+#livePanel .workspace-header{align-items:center;gap:5px;padding:7px 15px 3px;flex-wrap:nowrap;border:0;background:none;container-type:inline-size}
+#livePanel #workspaceTitle{font-size:13px;color:var(--moss);font-weight:500;margin-right:auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+#livePanel #resetSessionContext,#livePanel #editInterviewerQuestion {
+  color:var(--moss);font-size:12px;line-height:18px;font-weight:500;padding:3px 6px;border:0;background:transparent;border-radius:6px;
+}
+#livePanel #resetSessionContext:hover,#livePanel #editInterviewerQuestion:hover{background:var(--wash);color:var(--leaf)}
+#livePanel #resetSessionContext kbd{font:11px "Segoe UI",sans-serif;color:#617770;background:#f2f5f3;border:1px solid #e6ebe8;border-radius:4px;padding:0 3px}
+#livePanel #resetSessionContext kbd + kbd{margin-left:2px}
+#livePanel #sessionSaved{flex:none;margin:0 18px;font-size:12px}
+#livePanel #workspaceBody{grid-row:3;display:flex;flex-direction:column;min-height:0;min-width:0;height:auto;container-type:inline-size}
+#toolMenu:has(#transcriptPage:not([hidden])) > :not(header,#transcriptPage){display:none}
+#toolMenu #transcriptPage:not([hidden]){
+  --workspace-rule:var(--rule);--workspace-ink:var(--forest);--workspace-muted:var(--moss);
+  display:flex;flex-direction:column;gap:6px;padding:0 0 10px;height:calc(100% - 65px);min-height:240px;
+}
+#toolMenu #transcriptPage .transcript-tools{flex-wrap:wrap;gap:5px;margin:0}
+#toolMenu #transcriptPage .transcript-actions{gap:6px;justify-content:flex-start}
+#toolMenu #transcriptPage .transcript-actions button{width:auto;font-size:12px;padding:4px 7px;background:var(--wash);color:var(--leaf);border:1px solid var(--rule);border-radius:6px}
+#toolMenu #transcriptPage #clearTranscript{color:#a33125;background:white}
+#toolMenu #transcriptPage #transcript{min-height:100px;max-height:none;flex:1;overflow:auto;overflow-wrap:anywhere}
+#toolMenu #transcriptPage .caption-info{font-size:12px;color:var(--moss)}
+#livePanel #chatPage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;flex:1;min-width:0;min-height:0;overflow:clip;padding:0 15px}
+#livePanel #interviewerCaption{background:none;padding:0 2px;max-height:min(90px,17vh);overflow:auto;border:0;margin:0 0 6px}
+#livePanel .speaker{display:none}
+body:not([data-written-answer=true]) #livePanel:has(#chatPage:not([hidden]) #interviewerCaption:not([hidden])) .speaker{display:flex;align-items:center;gap:6px;flex:1;min-width:0;color:#57736a}
+body:not([data-written-answer=true]) #livePanel:has(#chatPage:not([hidden]) #interviewerCaption:not([hidden])) #workspaceTitle{display:none}
+#livePanel .speaker svg{width:15px;color:#26826d}
+#livePanel .speaker strong{font-weight:500;font-size:12px;margin-right:auto}
+#livePanel #speakerHistory {display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:inherit;background:transparent;border:0;padding:2px 0;margin-right:auto}
+#speakerHistory::after {content:'▾'}
+#speakerHistory[aria-expanded=true]::after {content:'▴'}
+#livePanel #speakerHistory:hover {color:var(--leaf)}
+#livePanel #interviewerCaption:has(#interviewerEarlier:not([hidden])) {max-height:min(38vh,260px);overscroll-behavior:contain;scrollbar-width:thin}
+#interviewerEarlier {margin:0;padding:0 0 0 22px;color:#435c52;font-size:14px;line-height:1.5}
+#interviewerEarlier li {padding:5px 0;border-bottom:1px solid var(--workspace-rule);white-space:pre-wrap;overflow-wrap:anywhere}
+#interviewerEarlier li::marker {color:var(--leaf);font-size:12px}
+@container (max-width:460px) {
+  #livePanel .workspace-header:has(#jumpTurns:not([hidden])) .speaker strong {display:none}
+  #livePanel #resetSessionContext kbd {display:none}
+}
+#livePanel #editInterviewerQuestion{white-space:nowrap}
+#livePanel #interviewerCaptionText{font-size:16px;line-height:1.48;margin:1px 0 0;font-weight:650;letter-spacing:.1px}
+#livePanel #workspaceBody #chatLog{grid-row:2;min-height:0;max-height:none;overflow:auto;padding:3px 2px 4px;scrollbar-width:thin;scrollbar-color:#b7ccc4 transparent}
+.idle-hint{display:none;text-align:center;color:var(--moss);font-size:13px}
+.idle-hint b{font-size:18px;font-weight:600;color:#26493d}
+.idle-hint p{margin:6px}
+#interviewerCaption[hidden] + #chatLog:has(#chatHistory:empty):has(#answer:empty:not(.generating)) .idle-hint{display:grid;align-content:center;height:100%}
+#livePanel #jumpTurns {white-space:nowrap;background:var(--wash);color:var(--leaf);border:0;border-radius:6px;padding:3px 7px;font-size:12px;line-height:18px}
+#livePanel #jumpTurns:hover {background:#dcf4eb}
+#livePanel #chatHistory {counter-reset:turn;white-space:normal}
+#livePanel .past-turn {counter-increment:turn;border-bottom:1px solid var(--workspace-rule);margin:0 0 12px;padding:0 0 9px}
+#livePanel .past-turn > summary,#livePanel #answerQuestion {white-space:pre-wrap;overflow-wrap:anywhere;color:#153c30;font-size:15px;font-weight:650;line-height:1.5;padding:4px 0 7px}
+#livePanel .past-turn > summary {cursor:pointer;list-style-position:inside}
+#livePanel .past-turn > summary::marker {color:var(--leaf)}
+#livePanel .past-turn > summary::before {content:"Q" counter(turn) "  ";font:600 12px "Segoe UI",sans-serif;color:#00795a}
+#livePanel .past-turn .prior-reply {border:0;margin:0;padding:0 0 4px;user-select:text}
+#livePanel .past-turn pre {overflow:auto}
+#livePanel #chatHistory:not(:empty) + #answerRegion {min-height:100%}
+#livePanel:has(#jumpTurns[data-latest=true]:not([hidden])) #interviewerCaption {opacity:.65;border-bottom:1px solid var(--workspace-rule);padding-bottom:5px}
+#livePanel #answerRegion {border:0;padding:0;background:none;overflow-wrap:anywhere}
+#livePanel #workspaceAnswerTitle {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#livePanel #answer,#livePanel .formatted-answer {font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#152821}
+#livePanel #answerFormatted > div:first-child:not(.answer-check,.numbered-point){
+  font-size:14px;line-height:1.5;font-weight:600;border-left:3px solid #08ab82;border-radius:3px 8px 8px 3px;
+  padding:7px 9px;margin:0 0 10px;color:#074b3d;background:linear-gradient(95deg,#e1f9ef,#effbf7);
+}
+#answerFormatted > div:first-child:not(.answer-check,.numbered-point)::before{content:"✦";margin-right:6px;color:#009472}
+.numbered-point{position:relative;padding-left:24px;margin:7px 0;line-height:1.6}
+.numbered-point:has(.point-label){display:grid;grid-template-columns:fit-content(30%) minmax(0,1fr);gap:8px}
+.numbered-point .point-body{text-wrap:pretty}
+.numbered-point::before{content:attr(data-number);position:absolute;left:1px;color:#008265;font:600 12px/22px "Segoe UI",sans-serif}
+.numbered-point .point-label{font-weight:600;color:#113c31}
+#answerFormatted .answer-detail{margin:9px 0 1px;padding-top:7px;border-top:1px solid #e8eeeb}
+#answerFormatted .answer-detail summary{list-style:none;margin-bottom:4px;font-weight:600;color:#2f5749}
+.answer-detail summary::after{content:"";display:inline-block;width:5px;height:5px;vertical-align:3px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;margin-left:7px}
+.answer-detail[open] summary::after{transform:rotate(225deg);vertical-align:0}
+.answer-detail > div{clear:both;color:#364843;line-height:1.6;text-wrap:pretty}
+#livePanel #expandSolution svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+#livePanel #answerFormatted #expandSolution{float:right;margin-top:8px}
+#answerFormatted summary,#livePanel #answerRegion > button,#livePanel #expandSolution{font-size:12px;line-height:19px;color:var(--moss);cursor:pointer;padding:2px 3px}
+#livePanel #answerRegion pre{white-space:pre;overflow:auto;border-radius:10px;background:#10362e;color:#f1fcf9;font:13px/1.65 Consolas,monospace}
+#livePanel .composer{grid-row:3;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;border-radius:8px;max-height:min(180px,38vh);overflow:auto;background:#f8faf9;border:1px solid #dae3df;margin:6px 0 0}
+#livePanel .composer:focus-within{border-color:#29967d}
+#livePanel #questionBox{background:transparent;line-height:19px;font-size:13px;height:35px;padding:8px 10px;resize:none}
+#livePanel #toggleAnswerOptions{display:grid;place-items:center;padding:6px;color:var(--moss);width:31px;height:31px}
+#livePanel #toggleAnswerOptions .ow-icon{width:16px}
+#screenDebugControls,#answerOptions{grid-column:1/-1}
+#livePanel #answerOptions{font-size:13px;padding:9px 11px;overflow:auto;background:white}
+#chatPage:has(#answerOptions:not([hidden])) #interviewerCaption{max-height:55px}
+#submitAnswerInput{display:block;flex-basis:100%}
+#livePanel #answerOptions select{max-width:180px}
+#tourPreview{margin:5px auto;grid-area:shots;max-width:100%;align-items:center;background:transparent}
+#tourPreview > span{font:12px "Segoe UI","Microsoft YaHei",sans-serif;color:var(--moss);margin-left:4px}
+#tourPreview button{background:#f3f7f6;position:relative;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+#tourPreview button:after{content:"×";position:absolute;right:0;top:0;background:#123b32d9;color:white;font:13px/16px Arial;width:16px}
+body:is([data-view=expanded],[data-view=compact]) #actionDock{
+  grid-area:actions;display:flex;align-items:center;gap:8px;padding:9px 15px 13px;container-type:inline-size;
+}
+body[data-panel=paywall] #actionDock,body[data-panel=audio] #actionDock,
+body[data-workspace-mode=written] #actionDock #listenSwitch,body[data-view=expanded] #actionDock #toolbarSolveControl,
+body[data-view=compact] #actionDock #answerShortcutControl,body:has(#generateBtn:disabled) #actionDock #toolbarSolveControl{display:none}
+#actionDock button {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;background:white;cursor:pointer;
+  color:var(--forest);height:35px;min-width:0;white-space:nowrap;padding:0 8px;border-radius:8px;border:1px solid #c9d6d1;
+  font:500 13px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;
+}
+#actionDock button:disabled{display:none}
+#actionDock > #listenSwitch{flex:1}
+#actionDock .shortcut-control{flex:1.55;min-width:0}
+#actionDock .shortcut-control[data-shortcut-control=solve],#actionDock #cancelBtn{flex:2.2}
+#actionDock .shortcut-control button:first-child{width:100%}
+#actionDock .shortcut-conflict {padding:0 5px;height:23px;color:#854701;background:#fff1cd}
+#actionDock button:hover{background:var(--wash)}
+#actionDock :is(#barSolve,#generateBtn){background:var(--leaf);border-color:var(--leaf);color:white;font-weight:600}
+#actionDock :is(#barSolve,#generateBtn):hover{background:#005242}
+#actionDock #cancelBtn{background:#fceae8;color:#943526;border-color:#eac9c3}
+#actionDock .capture-failed{color:#883c05;background:#fff2d7}
+#actionDock kbd,#toolMenu kbd {border:1px solid #ccd7d2;border-radius:4px;box-shadow:none;background:#f8faf9;color:#536960;font:11px/1.45 "Segoe UI",sans-serif;padding:0 4px}
+#actionDock #generateBtn kbd{background:transparent;border-color:#ffffff60;color:#effff9}
+#actionDock kbd + kbd{margin-left:-4px}
+#actionDock #listenPlaybackIcon{font-weight:700;font-size:14px}
+#actionDock button svg{width:16px;height:16px}
+#actionDock #listenSwitch[data-audio-off] .mic-off-mark{display:block}
+@container (max-width:425px){#actionDock button kbd{display:none}}
+@container (max-width:360px){#actionDock button .ow-icon,#actionDock #listenLabel{display:none}}
+#actionDock button:has(kbd + kbd + kbd) kbd{display:none}
+#actionDock #barCapture:has(#captureCount:not([hidden])) kbd,#actionDock #barCapture.capture-failed kbd{display:none}
+#actionDock button span:not(#captureCount){overflow:hidden;text-overflow:ellipsis}
+body[data-view=compact] {
+  grid-template:"head actions" 40px "shots shots" auto / minmax(0,1fr) auto;
+}
+body[data-view=compact] #commandBar{padding:0 2px 0 12px;border:0;gap:3px}
+body[data-view=compact] #commandBar .brand-token b,
+body[data-view=compact] #actionDock button span:not(#listenPlaybackIcon,#captureCount),body[data-view=compact] #actionDock kbd,
+body[data-view=compact] #toolbarWorkspaceMode{display:none}
+body[data-view=compact] #actionDock{container-type:normal;padding:0 9px 0 0;gap:4px}
+body[data-view=compact] #actionDock button{height:30px;min-width:31px;padding:0 6px;border-radius:8px}
+body[data-view=compact] #actionDock > *,body[data-view=compact] #actionDock .shortcut-control[data-shortcut-control=solve]{flex:none}
+body[data-view=compact] #commandBar #openWorkspace,body[data-view=compact] #commandBar #barSettings{width:26px}
+body[data-view=compact] #commandBar #listenStatus{font-size:12px}
+body[data-view=compact] #commandBar #trialClock{font-size:11px}
+body[data-view=compact] #toast{bottom:0}
+.toast{pointer-events:none;color:#fff;background:#12342ef2;bottom:80px;font-size:13px}
+body[data-view=expanded] #toolMenu{
+  display:block;position:absolute;z-index:20;top:6px;right:6px;width:min(var(--settings-width),calc(100% - 12px));height:calc(100% - 12px);
+  margin:0;max-height:none;overflow:auto;scrollbar-width:thin;padding:0 15px 12px;
+  background:white;border-radius:16px;border:1px solid #cddad5;box-shadow:0 2px 6px #14372927;
+  color:var(--forest);font:14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;
+}
+body[data-view=expanded][data-menu-dock=left] #toolMenu{left:6px;right:auto}
+#toolMenu header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;height:47px;background:white;border-bottom:1px solid var(--rule);margin-bottom:9px}
+#toolMenu header h2{font-size:17px;margin:0}
+#closeGearHint{
+  position:absolute;right:0;top:calc(100% - 3px);max-width:100%;padding:7px 11px;
+  border-radius:7px;background:#15362d;color:white;font-size:12px;line-height:1.5;
+  box-shadow:0 3px 10px #10241b24;pointer-events:none;visibility:hidden;
+}
+#closeGear:is(:hover,:focus-visible) + #closeGearHint{visibility:visible}
+#toolMenu .settings-workspaces{gap:0;border:1px solid var(--rule);border-radius:9px;padding:2px}
+#toolMenu .settings-workspaces button{border:0;background:white;font-size:14px}
+#toolMenu .settings-workspaces button[aria-pressed=true]{background:#d2f6e9;color:#005a48}
+#toolMenu .quick-setting-fields{gap:8px;padding:4px 0 10px}
+#toolMenu .quick-setting-fields label{
+  display:grid;grid-template-columns:18px minmax(0,1fr) minmax(0,1.75fr);
+  align-items:center;gap:9px;font-size:14px;line-height:1.35;
+}
+#toolMenu :is(.quick-setting-fields select,#codingEngine){
+  appearance:none;width:100%;min-width:0;height:35px;padding:0 32px 0 12px;
+  text-align:left;text-align-last:left;text-overflow:ellipsis;font:inherit;color:#213d35;
+  border:1px solid #d8e2dd;border-radius:8px;background:#f7faf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23556961' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 15px;
+}
+#toolMenu :is(.quick-setting-fields select,#codingEngine):hover{border-color:#98b6ac;background-color:#f1f8f5}
+#toolMenu :is(.quick-setting-fields select,#codingEngine):is(:focus-visible,[aria-expanded=true]){
+  border-color:#178669;outline:2px solid #d9f3e9;outline-offset:0;background-color:white;
+}
+#toolMenu #quickChoices{
+  position:fixed;inset:auto;margin:0;appearance:none;min-width:0;max-width:none;
+  padding:5px;border:1px solid #d0ded8;border-radius:10px;outline:none;
+  color:var(--forest);background:white;box-shadow:0 5px 18px #17362e24,0 1px 4px #17362e12;
+  font:14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;scrollbar-width:thin;overflow-y:auto;
+}
+#quickChoices option{padding:8px 10px;min-height:36px;border-radius:6px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+#quickChoices option:hover{background:#f0f6f3}
+#quickChoices option:checked{background:linear-gradient(#d8f6eb,#d8f6eb);color:#005e49;font-weight:600}
+body[data-view=expanded] select{appearance:auto}
+#toolMenu .settings-navigation{display:block;padding:0 0 5px;border-top:0}
+#toolMenu .settings-navigation button,#toolMenu summary,#toolMenu .menu-utilities button{
+  display:flex;align-items:center;gap:6px;justify-content:flex-start;list-style:none;
+  min-height:32px;text-align:left;cursor:pointer;background:none;border:0;font-size:13px;font-weight:500;padding:5px 4px;
+}
+#toolMenu .settings-navigation button:after,#toolMenu summary:after{content:"›";margin-left:auto;font:20px/1 Arial;color:var(--moss)}
+#toolMenu details[open] summary:after{transform:rotate(90deg)}
+#toolMenu .settings-navigation button:hover,#toolMenu summary:hover,#toolMenu .menu-utilities button:hover{background:var(--wash)}
+#toolMenu .menu-utilities > span{width:100%}
+#toolMenu .menu-utilities kbd:first-of-type{margin-left:auto}
+#toolMenu #exitBar{color:#984532}
+#toolMenu .account-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0 0;border-top:1px solid var(--rule)}
+#toolMenu .account-row button{width:auto;background:none;font-size:13px;border:0;padding:4px}
+#toolMenu #upgradePro{color:var(--leaf)}
+#toolMenu #gearAccount{font-size:11px;margin:2px 0 0;padding:0 4px;text-align:left}
+@media(max-height:445px){
+  #livePanel .workspace-header{padding-top:1px}
+  #livePanel #chatPage:has(#answerOptions:not([hidden])) #interviewerCaption{display:none}
+  body[data-view=expanded] #actionDock{padding-block:6px}
+}
+#livePanel #backToInterview{display:none}
+body[data-written-answer=true] #livePanel #backToInterview{display:flex;color:var(--leaf);padding:4px;margin-right:auto;font-size:13px}
+body[data-written-answer=true] #livePanel :is(#workspaceTitle,#interviewerCaption){display:none}
+body[data-written-answer=true]:has(#generateBtn:disabled) #livePanel #backToInterview{opacity:.5;pointer-events:none}
+#livePanel .answer-check{margin:6px 0;padding:0 6px;border:none;border-radius:7px;background:#f1f7f4}
+#livePanel .answer-check summary{color:var(--leaf);font-size:13px;padding:6px;cursor:pointer}
+#livePanel .answer-check[open]{padding-bottom:8px}
+#livePanel .answer-check select{max-width:100%}
+#livePanel .auto-toggle{color:var(--forest)}
+#livePanel #answerOptions .answer-source{font-size:13px;flex:1 1 45%}
+#livePanel .answer-source select{min-width:0;max-width:100%;width:100%}
+#livePanel #answerOptions #suggestions button{font-size:12px;background:var(--wash);border:0}
+#livePanel #answerOptions #quickAnswerInput{display:none}
+#livePanel #answerOptions .brief-answer-option{flex:0 0 auto}
+#codingDialog .worksheet-source{margin-top:12px}
+#codingDialog #codingPrompt{height:clamp(115px,calc(100vh - 260px),420px);margin-bottom:0;resize:none;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+#codingDialog:has(#codingImages:not(:empty):not([hidden])) #codingPrompt,
+body:has(#tourPreview:not([hidden])) #codingDialog #codingPrompt{height:clamp(75px,calc(100vh - 374px),330px)}
+.worksheet-hint{display:flex;align-items:center;gap:7px;margin:10px 0;color:var(--moss);font-size:12px}
+.worksheet-hint svg{width:16px;height:16px}
+#worksheetCount{margin-left:auto;font-variant-numeric:tabular-nums}
+#codingDialog #codingPrompt::placeholder,#livePanel #questionBox::placeholder{color:#66776f}
+html[lang=en] body[data-view=expanded] #actionDock button kbd{display:none}
+html[lang=en] #toolMenu .quick-setting-fields label{font-size:13px;grid-template-columns:18px minmax(0,1fr) minmax(0,1.6fr)}
+html[lang=en] #commandBar #listenStatus{font-size:12px}
+body[data-view=compact] #actionDock button{overflow:visible}
+body[data-view=compact] #barCapture{position:relative}
+body[data-view=compact] #actionDock #captureCount{position:absolute;background:#006956;top:-5px;right:-3px;font-size:10px}
+@media (max-width:450px){
+  #commandBar .brand-token b{display:none}
+  #livePanel #resetSessionContext kbd {display:none}
+}
+
+/* Keep ending a session separate from capture and answer controls. */
+#commandBar #finishInterview {
+  display:inline-flex;align-items:center;gap:6px;flex:none;height:29px;padding:0 9px;
+  color:#a33125;background:#fff2ef;border:1px solid #f0ccc6;border-radius:8px;font-size:12px;
+}
+#commandBar #finishInterview:hover{background:#ffe3dc}
+#finishInterview b{font-weight:600}
+#finishInterview span,.end-mark::before{content:"";width:9px;height:9px;border-radius:2px;background:currentColor}
+#commandBar .window-actions{display:flex;align-items:center;gap:6px;flex:none}
+body[data-view=compact] #commandBar .window-actions{position:fixed;right:12px;top:10px;gap:4px}
+body[data-view=compact] #actionDock{margin-right:32px}
+body[data-view=compact]:has(#finishInterview:not([hidden])) #actionDock{margin-right:124px}
+html[lang=en] body[data-view=compact]:has(#finishInterview:not([hidden])) #actionDock{margin-right:146px}
+#commandBar .command-actions,#commandBar .interview-controls{min-width:0}
+#commandBar :is(#trialClock,#sessionClock){white-space:nowrap}
+body:has(#finishInterview:not([hidden])) #commandBar .command-actions{overflow:hidden}
+body[data-menu-dock]:has(#finishInterview:not([hidden])) #commandBar .brand-token b{display:none}
+body[data-view=compact] #commandBar :is(#openWorksheet,.move-grip){display:none}
+body[data-view=compact] #commandBar .interview-controls{gap:4px}
+body[data-view=compact] #commandBar .interview-controls .ow-icon{display:none}
+body[data-view=compact] #commandBar #listenStatus{font-size:11px}
+body[data-view=compact] #commandBar:has(#trialClock:not([hidden])) #listenStatus{display:none}
+@media(max-width:450px){
+  html[lang=en] #commandBar .interview-controls .ow-icon{display:none}
+}
+@media(max-width:489px){
+  body:has(#finishInterview:not([hidden])) #commandBar .brand-token b{display:none}
+}
+@media(max-width:425px){
+  body[data-view=compact] #commandBar :is(#listenStatus,.brand-token){display:none}
+}
+#endDialog {
+  width:min(350px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;
+  padding:21px;background:white;color:#16352d;border:1px solid #dae4df;border-radius:16px;
+  box-shadow:0 12px 40px #00180e26;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;
+}
+#endDialog::backdrop{background:#071e1a55}
+#endDialog .end-mark{display:grid;place-items:center;background:#fff2ef;color:#ac3429;width:34px;height:34px;border-radius:50%}
+#endDialog h2{font-size:19px;margin:10px 0 5px}
+#endDialog p{color:#50675f;margin:3px 0}
+#endDialog :is(#endDraft,#endError){color:#a33125}
+#endDialog .end-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:18px}
+#endDialog button{padding:7px 13px;border:1px solid #cedcd6;border-radius:8px;background:white;color:#15362d;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#endDialog #confirmEnd{color:white;background:#b93429;border-color:#b93429}
+#endDialog button:disabled{opacity:.65;cursor:wait}
+#endDialog button:hover:enabled{filter:brightness(.95)}
+#endDialog button:focus-visible{outline:2px solid #007b63;outline-offset:2px}
+
+#toolMenu:has(#advancedSettings:not([hidden])) > :not(header,#advancedSettings,#quickChoices){display:none}
+#toolMenu #advancedTitle{margin-right:auto}
+#toolMenu #backToQuick{display:grid;place-items:center;width:30px;height:30px;margin-right:5px;border:0;background:none;border-radius:7px;cursor:pointer}
+#toolMenu #backToQuick:hover{background:var(--wash)}
+#toolMenu .settings-navigation:has(#openAdvanced){padding:3px 0 0;border:0}
+#advancedSettings{display:flex;flex-direction:column;gap:20px;min-height:calc(100% - 56px);padding:9px 2px 2px}
+#advancedSettings .advanced-field{display:grid;gap:8px;font-weight:600}
+#advancedSettings #codingEngine,#advancedSettings #visionModel{font-weight:400}
+#advancedSettings #visionModel{width:100%;background:var(--sheet);color:var(--forest);border:1px solid var(--rule);border-radius:8px;font-size:14px;height:36px;padding:0 11px}
+#screenModeSetting{border:0;padding:0;margin:0;min-width:0}
+#screenModeSetting legend{padding:0;font-size:14px;font-weight:600}
+#screenModeSetting label{display:flex;align-items:start;gap:10px;padding:12px 11px;border-radius:10px;border:1px solid var(--rule);margin-top:9px;cursor:pointer}
+#screenModeSetting label:has(:checked){border-color:var(--leaf);background:var(--wash)}
+#screenModeSetting input{margin:3px 0 0;accent-color:var(--leaf);width:15px;height:15px;flex:none}
+#screenModeSetting strong{font-weight:600}
+#toolMenu #advancedSettings small{display:block;padding:0;text-align:left;font-size:12px;line-height:1.6;font-weight:400;margin-top:4px;white-space:normal}
+#advancedStatus{color:var(--leaf);margin:auto 0 0;font-size:12px}
+#advancedStatus:not(.warning)::before{content:"✓";padding-right:6px}
+#advancedStatus.warning{color:#a33125}
